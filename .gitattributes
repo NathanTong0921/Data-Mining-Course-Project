@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+# Preserve exact bytes of evidence covered by reports/manifest.json.
+reports/** -text
+data/*_manifest.json -text
+*.png binary

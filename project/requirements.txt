@@ -1,0 +1,13 @@
+# Python 3.12. Upstream pins retained where possible.
+numpy==2.2.2
+pandas==2.2.3
+nltk==3.9.1
+pulp==2.9.0
+textblob==0.19.0
+# Binary distribution provides the same psycopg2 import on Windows.
+psycopg2-binary==2.9.10
+torch==2.5.1
+scikit-learn==1.6.1
+scipy==1.15.2
+matplotlib==3.10.1
+pytest==8.3.5

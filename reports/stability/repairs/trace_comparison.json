@@ -1,0 +1,9 @@
+{
+  "tree_fingerprint_equal": true,
+  "query_outputs_equal": true,
+  "pool_lf_matrix_equal": true,
+  "pool_weak_labels_equal": true,
+  "trace_over_no_trace_tree_time_ratio": 2.897259974438735,
+  "timing_repetitions": 1,
+  "timing_note": "One sequential pair, descriptive timing only; not a repeated performance benchmark."
+}

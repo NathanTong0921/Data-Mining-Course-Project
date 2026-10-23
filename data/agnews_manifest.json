@@ -1,0 +1,30 @@
+{
+  "dataset": "AG News, Business/Sci-Tech subset",
+  "sources": [
+    {
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/mhjabreel/CharCnn_Keras/master/data/ag_news_csv/train.csv",
+      "md5": "b1a00f826fdfbd249f79597b59e1dc12",
+      "sha256": "76a0a2d2f92b286371fe4d4044640910a04a803fdd2538e0f3f29a5c6f6b672e"
+    },
+    {
+      "split": "test",
+      "url": "https://raw.githubusercontent.com/mhjabreel/CharCnn_Keras/master/data/ag_news_csv/test.csv",
+      "md5": "d52ea96a97a2d943681189a97654912d",
+      "sha256": "521465c2428ed7f02f8d6db6ffdd4b5447c1c701962353eb2c40d548c3c85699"
+    }
+  ],
+  "source_documentation": "https://docs.pytorch.org/text/stable/_modules/torchtext/datasets/ag_news.html",
+  "citation": "Zhang, Zhao & LeCun (2015), Character-level Convolutional Networks for Text Classification",
+  "counts": {
+    "train": 60000,
+    "test": 3800
+  },
+  "labels": {
+    "Sci/Tech": 0,
+    "Business": 1
+  },
+  "text_policy": "title + single space + description, as torchtext",
+  "csv_sha256": "1bee078a8bfd1a7768a8f11ee178c3c2a779e4600597a4413436050ac521af50",
+  "note": "Official benchmark split via torchtext mirror. Not asserted identical to authors' SQL-export text preprocessing."
+}

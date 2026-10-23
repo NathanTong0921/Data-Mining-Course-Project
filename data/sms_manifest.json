@@ -1,0 +1,15 @@
+{
+  "dataset": "SMS Spam Collection",
+  "source_url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+  "citation": "Almeida & Hidalgo (2011), https://doi.org/10.24432/C5CC84",
+  "license": "CC BY 4.0",
+  "archive_sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+  "source_text_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "csv_sha256": "1d637a58bbbc100894114ebf6e572e3cbf5724ad336d5f3bf0f8e2a7c314d07c",
+  "raw_rows": 5574,
+  "labels": {
+    "ham": 0,
+    "spam": 1
+  },
+  "note": "Original UCI release. Not asserted byte-identical to the authors' PostgreSQL export."
+}

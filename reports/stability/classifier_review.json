@@ -1,0 +1,659 @@
+{
+  "review_scope": "Training diagnostics and paid-label CV artifacts only; no CSV label column or test truth accessed.",
+  "source_status": {
+    "status": "completed",
+    "training_anchor_rows": 24,
+    "paid_gold_cv_cells": 24,
+    "new_label_queries": 0,
+    "test_evaluations": 0,
+    "seconds": 15.591331399977207
+  },
+  "anchors": 24,
+  "cv_cells": 24,
+  "selection_counts": [
+    {
+      "status": "selected",
+      "C": 100.0,
+      "cells": 22
+    },
+    {
+      "status": "fallback",
+      "C": 1000.0,
+      "cells": 1
+    },
+    {
+      "status": "selected",
+      "C": 10000.0,
+      "cells": 1
+    }
+  ],
+  "usable_cv_folds": 66,
+  "candidate_fold_fits": 198,
+  "top_ties": [
+    {
+      "cell": "sms/seed1/B20",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.47368421052631576
+    },
+    {
+      "cell": "sms/seed1/B50",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.4791304347826087
+    },
+    {
+      "cell": "sms/seed1/B100",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.47361849619914137
+    },
+    {
+      "cell": "sms/seed1/B150",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.46783496007098496
+    },
+    {
+      "cell": "sms/seed2/B50",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.4845226458129684
+    },
+    {
+      "cell": "sms/seed2/B100",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.47608238755779747
+    },
+    {
+      "cell": "sms/seed2/B150",
+      "tied_C": [
+        100.0,
+        1000.0
+      ],
+      "mean_macro_f1": 0.7410354101299865
+    },
+    {
+      "cell": "sms/seed3/B20",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.45906432748538006
+    },
+    {
+      "cell": "sms/seed3/B50",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.4623655913978495
+    },
+    {
+      "cell": "sms/seed3/B100",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.45925546448087434
+    },
+    {
+      "cell": "sms/seed3/B150",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.5385301091822831
+    },
+    {
+      "cell": "agnews/seed1/B20",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.5865079365079365
+    },
+    {
+      "cell": "agnews/seed1/B50",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.5373456790123456
+    },
+    {
+      "cell": "agnews/seed2/B20",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.37407407407407406
+    },
+    {
+      "cell": "agnews/seed2/B50",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.6136724386724387
+    },
+    {
+      "cell": "agnews/seed3/B20",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.29947089947089944
+    },
+    {
+      "cell": "agnews/seed3/B50",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.574585137085137
+    },
+    {
+      "cell": "agnews/seed3/B100",
+      "tied_C": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "mean_macro_f1": 0.6589503783969729
+    }
+  ],
+  "all_three_C_tied_cells": [
+    "sms/seed1/B20",
+    "sms/seed1/B50",
+    "sms/seed1/B100",
+    "sms/seed1/B150",
+    "sms/seed2/B50",
+    "sms/seed2/B100",
+    "sms/seed3/B20",
+    "sms/seed3/B50",
+    "sms/seed3/B100",
+    "sms/seed3/B150",
+    "agnews/seed1/B20",
+    "agnews/seed1/B50",
+    "agnews/seed2/B20",
+    "agnews/seed2/B50",
+    "agnews/seed3/B20",
+    "agnews/seed3/B50",
+    "agnews/seed3/B100"
+  ],
+  "fallbacks": [
+    {
+      "cell": "sms/seed2/B20",
+      "reason": "paid_prefix_has_fewer_than_two_classes",
+      "class_counts": {
+        "0": 20
+      },
+      "selected_C": 1000.0
+    }
+  ],
+  "anchor_summary": [
+    {
+      "method": "Weak",
+      "C": 100.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.0,
+      "coefficient_l2_norm": 1.0312004493060392,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 0,
+          "training_recall": null
+        },
+        "1": {
+          "count": 0,
+          "training_recall": null
+        }
+      }
+    },
+    {
+      "method": "Weak",
+      "C": 1000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.007056681083541998,
+      "coefficient_l2_norm": 6.126789815936908,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 0,
+          "training_recall": null
+        },
+        "1": {
+          "count": 0,
+          "training_recall": null
+        }
+      }
+    },
+    {
+      "method": "Weak",
+      "C": 10000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.017527885272023674,
+      "coefficient_l2_norm": 23.77523401497031,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 0,
+          "training_recall": null
+        },
+        "1": {
+          "count": 0,
+          "training_recall": null
+        }
+      }
+    },
+    {
+      "method": "Weak",
+      "C": 100.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.04302299112223993,
+      "coefficient_l2_norm": 3.662926844715617,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 0,
+          "training_recall": null
+        },
+        "1": {
+          "count": 0,
+          "training_recall": null
+        }
+      }
+    },
+    {
+      "method": "Weak",
+      "C": 1000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.051673116321420444,
+      "coefficient_l2_norm": 15.116038847710433,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 0,
+          "training_recall": null
+        },
+        "1": {
+          "count": 0,
+          "training_recall": null
+        }
+      }
+    },
+    {
+      "method": "Weak",
+      "C": 10000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.03824265877532438,
+      "coefficient_l2_norm": 37.019893671143286,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 0,
+          "training_recall": null
+        },
+        "1": {
+          "count": 0,
+          "training_recall": null
+        }
+      }
+    },
+    {
+      "method": "Direct",
+      "C": 100.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.0,
+      "coefficient_l2_norm": 2.640976527343977,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 0.0
+        }
+      }
+    },
+    {
+      "method": "Direct",
+      "C": 1000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.006601411336216709,
+      "coefficient_l2_norm": 12.32769988150318,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Direct",
+      "C": 10000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.010471204188481676,
+      "coefficient_l2_norm": 25.355876521173546,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Direct",
+      "C": 100.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.026860915092192125,
+      "coefficient_l2_norm": 4.700452048441273,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Direct",
+      "C": 1000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.025495105850216252,
+      "coefficient_l2_norm": 15.071503220831394,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Direct",
+      "C": 10000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.024356931481903026,
+      "coefficient_l2_norm": 27.97093196760531,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Weak+Gold",
+      "C": 100.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.0,
+      "coefficient_l2_norm": 1.4962314295590713,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 0.0
+        }
+      }
+    },
+    {
+      "method": "Weak+Gold",
+      "C": 1000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.0068290462098793536,
+      "coefficient_l2_norm": 9.720986786437415,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 0.0
+        }
+      }
+    },
+    {
+      "method": "Weak+Gold",
+      "C": 10000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.015251536535397223,
+      "coefficient_l2_norm": 27.177404845012546,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Weak+Gold",
+      "C": 100.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.05281129068973367,
+      "coefficient_l2_norm": 3.4972667911132067,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 0.9848484848484849
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Weak+Gold",
+      "C": 1000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.060550876394263604,
+      "coefficient_l2_norm": 15.31658672903781,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 0.9848484848484849
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Weak+Gold",
+      "C": 10000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.048258593216480766,
+      "coefficient_l2_norm": 38.52320564898028,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 0.9924242424242424
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Repair+Gold",
+      "C": 100.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.0,
+      "coefficient_l2_norm": 1.4962314295590713,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 0.0
+        }
+      }
+    },
+    {
+      "method": "Repair+Gold",
+      "C": 1000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.0068290462098793536,
+      "coefficient_l2_norm": 9.720986786437415,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 0.0
+        }
+      }
+    },
+    {
+      "method": "Repair+Gold",
+      "C": 10000.0,
+      "balanced_within_source": false,
+      "training_pool_positive_prediction_fraction": 0.015251536535397223,
+      "coefficient_l2_norm": 27.177404845012546,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 1.0
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Repair+Gold",
+      "C": 100.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.05281129068973367,
+      "coefficient_l2_norm": 3.4972667911132067,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 0.9848484848484849
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Repair+Gold",
+      "C": 1000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.060550876394263604,
+      "coefficient_l2_norm": 15.31658672903781,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 0.9848484848484849
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    },
+    {
+      "method": "Repair+Gold",
+      "C": 10000.0,
+      "balanced_within_source": true,
+      "training_pool_positive_prediction_fraction": 0.048258593216480766,
+      "coefficient_l2_norm": 38.52320564898028,
+      "queried_gold_training_recall": {
+        "0": {
+          "count": 132,
+          "training_recall": 0.9924242424242424
+        },
+        "1": {
+          "count": 18,
+          "training_recall": 1.0
+        }
+      }
+    }
+  ],
+  "historical_fallback_RepairGold_matches_WeakGold": true,
+  "issues": [],
+  "interpretation": [
+    "C changes and class balancing alter training behavior, supporting regularization/class-weight interaction as a contributor, not proving it is the sole cause.",
+    "Larger C is not supported as a universally better choice: 22 selected cells use C100, one selected cell uses C10000, one insufficient-class cell falls back to C1000.",
+    "Some C100 selections are ties, not evidence of strict superiority.",
+    "Queried-label training recall is an in-sample diagnostic, not evidence of generalization; current CV is small-budget and Direct-reference only.",
+    "Historical repaired anchor has fallback_original and cannot assess the effect of a successful repair."
+  ],
+  "reviewed_input_sha256": {
+    "training_anchors.json": "8724428afc2bb65bf30707039ec040214ebb3a7f10c9b27853bf9f2769648728",
+    "selected_C.json": "4521c96929169ddf2006a0c58a4a8f7ab3f45a3350a11ddd30b76d49f2539359",
+    "status.json": "be7f6a8cff6ddb870013d4bad01acf61b99d55c08fa578fc6499343d96a77dac"
+  },
+  "individual_cv_files_match_aggregate": 24,
+  "source_weight_checks": "All 24 anchors sum to one; all mixed anchors retain .5 gold/.5 weak.",
+  "tie_summary": {
+    "selected_cells": 23,
+    "all_three_candidates_tied": 17,
+    "exactly_two_top_candidates_tied": 1,
+    "unique_best_cells": 5,
+    "sms_selected_cells": 11,
+    "sms_all_three_tied": 10,
+    "sms_two_top_tied": 1
+  }
+}

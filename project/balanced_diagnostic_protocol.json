@@ -1,0 +1,19 @@
+{
+  "protocol_version": "2026-10-12-exploratory-balanced-replay",
+  "status": "Specified after seeing original SMS test degeneracy, before fitting or evaluating this variant.",
+  "purpose": "Check downstream class imbalance as a bottleneck. This is exploratory sensitivity analysis, not untouched-test confirmation or a replacement for the original experiment.",
+  "datasets": ["sms", "agnews"],
+  "source_runs": ["outputs/sms_budget", "outputs/agnews_budget"],
+  "budgets": [20, 50, 100, 150],
+  "seeds": [1, 2, 3],
+  "methods": ["Weak", "Direct", "Weak+Gold", "Repair+Gold"],
+  "change": "Balance class mass within each supervision source, preserving total gold/weak source mass and total loss weight one.",
+  "formula": "weight_i = source_mass / (number_of_present_classes_in_source * count_of_class_i_in_source)",
+  "source_mass": "gold=.5, weak=.5 if both exist; otherwise the only source=1",
+  "missing_class": "Do not reveal extra labels; single-class sources use their observed class only.",
+  "unchanged": ["original query IDs and queried labels", "original train/test partitions", "original and repaired weak-label arrays", "train-only TF-IDF", "LogisticRegression C=100, liblinear, max_iter=1000, random_state=123", "zero-query Weak reference", "no hyperparameter search"],
+  "new_training_label_queries": 0,
+  "training_checks": "No new unqueried training truth. Compare original vs balanced training behavior for SMS Weak and seed1/B150 Direct anchors.",
+  "test_disclosure": "The original SMS test outcome motivated this diagnostic. Evaluation on these reused test partitions is exploratory and must not be presented as independent confirmatory evidence.",
+  "output": "outputs/diagnostic_balanced; preserve original outputs unchanged"
+}

@@ -1,0 +1,21 @@
+{
+  "protocol_version": "2026-10-12-initial",
+  "status": "Specified before observing benchmark performance; engineering changes must be logged.",
+  "upstream_commit": "6b4defc362bf1f15938bc704a4aaea4ff4068c82",
+  "snorkel_fork_commit": "57399e9249ea7a6d621151cc83b06bb1fef6e914",
+  "datasets": ["sms", "agnews"],
+  "main_budgets": [20, 50, 100, 150],
+  "initial_run_seeds": [1, 2, 3],
+  "planned_extended_seeds": [1, 2, 3, 4, 5],
+  "query_policy": "random unique sample IDs; shared nested prefixes across methods",
+  "label_model": {"name": "authors Snorkel fork LabelModel", "epochs": 500, "seed": 123, "device": "cpu"},
+  "repair": {"lf_acc_thresh": 0.7, "instance_acc_thresh": 0.8, "instance_acc_on_valid": false, "use_non_abstain": false, "time_limit_seconds": 120},
+  "downstream": {"representation": "TF-IDF fitted only on training-pool text", "classifier": "logistic regression", "C": 100, "loss_weight_sum": 1, "gold_total_weight": 0.5, "weak_total_weight": 0.5},
+  "primary_metric": "macro F1 on held-out test",
+  "secondary_metrics": ["spam recall", "accuracy", "weak-label coverage", "repair target realization", "runtime", "actual tree nodes"],
+  "label_budget_scope": "Unique queried training labels, including any real development labels that influence choices. Dataset curator labels for split summaries and final evaluation are inaccessible to acquisition/repair/classification.",
+  "development": "Synthetic fixtures only; do not tune configuration after seeing test results.",
+  "initial_rules": "Frozen public Witan-derived trees from authors; prior creation cost is not measured. This is incremental label efficiency, not total human-labor efficiency.",
+  "paper_mode": "Oracle-balanced correct/error feedback on the full cleaned dataset. Report separately; it is not a fair query-budget result.",
+  "scope": "Initial useful reproduction, not reproduction of every paper dataset, LLM baseline or figure. Active acquisition is deferred until random-query baseline is verified."
+}

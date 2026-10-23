@@ -1,0 +1,31 @@
+test_indistinguishable_text_targets_are_diagnosed (test_adapter.AdapterTests.test_indistinguishable_text_targets_are_diagnosed) ... .venv/Lib/site-packages/pulp/apis/coin_api.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='nul' mode='w' encoding='cp936'>
+  pipe = open(self.optionsDict["logPath"], "w")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_invalid_solver_falls_back_instead_of_counting_repair (test_adapter.AdapterTests.test_invalid_solver_falls_back_instead_of_counting_repair) ... ok
+test_original_rule_counts_and_binary_mapping (test_adapter.AdapterTests.test_original_rule_counts_and_binary_mapping) ... ok
+test_solver_validation_rejects_fractional_and_infeasible (test_adapter.AdapterTests.test_solver_validation_rejects_fractional_and_infeasible) ... ok
+test_synthetic_repair_changes_outputs_without_mutating_input (test_adapter.AdapterTests.test_synthetic_repair_changes_outputs_without_mutating_input) ... .venv/Lib/site-packages/pulp/apis/coin_api.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='nul' mode='w' encoding='cp936'>
+  pipe = open(self.optionsDict["logPath"], "w")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_class_balance_preserves_both_source_masses_after_gold_replacement (test_balanced_replay.BalancedReplayTests.test_class_balance_preserves_both_source_masses_after_gold_replacement) ... ok
+test_missing_gold_class_does_not_steal_weak_mass_or_invent_labels (test_balanced_replay.BalancedReplayTests.test_missing_gold_class_does_not_steal_weak_mass_or_invent_labels) ... ok
+test_prefix_reuse_does_not_expose_later_paid_labels_or_increase_budget (test_balanced_replay.BalancedReplayTests.test_prefix_reuse_does_not_expose_later_paid_labels_or_increase_budget) ... ok
+test_single_source_gets_total_mass_one_and_weak_ignores_gold (test_balanced_replay.BalancedReplayTests.test_single_source_gets_total_mass_one_and_weak_ignores_gold) ... ok
+test_training_only_anchor_has_no_test_output_and_uses_only_provided_gold (test_balanced_replay.BalancedReplayTests.test_training_only_anchor_has_no_test_output_and_uses_only_provided_gold) ... ok
+test_cleaner_matches_author_corner_cases (test_protocol.ProtocolTests.test_cleaner_matches_author_corner_cases) ... ok
+test_duplicate_group_split_never_crosses_boundary (test_protocol.ProtocolTests.test_duplicate_group_split_never_crosses_boundary) ... ok
+test_feature_interface_removes_all_labels (test_protocol.ProtocolTests.test_feature_interface_removes_all_labels) ... ok
+test_gold_replaces_pseudo_and_uncovered_examples_stay_excluded (test_protocol.ProtocolTests.test_gold_replaces_pseudo_and_uncovered_examples_stay_excluded) ... ok
+test_official_split_retained_and_training_overlap_removed (test_protocol.ProtocolTests.test_official_split_retained_and_training_overlap_removed) ... ok
+test_one_class_and_empty_training_have_explicit_behavior (test_protocol.ProtocolTests.test_one_class_and_empty_training_have_explicit_behavior) ... ok
+test_paper_global_accuracy_counts_abstention_in_denominator (test_protocol.ProtocolTests.test_paper_global_accuracy_counts_abstention_in_denominator) ... ok
+test_queries_charge_unique_training_ids_at_first_reveal (test_protocol.ProtocolTests.test_queries_charge_unique_training_ids_at_first_reveal) ... ok
+test_random_queries_are_nested_and_reproducible (test_protocol.ProtocolTests.test_random_queries_are_nested_and_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.147s
+
+OK
+

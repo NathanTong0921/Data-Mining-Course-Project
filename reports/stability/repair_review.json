@@ -1,0 +1,193 @@
+{
+  "status": "passed",
+  "review_date_local": "2026-10-20",
+  "scope": "Read-only artifact verification; no training, new repair, label queries or test metrics. Only this review JSON is written.",
+  "checks": {
+    "current_source_hashes_match_snapshot": true,
+    "current_protocol_matches_snapshot": true,
+    "copied_protocol_exact_bytes_match": true,
+    "four_cases_five_successful_workers": true
+  },
+  "cases": [
+    {
+      "case": "agnews_budget_seed_2_b150",
+      "checks": {
+        "target_file_sha_unchanged": true,
+        "payload_sha_unchanged": true,
+        "initial_rules_sha_unchanged": true,
+        "target_payload_equals_frozen_array": true,
+        "historical_objective_summary_match": true,
+        "historical_full_target_not_claimed_verified": true,
+        "queried_labels_only": true,
+        "target_summary_recomputed": true,
+        "historical_label_source_unchanged": true,
+        "historical_diagnostic_unchanged": true
+      },
+      "runs": [
+        {
+          "mode": "no_trace",
+          "checks": {
+            "worker_completed_and_reaped": true,
+            "query_outputs_recomputed_equal": true,
+            "target_match_recomputed": true,
+            "tree_fingerprint_recomputed": true,
+            "actual_node_count_recomputed": true,
+            "pool_ids_original_order": true,
+            "matrix_sha_matches": true,
+            "weak_labels_sha_matches": true,
+            "same_payload_command": true
+          },
+          "status": "repaired",
+          "tree_seconds": 163.42988419998437,
+          "target_match_rate": 1.0,
+          "target_mismatch_count": 0,
+          "nodes_after_total": 677
+        }
+      ]
+    },
+    {
+      "case": "agnews_paper_seed_1_b150",
+      "checks": {
+        "target_file_sha_unchanged": true,
+        "payload_sha_unchanged": true,
+        "initial_rules_sha_unchanged": true,
+        "target_payload_equals_frozen_array": true,
+        "historical_objective_summary_match": true,
+        "historical_full_target_not_claimed_verified": true,
+        "queried_labels_only": true,
+        "target_summary_recomputed": true,
+        "historical_label_source_unchanged": true,
+        "historical_diagnostic_unchanged": true
+      },
+      "runs": [
+        {
+          "mode": "no_trace",
+          "checks": {
+            "worker_completed_and_reaped": true,
+            "query_outputs_recomputed_equal": true,
+            "target_match_recomputed": true,
+            "tree_fingerprint_recomputed": true,
+            "actual_node_count_recomputed": true,
+            "pool_ids_original_order": true,
+            "matrix_sha_matches": true,
+            "weak_labels_sha_matches": true,
+            "same_payload_command": true
+          },
+          "status": "repaired",
+          "tree_seconds": 75.2776136000175,
+          "target_match_rate": 1.0,
+          "target_mismatch_count": 0,
+          "nodes_after_total": 667
+        }
+      ]
+    },
+    {
+      "case": "sms_budget_seed_1_b150",
+      "checks": {
+        "target_file_sha_unchanged": true,
+        "payload_sha_unchanged": true,
+        "initial_rules_sha_unchanged": true,
+        "target_payload_equals_frozen_array": true,
+        "historical_objective_summary_match": true,
+        "historical_full_target_not_claimed_verified": true,
+        "queried_labels_only": true,
+        "target_summary_recomputed": true,
+        "historical_label_source_unchanged": true,
+        "historical_diagnostic_unchanged": true
+      },
+      "runs": [
+        {
+          "mode": "no_trace",
+          "checks": {
+            "worker_completed_and_reaped": true,
+            "query_outputs_recomputed_equal": true,
+            "target_match_recomputed": true,
+            "tree_fingerprint_recomputed": true,
+            "actual_node_count_recomputed": true,
+            "pool_ids_original_order": true,
+            "matrix_sha_matches": true,
+            "weak_labels_sha_matches": true,
+            "same_payload_command": true
+          },
+          "status": "partial_target_realization",
+          "tree_seconds": 102.40392430004431,
+          "target_match_rate": 0.9964705882352941,
+          "target_mismatch_count": 9,
+          "nodes_after_total": 1411
+        },
+        {
+          "mode": "trace",
+          "checks": {
+            "worker_completed_and_reaped": true,
+            "query_outputs_recomputed_equal": true,
+            "target_match_recomputed": true,
+            "tree_fingerprint_recomputed": true,
+            "actual_node_count_recomputed": true,
+            "pool_ids_original_order": true,
+            "matrix_sha_matches": true,
+            "weak_labels_sha_matches": true,
+            "same_payload_command": true
+          },
+          "status": "partial_target_realization",
+          "tree_seconds": 296.69079109997256,
+          "target_match_rate": 0.9964705882352941,
+          "target_mismatch_count": 9,
+          "nodes_after_total": 1411
+        }
+      ]
+    },
+    {
+      "case": "sms_budget_seed_3_b150",
+      "checks": {
+        "target_file_sha_unchanged": true,
+        "payload_sha_unchanged": true,
+        "initial_rules_sha_unchanged": true,
+        "target_payload_equals_frozen_array": true,
+        "historical_objective_summary_match": true,
+        "historical_full_target_not_claimed_verified": true,
+        "queried_labels_only": true,
+        "target_summary_recomputed": true,
+        "historical_label_source_unchanged": true,
+        "historical_diagnostic_unchanged": true
+      },
+      "runs": [
+        {
+          "mode": "no_trace",
+          "checks": {
+            "worker_completed_and_reaped": true,
+            "query_outputs_recomputed_equal": true,
+            "target_match_recomputed": true,
+            "tree_fingerprint_recomputed": true,
+            "actual_node_count_recomputed": true,
+            "pool_ids_original_order": true,
+            "matrix_sha_matches": true,
+            "weak_labels_sha_matches": true,
+            "same_payload_command": true
+          },
+          "status": "partial_target_realization",
+          "tree_seconds": 94.15927780000493,
+          "target_match_rate": 0.9929411764705882,
+          "target_mismatch_count": 18,
+          "nodes_after_total": 1827
+        }
+      ]
+    }
+  ],
+  "paired_trace_comparison": {
+    "pool_lf_matrix_elementwise_equal": true,
+    "pool_weak_labels_elementwise_equal": true,
+    "query_outputs_elementwise_equal": true,
+    "tree_fingerprints_equal": true,
+    "no_trace_tree_seconds": 102.40392430004431,
+    "trace_tree_seconds": 296.69079109997256,
+    "ratio": 2.897259974438735,
+    "repetitions": 1
+  },
+  "interpretation_constraints": [
+    "Only one sequential traced/untraced pair: 2.897x is descriptive, not a repeated performance estimate.",
+    "AG News budget no-trace repair took 163.43 seconds, exceeding the historical 120-second cap; not all historical timeouts can be attributed only to tracing.",
+    "Both SMS cases retain partial_target_realization (9 and 18 differing LF outputs), not complete target satisfaction.",
+    "Historical full MILP targets were not stored. Historical objective and available summary match, but elementwise target identity with old runs is unverified.",
+    "No new downstream test metric exists in this diagnostic; runtime completion does not establish improved classifier performance."
+  ]
+}

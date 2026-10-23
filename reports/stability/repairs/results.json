@@ -1,0 +1,1100 @@
+[
+  {
+    "case": "sms_budget_seed_1_b150",
+    "manifest": {
+      "case": "sms_budget_seed_1_b150",
+      "dataset": "sms",
+      "mode": "budget",
+      "seed": 1,
+      "query_count": 150,
+      "pool_rows": 4393,
+      "source_csv_sha256": "1d637a58bbbc100894114ebf6e572e3cbf5724ad336d5f3bf0f8e2a7c314d07c",
+      "sources": {
+        "config": "outputs/sms_budget/config.json",
+        "config_sha256": "374f74f96b9839352a3bb064818794b1de9ad0c2a308c68b84d5ecb692a299b8",
+        "labels": "outputs/sms_budget/seed_1/query_ledger.jsonl",
+        "labels_sha256": "7b42908eb960660d64ba9b3030ac2afaa39110713151a80e9eb2916bac9615c8",
+        "old_diagnostic": "outputs/sms_budget/seed_1/budget_150/repair.json",
+        "old_diagnostic_sha256": "3879027a145922fb479c7f8e571b6f01b23da183c09ccc4909fb8dc8e26e423b"
+      },
+      "initial_rules_sha256": "488349d21140a0ffec4abb006d426bdee77a08ea92f5b039933ef851687bee6b",
+      "frozen_target_sha256": "eb5fecd6bfda3850afff09148575b6127dfc35331be8dd7f724bfccd47c14726",
+      "payload_sha256": "dc08fb84e6706da08686a13f8267116568955de856217a0da0aa19249a73fafd",
+      "parameters": {
+        "lf_acc_thresh": 0.7,
+        "instance_acc_thresh": 0.8,
+        "min_non_abstain_thresh": 0.8,
+        "instance_acc_on_valid": false,
+        "use_non_abstain": false
+      },
+      "solver": {
+        "valid": true,
+        "proven_optimal": true,
+        "time_limit_seconds": 120,
+        "seconds": 5.707614499959163,
+        "status_code": 1,
+        "status": "Optimal",
+        "solution_status_code": 1,
+        "solution_status": "Optimal Solution Found",
+        "validation": {
+          "valid": true,
+          "violations_count": 0,
+          "violations": [],
+          "variables_checked": 22950,
+          "constraints_checked": 20567,
+          "tolerance": 1e-05
+        },
+        "objective_flips": 1854.0,
+        "total_seconds": 6.5579719000379555,
+        "time_limit_reached": false,
+        "log_tail": "MixedIntegerRounding2 was tried 6 times and created 300 cuts of which 0 were active after adding rounds of cuts (0.024 seconds)\nFlowCover was tried 6 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.030 seconds)\nTwoMirCuts was tried 6 times and created 22888 cuts of which 0 were active after adding rounds of cuts (1.192 seconds)\nZeroHalf was tried 6 times and created 7402 cuts of which 0 were active after adding rounds of cuts (3.812 seconds)\n\nResult - Optimal solution found\n\nObjective value:                1854.00000000\nEnumerated nodes:               0\nTotal iterations:               4018\nTime (CPU seconds):             4.43\nTime (Wallclock seconds):       4.43\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       4.60   (Wallclock seconds):       4.60\n"
+      },
+      "historical_objective": 1854.0,
+      "historical_objective_matches": true,
+      "historical_target_summary_matches": true,
+      "historical_full_target_identity_verified": false,
+      "target_identity_note": "Historical full target was not saved; only objective and summary can be compared.",
+      "query_requirements_solver_target": {
+        "all_requirements_met": true,
+        "failing_lf_accuracy_count": 0,
+        "failing_instance_accuracy_count": 0,
+        "failing_instance_coverage_count": 0,
+        "lf_accuracy_including_abstentions": [
+          0.8533333333333334,
+          0.7333333333333333,
+          0.8866666666666667,
+          0.86,
+          0.8333333333333334,
+          0.86,
+          0.7733333333333333,
+          0.8266666666666667,
+          0.8466666666666667,
+          0.8133333333333334,
+          0.82,
+          0.86,
+          0.8266666666666667,
+          0.82,
+          0.9,
+          0.7333333333333333,
+          0.7533333333333333
+        ],
+        "mean_non_abstain_fraction": 0.831764705882353
+      },
+      "test_labels_parsed": false,
+      "new_label_queries": 0,
+      "historical_trace_seconds": 120.00023059995146
+    },
+    "runs": [
+      {
+        "case": "sms_budget_seed_1_b150",
+        "trace": false,
+        "watchdog": {
+          "status": "completed",
+          "startup_limit_seconds": 60,
+          "repair_limit_seconds": 600,
+          "command": [
+            ".venv/Scripts/python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "project.repair_worker",
+            "--payload",
+            "outputs/stability_20261020/repairs/sms_budget_seed_1_b150/payload.pkl",
+            "--output",
+            "outputs/stability_20261020/repairs/sms_budget_seed_1_b150/no_trace"
+          ],
+          "pid": 88316,
+          "startup_seconds": 6.582381999993231,
+          "returncode": 0,
+          "process_reaped": true,
+          "total_seconds": 110.23218290001387,
+          "stage_wall_seconds": 103.63419790001353
+        },
+        "result": {
+          "status": "partial_target_realization",
+          "trace": false,
+          "trace_events": 0,
+          "internal_time_limit": null,
+          "tree_seconds": 102.40392430004431,
+          "per_rule_timing": [
+            {
+              "rule_index": 0,
+              "fix_violations_seconds": 4.2029258000548
+            },
+            {
+              "rule_index": 1,
+              "fix_violations_seconds": 5.021222999959718
+            },
+            {
+              "rule_index": 2,
+              "fix_violations_seconds": 3.9596035999711603
+            },
+            {
+              "rule_index": 3,
+              "fix_violations_seconds": 8.964362099999562
+            },
+            {
+              "rule_index": 4,
+              "fix_violations_seconds": 6.81707509997068
+            },
+            {
+              "rule_index": 5,
+              "fix_violations_seconds": 7.075221200007945
+            },
+            {
+              "rule_index": 6,
+              "fix_violations_seconds": 3.640197000000626
+            },
+            {
+              "rule_index": 7,
+              "fix_violations_seconds": 8.35853979998501
+            },
+            {
+              "rule_index": 8,
+              "fix_violations_seconds": 7.723614000016823
+            },
+            {
+              "rule_index": 9,
+              "fix_violations_seconds": 2.0106438000220805
+            },
+            {
+              "rule_index": 10,
+              "fix_violations_seconds": 5.696432799973991
+            },
+            {
+              "rule_index": 11,
+              "fix_violations_seconds": 3.2595169999985956
+            },
+            {
+              "rule_index": 12,
+              "fix_violations_seconds": 6.924970199994277
+            },
+            {
+              "rule_index": 13,
+              "fix_violations_seconds": 8.046851899998728
+            },
+            {
+              "rule_index": 14,
+              "fix_violations_seconds": 3.7958984000142664
+            },
+            {
+              "rule_index": 15,
+              "fix_violations_seconds": 8.010552300023846
+            },
+            {
+              "rule_index": 16,
+              "fix_violations_seconds": 8.716250700003002
+            }
+          ],
+          "target_match_rate": 0.9964705882352941,
+          "target_mismatch_count": 9,
+          "requested_flip_realization_rate": 0.9951456310679612,
+          "actual_output_flips": 1845,
+          "nodes_after": [
+            53,
+            107,
+            65,
+            103,
+            107,
+            73,
+            105,
+            87,
+            75,
+            59,
+            97,
+            69,
+            67,
+            81,
+            55,
+            107,
+            101
+          ],
+          "nodes_after_total": 1411,
+          "tree_sha256": "73bdbb9601298bfafb3fa7e113b4f1c35e23eb69a79fc7ce34e8e79e96843503",
+          "query_outputs_sha256": "f53537f70cf83338714a6e99b01ba9f073b38fe34373df7bf70109741710fa06",
+          "pool_rule_stats": {
+            "n_rows": 4393,
+            "n_rules": 17,
+            "coverage": 1.0,
+            "conflict_rate": 0.26496699294331894,
+            "conflict_rate_on_covered": 0.26496699294331894,
+            "mean_firing_rules": 14.554518552242204
+          },
+          "label_model_status": "fitted",
+          "label_model_seconds": 4.40309709997382,
+          "lf_matrix_sha256": "93f3a4263f5f3b5c9915ecd24496f371ccaf5ca5fd7cfd3248ff54a14a4f9d6c",
+          "weak_labels_sha256": "c0f66ba8b48ac648bfd548c7b8db4b28bf1a5362195e025e6a85e0e6b7a13adb",
+          "label_model_seed": 123,
+          "label_model_epochs": 500,
+          "query_requirements_after": {
+            "all_requirements_met": false,
+            "failing_lf_accuracy_count": 0,
+            "failing_instance_accuracy_count": 5,
+            "failing_instance_coverage_count": 0,
+            "lf_accuracy_including_abstentions": [
+              0.8533333333333334,
+              0.7266666666666667,
+              0.8866666666666667,
+              0.86,
+              0.8266666666666667,
+              0.86,
+              0.7733333333333333,
+              0.82,
+              0.8466666666666667,
+              0.8066666666666666,
+              0.8066666666666666,
+              0.8533333333333334,
+              0.8266666666666667,
+              0.82,
+              0.9,
+              0.72,
+              0.7533333333333333
+            ],
+            "mean_non_abstain_fraction": 0.8282352941176471
+          }
+        }
+      },
+      {
+        "case": "sms_budget_seed_1_b150",
+        "trace": true,
+        "watchdog": {
+          "status": "completed",
+          "startup_limit_seconds": 60,
+          "repair_limit_seconds": 600,
+          "command": [
+            ".venv/Scripts/python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "project.repair_worker",
+            "--payload",
+            "outputs/stability_20261020/repairs/sms_budget_seed_1_b150/payload.pkl",
+            "--output",
+            "outputs/stability_20261020/repairs/sms_budget_seed_1_b150/trace",
+            "--trace"
+          ],
+          "pid": 88284,
+          "startup_seconds": 5.025744599988684,
+          "returncode": 0,
+          "process_reaped": true,
+          "total_seconds": 302.877557699976,
+          "stage_wall_seconds": 297.83937890001107
+        },
+        "result": {
+          "status": "partial_target_realization",
+          "trace": true,
+          "trace_events": 122516998,
+          "internal_time_limit": null,
+          "tree_seconds": 296.69079109997256,
+          "per_rule_timing": [
+            {
+              "rule_index": 0,
+              "fix_violations_seconds": 14.989748799998779
+            },
+            {
+              "rule_index": 1,
+              "fix_violations_seconds": 17.283272800035775
+            },
+            {
+              "rule_index": 2,
+              "fix_violations_seconds": 15.24234489997616
+            },
+            {
+              "rule_index": 3,
+              "fix_violations_seconds": 32.49900050001452
+            },
+            {
+              "rule_index": 4,
+              "fix_violations_seconds": 20.720485600002576
+            },
+            {
+              "rule_index": 5,
+              "fix_violations_seconds": 20.778586300031748
+            },
+            {
+              "rule_index": 6,
+              "fix_violations_seconds": 10.587573800003156
+            },
+            {
+              "rule_index": 7,
+              "fix_violations_seconds": 22.539473499986343
+            },
+            {
+              "rule_index": 8,
+              "fix_violations_seconds": 23.139541600015946
+            },
+            {
+              "rule_index": 9,
+              "fix_violations_seconds": 5.8874752999981865
+            },
+            {
+              "rule_index": 10,
+              "fix_violations_seconds": 16.676026000001002
+            },
+            {
+              "rule_index": 11,
+              "fix_violations_seconds": 9.108653800038155
+            },
+            {
+              "rule_index": 12,
+              "fix_violations_seconds": 18.537790199974552
+            },
+            {
+              "rule_index": 13,
+              "fix_violations_seconds": 19.808402199996635
+            },
+            {
+              "rule_index": 14,
+              "fix_violations_seconds": 9.756329900003038
+            },
+            {
+              "rule_index": 15,
+              "fix_violations_seconds": 18.5934191000415
+            },
+            {
+              "rule_index": 16,
+              "fix_violations_seconds": 20.219273299968336
+            }
+          ],
+          "target_match_rate": 0.9964705882352941,
+          "target_mismatch_count": 9,
+          "requested_flip_realization_rate": 0.9951456310679612,
+          "actual_output_flips": 1845,
+          "nodes_after": [
+            53,
+            107,
+            65,
+            103,
+            107,
+            73,
+            105,
+            87,
+            75,
+            59,
+            97,
+            69,
+            67,
+            81,
+            55,
+            107,
+            101
+          ],
+          "nodes_after_total": 1411,
+          "tree_sha256": "73bdbb9601298bfafb3fa7e113b4f1c35e23eb69a79fc7ce34e8e79e96843503",
+          "query_outputs_sha256": "f53537f70cf83338714a6e99b01ba9f073b38fe34373df7bf70109741710fa06",
+          "pool_rule_stats": {
+            "n_rows": 4393,
+            "n_rules": 17,
+            "coverage": 1.0,
+            "conflict_rate": 0.26496699294331894,
+            "conflict_rate_on_covered": 0.26496699294331894,
+            "mean_firing_rules": 14.554518552242204
+          },
+          "label_model_status": "fitted",
+          "label_model_seconds": 0.5242675000336021,
+          "lf_matrix_sha256": "93f3a4263f5f3b5c9915ecd24496f371ccaf5ca5fd7cfd3248ff54a14a4f9d6c",
+          "weak_labels_sha256": "c0f66ba8b48ac648bfd548c7b8db4b28bf1a5362195e025e6a85e0e6b7a13adb",
+          "label_model_seed": 123,
+          "label_model_epochs": 500,
+          "query_requirements_after": {
+            "all_requirements_met": false,
+            "failing_lf_accuracy_count": 0,
+            "failing_instance_accuracy_count": 5,
+            "failing_instance_coverage_count": 0,
+            "lf_accuracy_including_abstentions": [
+              0.8533333333333334,
+              0.7266666666666667,
+              0.8866666666666667,
+              0.86,
+              0.8266666666666667,
+              0.86,
+              0.7733333333333333,
+              0.82,
+              0.8466666666666667,
+              0.8066666666666666,
+              0.8066666666666666,
+              0.8533333333333334,
+              0.8266666666666667,
+              0.82,
+              0.9,
+              0.72,
+              0.7533333333333333
+            ],
+            "mean_non_abstain_fraction": 0.8282352941176471
+          }
+        }
+      }
+    ],
+    "trace_comparison": {
+      "tree_fingerprint_equal": true,
+      "query_outputs_equal": true,
+      "pool_lf_matrix_equal": true,
+      "pool_weak_labels_equal": true,
+      "trace_over_no_trace_tree_time_ratio": 2.897259974438735,
+      "timing_repetitions": 1,
+      "timing_note": "One sequential pair, descriptive timing only; not a repeated performance benchmark."
+    }
+  },
+  {
+    "case": "sms_budget_seed_3_b150",
+    "manifest": {
+      "case": "sms_budget_seed_3_b150",
+      "dataset": "sms",
+      "mode": "budget",
+      "seed": 3,
+      "query_count": 150,
+      "pool_rows": 4393,
+      "source_csv_sha256": "1d637a58bbbc100894114ebf6e572e3cbf5724ad336d5f3bf0f8e2a7c314d07c",
+      "sources": {
+        "config": "outputs/sms_budget/config.json",
+        "config_sha256": "374f74f96b9839352a3bb064818794b1de9ad0c2a308c68b84d5ecb692a299b8",
+        "labels": "outputs/sms_budget/seed_3/query_ledger.jsonl",
+        "labels_sha256": "17f4a403589e9cdbd6a79369a34cfe44343bd1eb28aa2fe519ec8a133c1d18c4",
+        "old_diagnostic": "outputs/sms_budget/seed_3/budget_150/repair.json",
+        "old_diagnostic_sha256": "17fda802d113f7b8373006aaa19e467fa0fe876fb79527500b1848e3b2fe6bc8"
+      },
+      "initial_rules_sha256": "488349d21140a0ffec4abb006d426bdee77a08ea92f5b039933ef851687bee6b",
+      "frozen_target_sha256": "2cb423edaaef00b695a61054106bb56adf5ba843aa69ab97de5c8de4a054a170",
+      "payload_sha256": "5bc4d71206c982f9817e958415cc79c6ac114176db7e0bd4c10762f3d386c152",
+      "parameters": {
+        "lf_acc_thresh": 0.7,
+        "instance_acc_thresh": 0.8,
+        "min_non_abstain_thresh": 0.8,
+        "instance_acc_on_valid": false,
+        "use_non_abstain": false
+      },
+      "solver": {
+        "valid": true,
+        "proven_optimal": true,
+        "time_limit_seconds": 120,
+        "seconds": 5.370342599984724,
+        "status_code": 1,
+        "status": "Optimal",
+        "solution_status_code": 1,
+        "solution_status": "Optimal Solution Found",
+        "validation": {
+          "valid": true,
+          "violations_count": 0,
+          "violations": [],
+          "variables_checked": 22950,
+          "constraints_checked": 20567,
+          "tolerance": 1e-05
+        },
+        "objective_flips": 1857.0,
+        "total_seconds": 6.5991112000192516,
+        "time_limit_reached": false,
+        "log_tail": "MixedIntegerRounding2 was tried 6 times and created 300 cuts of which 0 were active after adding rounds of cuts (0.024 seconds)\nFlowCover was tried 6 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.028 seconds)\nTwoMirCuts was tried 6 times and created 22132 cuts of which 0 were active after adding rounds of cuts (1.156 seconds)\nZeroHalf was tried 6 times and created 7104 cuts of which 0 were active after adding rounds of cuts (4.028 seconds)\n\nResult - Optimal solution found\n\nObjective value:                1857.00000000\nEnumerated nodes:               0\nTotal iterations:               3892\nTime (CPU seconds):             4.64\nTime (Wallclock seconds):       4.64\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       4.82   (Wallclock seconds):       4.82\n"
+      },
+      "historical_objective": 1857.0,
+      "historical_objective_matches": true,
+      "historical_target_summary_matches": true,
+      "historical_full_target_identity_verified": false,
+      "target_identity_note": "Historical full target was not saved; only objective and summary can be compared.",
+      "query_requirements_solver_target": {
+        "all_requirements_met": true,
+        "failing_lf_accuracy_count": 0,
+        "failing_instance_accuracy_count": 0,
+        "failing_instance_coverage_count": 0,
+        "lf_accuracy_including_abstentions": [
+          0.8133333333333334,
+          0.82,
+          0.8266666666666667,
+          0.8533333333333334,
+          0.86,
+          0.8066666666666666,
+          0.8,
+          0.8133333333333334,
+          0.84,
+          0.8666666666666667,
+          0.78,
+          0.8333333333333334,
+          0.82,
+          0.8333333333333334,
+          0.8866666666666667,
+          0.7866666666666666,
+          0.76
+        ],
+        "mean_non_abstain_fraction": 0.8372549019607843
+      },
+      "test_labels_parsed": false,
+      "new_label_queries": 0,
+      "historical_trace_seconds": 120.000237500004
+    },
+    "runs": [
+      {
+        "case": "sms_budget_seed_3_b150",
+        "trace": false,
+        "watchdog": {
+          "status": "completed",
+          "startup_limit_seconds": 60,
+          "repair_limit_seconds": 600,
+          "command": [
+            ".venv/Scripts/python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "project.repair_worker",
+            "--payload",
+            "outputs/stability_20261020/repairs/sms_budget_seed_3_b150/payload.pkl",
+            "--output",
+            "outputs/stability_20261020/repairs/sms_budget_seed_3_b150/no_trace"
+          ],
+          "pid": 78208,
+          "startup_seconds": 5.606707099999767,
+          "returncode": 0,
+          "process_reaped": true,
+          "total_seconds": 101.07515260000946,
+          "stage_wall_seconds": 95.45604020002065
+        },
+        "result": {
+          "status": "partial_target_realization",
+          "trace": false,
+          "trace_events": 0,
+          "internal_time_limit": null,
+          "tree_seconds": 94.15927780000493,
+          "per_rule_timing": [
+            {
+              "rule_index": 0,
+              "fix_violations_seconds": 1.4708670999971218
+            },
+            {
+              "rule_index": 1,
+              "fix_violations_seconds": 7.943436500034295
+            },
+            {
+              "rule_index": 2,
+              "fix_violations_seconds": 2.872801400022581
+            },
+            {
+              "rule_index": 3,
+              "fix_violations_seconds": 6.64506569999503
+            },
+            {
+              "rule_index": 4,
+              "fix_violations_seconds": 4.23879620002117
+            },
+            {
+              "rule_index": 5,
+              "fix_violations_seconds": 4.890803700021934
+            },
+            {
+              "rule_index": 6,
+              "fix_violations_seconds": 9.04966840002453
+            },
+            {
+              "rule_index": 7,
+              "fix_violations_seconds": 7.109126100025605
+            },
+            {
+              "rule_index": 8,
+              "fix_violations_seconds": 7.191886599990539
+            },
+            {
+              "rule_index": 9,
+              "fix_violations_seconds": 3.164884199970402
+            },
+            {
+              "rule_index": 10,
+              "fix_violations_seconds": 7.210485699994024
+            },
+            {
+              "rule_index": 11,
+              "fix_violations_seconds": 2.09278299997095
+            },
+            {
+              "rule_index": 12,
+              "fix_violations_seconds": 6.6985046999761835
+            },
+            {
+              "rule_index": 13,
+              "fix_violations_seconds": 7.877779599977657
+            },
+            {
+              "rule_index": 14,
+              "fix_violations_seconds": 1.685677699977532
+            },
+            {
+              "rule_index": 15,
+              "fix_violations_seconds": 7.625297099992167
+            },
+            {
+              "rule_index": 16,
+              "fix_violations_seconds": 6.037280799995642
+            }
+          ],
+          "target_match_rate": 0.9929411764705882,
+          "target_mismatch_count": 18,
+          "requested_flip_realization_rate": 0.9983844911147012,
+          "actual_output_flips": 1869,
+          "nodes_after": [
+            111,
+            109,
+            73,
+            75,
+            121,
+            89,
+            149,
+            77,
+            147,
+            101,
+            153,
+            97,
+            101,
+            81,
+            51,
+            151,
+            141
+          ],
+          "nodes_after_total": 1827,
+          "tree_sha256": "677d6d33efd7d59ab5d7d7ef87df840183f5378d6de2575433a5e8dbdb2ac7e1",
+          "query_outputs_sha256": "59a5c9aa9de2705faba4a8350209ec3c622f13f85dfbccbbdcc11443821ba102",
+          "pool_rule_stats": {
+            "n_rows": 4393,
+            "n_rules": 17,
+            "coverage": 1.0,
+            "conflict_rate": 0.26269064420669247,
+            "conflict_rate_on_covered": 0.26269064420669247,
+            "mean_firing_rules": 14.923742317323013
+          },
+          "label_model_status": "fitted",
+          "label_model_seconds": 0.43546389997936785,
+          "lf_matrix_sha256": "6e3e9d47c05ec59065e32429e5e9f932d7b9e57d0802a8f786430b69be08c291",
+          "weak_labels_sha256": "de8a393c2813d54988090b8b1197fe1f00c9c256a714f9822fcf45406e12dee7",
+          "label_model_seed": 123,
+          "label_model_epochs": 500,
+          "query_requirements_after": {
+            "all_requirements_met": false,
+            "failing_lf_accuracy_count": 0,
+            "failing_instance_accuracy_count": 2,
+            "failing_instance_coverage_count": 0,
+            "lf_accuracy_including_abstentions": [
+              0.8333333333333334,
+              0.8133333333333334,
+              0.8266666666666667,
+              0.8533333333333334,
+              0.8733333333333333,
+              0.8066666666666666,
+              0.8066666666666666,
+              0.8133333333333334,
+              0.84,
+              0.8733333333333333,
+              0.7933333333333333,
+              0.8466666666666667,
+              0.82,
+              0.8333333333333334,
+              0.8866666666666667,
+              0.8,
+              0.76
+            ],
+            "mean_non_abstain_fraction": 0.8419607843137255
+          }
+        }
+      }
+    ],
+    "trace_comparison": null
+  },
+  {
+    "case": "agnews_budget_seed_2_b150",
+    "manifest": {
+      "case": "agnews_budget_seed_2_b150",
+      "dataset": "agnews",
+      "mode": "budget",
+      "seed": 2,
+      "query_count": 150,
+      "pool_rows": 59996,
+      "source_csv_sha256": "1bee078a8bfd1a7768a8f11ee178c3c2a779e4600597a4413436050ac521af50",
+      "sources": {
+        "config": "outputs/agnews_budget/config.json",
+        "config_sha256": "ef4abf7b2155a799452a58971d538d1b2fff76050d61fb9adec413222c33408a",
+        "labels": "outputs/agnews_budget/seed_2/query_ledger.jsonl",
+        "labels_sha256": "65eb3f47cba54dbcfd50f77bdc67b310390d37edf1ba230b4fbc64467f93f2c6",
+        "old_diagnostic": "outputs/agnews_budget/seed_2/budget_150/repair.json",
+        "old_diagnostic_sha256": "73ec800232e07716da4444bcb5c19433737001990c9200d02a03a34405bed1b6"
+      },
+      "initial_rules_sha256": "9732db885e523afd96efd5bea0550a98e865a458c92510cc493eaaf587fd024a",
+      "frozen_target_sha256": "8d29d20569107c549df27ba42571395cf08a45e3b7a5640c4701f75b9aa1c8c7",
+      "payload_sha256": "3f2bfa3398dfa6d77b76764a6dbb4e9e1664978f9b507e6ace1905b6ae001124",
+      "parameters": {
+        "lf_acc_thresh": 0.7,
+        "instance_acc_thresh": 0.8,
+        "min_non_abstain_thresh": 0.8,
+        "instance_acc_on_valid": false,
+        "use_non_abstain": false
+      },
+      "solver": {
+        "valid": true,
+        "proven_optimal": true,
+        "time_limit_seconds": 120,
+        "seconds": 3.5404644000227563,
+        "status_code": 1,
+        "status": "Optimal",
+        "solution_status_code": 1,
+        "solution_status": "Optimal Solution Found",
+        "validation": {
+          "valid": true,
+          "violations_count": 0,
+          "violations": [],
+          "variables_checked": 12150,
+          "constraints_checked": 10959,
+          "tolerance": 1e-05
+        },
+        "objective_flips": 1081.0,
+        "total_seconds": 4.209532700013369,
+        "time_limit_reached": false,
+        "log_tail": "MixedIntegerRounding2 was tried 16 times and created 348 cuts of which 0 were active after adding rounds of cuts (0.032 seconds)\nFlowCover was tried 16 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.030 seconds)\nTwoMirCuts was tried 16 times and created 12956 cuts of which 0 were active after adding rounds of cuts (0.528 seconds)\nZeroHalf was tried 16 times and created 2170 cuts of which 0 were active after adding rounds of cuts (0.912 seconds)\n\nResult - Optimal solution found\n\nObjective value:                1081.00000000\nEnumerated nodes:               0\nTotal iterations:               2687\nTime (CPU seconds):             3.19\nTime (Wallclock seconds):       3.19\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       3.28   (Wallclock seconds):       3.28\n"
+      },
+      "historical_objective": 1081.0,
+      "historical_objective_matches": true,
+      "historical_target_summary_matches": true,
+      "historical_full_target_identity_verified": false,
+      "target_identity_note": "Historical full target was not saved; only objective and summary can be compared.",
+      "query_requirements_solver_target": {
+        "all_requirements_met": true,
+        "failing_lf_accuracy_count": 0,
+        "failing_instance_accuracy_count": 0,
+        "failing_instance_coverage_count": 0,
+        "lf_accuracy_including_abstentions": [
+          0.9333333333333333,
+          0.9,
+          0.86,
+          0.8533333333333334,
+          0.8866666666666667,
+          0.86,
+          0.9066666666666666,
+          0.88,
+          0.92
+        ],
+        "mean_non_abstain_fraction": 0.9044444444444445
+      },
+      "test_labels_parsed": false,
+      "new_label_queries": 0,
+      "historical_trace_seconds": 120.00017759995535
+    },
+    "runs": [
+      {
+        "case": "agnews_budget_seed_2_b150",
+        "trace": false,
+        "watchdog": {
+          "status": "completed",
+          "startup_limit_seconds": 60,
+          "repair_limit_seconds": 600,
+          "command": [
+            ".venv/Scripts/python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "project.repair_worker",
+            "--payload",
+            "outputs/stability_20261020/repairs/agnews_budget_seed_2_b150/payload.pkl",
+            "--output",
+            "outputs/stability_20261020/repairs/agnews_budget_seed_2_b150/no_trace"
+          ],
+          "pid": 89012,
+          "startup_seconds": 4.346576899988577,
+          "returncode": 0,
+          "process_reaped": true,
+          "total_seconds": 169.1523544000229,
+          "stage_wall_seconds": 164.78961739997612
+        },
+        "result": {
+          "status": "repaired",
+          "trace": false,
+          "trace_events": 0,
+          "internal_time_limit": null,
+          "tree_seconds": 163.42988419998437,
+          "per_rule_timing": [
+            {
+              "rule_index": 0,
+              "fix_violations_seconds": 10.987049299990758
+            },
+            {
+              "rule_index": 1,
+              "fix_violations_seconds": 18.651515600038692
+            },
+            {
+              "rule_index": 2,
+              "fix_violations_seconds": 24.85640729998704
+            },
+            {
+              "rule_index": 3,
+              "fix_violations_seconds": 23.146956799959298
+            },
+            {
+              "rule_index": 4,
+              "fix_violations_seconds": 8.710526600014418
+            },
+            {
+              "rule_index": 5,
+              "fix_violations_seconds": 25.012576399953105
+            },
+            {
+              "rule_index": 6,
+              "fix_violations_seconds": 16.524375000037253
+            },
+            {
+              "rule_index": 7,
+              "fix_violations_seconds": 18.216414899972733
+            },
+            {
+              "rule_index": 8,
+              "fix_violations_seconds": 17.193960200005677
+            }
+          ],
+          "target_match_rate": 1.0,
+          "target_mismatch_count": 0,
+          "requested_flip_realization_rate": 1.0,
+          "actual_output_flips": 1081,
+          "nodes_after": [
+            65,
+            75,
+            79,
+            85,
+            63,
+            77,
+            71,
+            81,
+            81
+          ],
+          "nodes_after_total": 677,
+          "tree_sha256": "4ef144ffbc3919865cd9b0625abd85ff4ad5517949290a3dcef44621ef217953",
+          "query_outputs_sha256": "166b12c906ae76b41ece4475456bb9e1fc5b653f4dda84f3653ef60644745d17",
+          "pool_rule_stats": {
+            "n_rows": 59996,
+            "n_rules": 9,
+            "coverage": 1.0,
+            "conflict_rate": 0.7132142142809521,
+            "conflict_rate_on_covered": 0.7132142142809521,
+            "mean_firing_rules": 8.598673244882992
+          },
+          "label_model_status": "fitted",
+          "label_model_seconds": 0.5457201999961399,
+          "lf_matrix_sha256": "e1aff463c9c28aebc1d90f6f02290a6cf253492685c0538b632691b2b1920b72",
+          "weak_labels_sha256": "34c5095b75807c2c3912f668fc5ae6337082dbe8ec791dfafa797a426a1d958d",
+          "label_model_seed": 123,
+          "label_model_epochs": 500,
+          "query_requirements_after": {
+            "all_requirements_met": true,
+            "failing_lf_accuracy_count": 0,
+            "failing_instance_accuracy_count": 0,
+            "failing_instance_coverage_count": 0,
+            "lf_accuracy_including_abstentions": [
+              0.9333333333333333,
+              0.9,
+              0.86,
+              0.8533333333333334,
+              0.8866666666666667,
+              0.86,
+              0.9066666666666666,
+              0.88,
+              0.92
+            ],
+            "mean_non_abstain_fraction": 0.9044444444444445
+          }
+        }
+      }
+    ],
+    "trace_comparison": null
+  },
+  {
+    "case": "agnews_paper_seed_1_b150",
+    "manifest": {
+      "case": "agnews_paper_seed_1_b150",
+      "dataset": "agnews",
+      "mode": "paper",
+      "seed": 1,
+      "query_count": 150,
+      "pool_rows": 60000,
+      "source_csv_sha256": "1bee078a8bfd1a7768a8f11ee178c3c2a779e4600597a4413436050ac521af50",
+      "sources": {
+        "config": "outputs/agnews_paper/config.json",
+        "config_sha256": "dd3aa2278550648e318e1e671e6f3552941d0506d3a77b40ac236432ca8b9c6c",
+        "labels": "outputs/agnews_paper/seed_1/feedback_150/oracle_feedback.csv",
+        "labels_sha256": "ad4b05fc37a890aa82f18542a18d2b94570816eec2d89107be454051c0be56fb",
+        "old_diagnostic": "outputs/agnews_paper/seed_1/feedback_150/diagnostics.json",
+        "old_diagnostic_sha256": "24e686707560d0e8a345cdae832410b914fabced26fdc5d7ac3ae0150ba02299"
+      },
+      "initial_rules_sha256": "9732db885e523afd96efd5bea0550a98e865a458c92510cc493eaaf587fd024a",
+      "frozen_target_sha256": "1cf1e9f207c9d5bfed0b99cbaa0d1575866bf50d236c4612fe9badb0eae1a78c",
+      "payload_sha256": "4e42736833e6f0ae622ea7a5f6c86df35e165581d4cfaad40b1d54e0ebca5952",
+      "parameters": {
+        "lf_acc_thresh": 0.7,
+        "instance_acc_thresh": 0.8,
+        "min_non_abstain_thresh": 0.8,
+        "instance_acc_on_valid": false,
+        "use_non_abstain": false
+      },
+      "solver": {
+        "valid": true,
+        "proven_optimal": true,
+        "time_limit_seconds": 120,
+        "seconds": 3.018570300017018,
+        "status_code": 1,
+        "status": "Optimal",
+        "solution_status_code": 1,
+        "solution_status": "Optimal Solution Found",
+        "validation": {
+          "valid": true,
+          "violations_count": 0,
+          "violations": [],
+          "variables_checked": 12150,
+          "constraints_checked": 10959,
+          "tolerance": 1e-05
+        },
+        "objective_flips": 1055.0,
+        "total_seconds": 3.7291367999860086,
+        "time_limit_reached": false,
+        "log_tail": "MixedIntegerRounding2 was tried 12 times and created 368 cuts of which 0 were active after adding rounds of cuts (0.020 seconds)\nFlowCover was tried 12 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.024 seconds)\nTwoMirCuts was tried 12 times and created 10994 cuts of which 0 were active after adding rounds of cuts (0.432 seconds)\nZeroHalf was tried 12 times and created 1842 cuts of which 0 were active after adding rounds of cuts (0.746 seconds)\n\nResult - Optimal solution found\n\nObjective value:                1055.00000000\nEnumerated nodes:               0\nTotal iterations:               2316\nTime (CPU seconds):             2.66\nTime (Wallclock seconds):       2.66\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       2.73   (Wallclock seconds):       2.73\n"
+      },
+      "historical_objective": 1055.0,
+      "historical_objective_matches": true,
+      "historical_target_summary_matches": true,
+      "historical_full_target_identity_verified": false,
+      "target_identity_note": "Historical full target was not saved; only objective and summary can be compared.",
+      "query_requirements_solver_target": {
+        "all_requirements_met": true,
+        "failing_lf_accuracy_count": 0,
+        "failing_instance_accuracy_count": 0,
+        "failing_instance_coverage_count": 0,
+        "lf_accuracy_including_abstentions": [
+          0.8933333333333333,
+          0.9666666666666667,
+          0.9133333333333333,
+          0.9,
+          0.7466666666666667,
+          0.94,
+          0.9,
+          0.86,
+          0.88
+        ],
+        "mean_non_abstain_fraction": 0.9266666666666666
+      },
+      "test_labels_parsed": false,
+      "new_label_queries": 0,
+      "historical_trace_seconds": 120.0001726000337
+    },
+    "runs": [
+      {
+        "case": "agnews_paper_seed_1_b150",
+        "trace": false,
+        "watchdog": {
+          "status": "completed",
+          "startup_limit_seconds": 60,
+          "repair_limit_seconds": 600,
+          "command": [
+            ".venv/Scripts/python.exe",
+            "-X",
+            "utf8",
+            "-m",
+            "project.repair_worker",
+            "--payload",
+            "outputs/stability_20261020/repairs/agnews_paper_seed_1_b150/payload.pkl",
+            "--output",
+            "outputs/stability_20261020/repairs/agnews_paper_seed_1_b150/no_trace"
+          ],
+          "pid": 83664,
+          "startup_seconds": 4.815785199985839,
+          "returncode": 0,
+          "process_reaped": true,
+          "total_seconds": 80.6283631999977,
+          "stage_wall_seconds": 75.7920089000254
+        },
+        "result": {
+          "status": "repaired",
+          "trace": false,
+          "trace_events": 0,
+          "internal_time_limit": null,
+          "tree_seconds": 75.2776136000175,
+          "per_rule_timing": [
+            {
+              "rule_index": 0,
+              "fix_violations_seconds": 5.506696099997498
+            },
+            {
+              "rule_index": 1,
+              "fix_violations_seconds": 11.272733899997547
+            },
+            {
+              "rule_index": 2,
+              "fix_violations_seconds": 16.599156700016465
+            },
+            {
+              "rule_index": 3,
+              "fix_violations_seconds": 20.79546759999357
+            },
+            {
+              "rule_index": 4,
+              "fix_violations_seconds": 4.827639400027692
+            },
+            {
+              "rule_index": 5,
+              "fix_violations_seconds": 3.508514799992554
+            },
+            {
+              "rule_index": 6,
+              "fix_violations_seconds": 3.2835185999865644
+            },
+            {
+              "rule_index": 7,
+              "fix_violations_seconds": 4.242668299993966
+            },
+            {
+              "rule_index": 8,
+              "fix_violations_seconds": 5.148644400003832
+            }
+          ],
+          "target_match_rate": 1.0,
+          "target_mismatch_count": 0,
+          "requested_flip_realization_rate": 1.0,
+          "actual_output_flips": 1055,
+          "nodes_after": [
+            71,
+            73,
+            77,
+            81,
+            63,
+            63,
+            83,
+            73,
+            83
+          ],
+          "nodes_after_total": 667,
+          "tree_sha256": "867c7f0a8c2c14dc8d16dd78afd3806eaa744687fda3a7004934f17197153e63",
+          "query_outputs_sha256": "ee7a9da9e1802a4a460fb1dd8c05569430c2d7d1eac43b54be5052a724e79b17",
+          "pool_rule_stats": {
+            "n_rows": 60000,
+            "n_rules": 9,
+            "coverage": 1.0,
+            "conflict_rate": 0.9340666666666667,
+            "conflict_rate_on_covered": 0.9340666666666667,
+            "mean_firing_rules": 8.568566666666667
+          },
+          "label_model_status": "fitted",
+          "label_model_seconds": 0.28226639999775216,
+          "lf_matrix_sha256": "32d5d030cfe58cabdc6a5c8c093a209e5ab87210a379fe6d9f1529af78a48dc3",
+          "weak_labels_sha256": "c3efb21ea0949761c9bf968edade6028ce665cddf65117ecca2a9dacc96fd1d1",
+          "label_model_seed": 123,
+          "label_model_epochs": 500,
+          "query_requirements_after": {
+            "all_requirements_met": true,
+            "failing_lf_accuracy_count": 0,
+            "failing_instance_accuracy_count": 0,
+            "failing_instance_coverage_count": 0,
+            "lf_accuracy_including_abstentions": [
+              0.8933333333333333,
+              0.9666666666666667,
+              0.9133333333333333,
+              0.9,
+              0.7466666666666667,
+              0.94,
+              0.9,
+              0.86,
+              0.88
+            ],
+            "mean_non_abstain_fraction": 0.9266666666666666
+          }
+        }
+      }
+    ],
+    "trace_comparison": null
+  }
+]

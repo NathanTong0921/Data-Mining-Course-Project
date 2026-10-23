@@ -1,0 +1,3 @@
+# Python 3.12. First obtain the pinned authors' Snorkel fork; see docs/SETUP.md.
+-r project/requirements.txt
+-e ./vendor/snorkel

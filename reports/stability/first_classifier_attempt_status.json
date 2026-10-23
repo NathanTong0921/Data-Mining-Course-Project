@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error": "ValueError: Saved query order is not a permutation of the training IDs",
+  "note": "First diagnostic attempt rejected the saved 150-ID query prefix as if it were a full training-pool permutation. No diagnostic scores were produced. This failure record was added after process exit; the format validation was corrected and a separate classifier_v2 output was used."
+}

@@ -1,0 +1,58 @@
+{
+  "protocol_version": "2026-10-20-stability-diagnostics-v1",
+  "status": "Specified before this round's diagnostic runs; motivated by the 2026-10-12 exploratory results.",
+  "purpose": "Separate timeout instrumentation effects from original tree-repair behavior, and diagnose classifier regularization using only previously queried training labels.",
+  "datasets": ["sms", "agnews"],
+  "budgets": [20, 50, 100, 150],
+  "seeds": [1, 2, 3],
+  "C_candidates": [100, 1000, 10000],
+  "repair_diagnostics": {
+    "cases": [
+      {"dataset": "sms", "mode": "budget", "seed": 1, "budget": 150},
+      {"dataset": "sms", "mode": "budget", "seed": 3, "budget": 150},
+      {"dataset": "agnews", "mode": "budget", "seed": 2, "budget": 150},
+      {"dataset": "agnews", "mode": "paper", "seed": 1, "budget": 150}
+    ],
+    "cbc_seconds": 120,
+    "worker_startup_seconds": 60,
+    "tree_watchdog_seconds": 600,
+    "primary_mode": "untraced original tree algorithm in a separate process",
+    "paired_trace_case": {"dataset": "sms", "mode": "budget", "seed": 1, "budget": 150},
+    "paired_trace_seconds": 600,
+    "trace_comparison": "Both paired runs consume the same newly frozen MILP target; compare completed tree structure and training LF matrices as well as timing.",
+    "historical_target_limit": "Original runs did not save their full MILP target. Compare objective and available target summaries, but do not claim elementwise identity with the historical target.",
+    "new_target_preservation": "Save the full target matrix, sample order, settings and SHA256 before launching tree workers.",
+    "algorithm_changes": "None: retain original MILP constraints and Gini-based tree repair. Replace only diagnostic timeout instrumentation.",
+    "evaluation": "No new test predictions or test scores. Retain repaired training LF matrices and weak labels for later explicitly versioned experiments."
+  },
+  "classifier_diagnostics": {
+    "anchors": ["sms Weak zero-query", "sms seed1 B150 Direct", "sms seed1 B150 Weak+Gold", "sms seed1 B150 Repair+Gold"],
+    "weighting_conditions": ["original_source_mass", "class_balanced_within_source"],
+    "anchor_C_candidates": [100, 1000, 10000],
+    "anchor_procedures": 24,
+    "train_only": true,
+    "test_labels_parsed": false,
+    "unqueried_training_labels_parsed": false,
+    "weak_labels": "Use original cached training weak labels for anchors; do not substitute newly repaired caches in this round.",
+    "class_balance": "Within each source, weight_i = source_mass / (present_classes * source_class_count). Gold/weak masses remain .5/.5 when both exist, otherwise 1 for the sole source.",
+    "total_weight": 1,
+    "classifier": "LogisticRegression liblinear max_iter=1000 random_state=123; training-pool-only TF-IDF 1-2 grams, max_features=20000, sublinear_tf=True"
+  },
+  "next_protocol_regularization_rule": {
+    "C_candidates": [100, 1000, 10000],
+    "selection": "At each budget, group-aware cross-validation of a Direct reference classifier using only that budget's already queried gold labels. All three nonzero-query methods will share the selected C in a future run.",
+    "reference_weights": "Class balanced within the current fold's gold training labels; total weight one.",
+    "folds": "At most three StratifiedGroupKFold folds; group by cleaned text; deterministic seed; never use later ledger entries.",
+    "feature_scope": "TF-IDF fits the unlabeled training pool only, including the queried CV rows' texts; no test text is used. This is a transductive feature representation within the training pool.",
+    "criterion": "Mean held-out gold macro F1 across folds, labels fixed to [0,1]; ties choose smaller C.",
+    "insufficient_classes_or_groups": "Use fixed C=1000 and report the reason; do not acquire free extra labels.",
+    "zero_query_Weak_C": 1000,
+    "zero_query_rationale": "Predeclared middle candidate, independent of gold CV or test performance; retain sensitivity conditions separately.",
+    "forbidden": "Do not cross-validate cached repaired weak labels: they may already encode the validation gold labels. This C selector trains Direct only.",
+    "interpretation": "A common gold-reference regularization rule, not per-method oracle tuning. This round records CV decisions and training diagnostics only; no new held-out test evaluation."
+  },
+  "new_training_label_queries": 0,
+  "test_history": "Earlier SMS and AG News test results have already been inspected. These diagnostics do not restore an untouched test set, even though they do not read test truth.",
+  "output_root": "outputs/stability_20261020",
+  "preservation": "Never overwrite original outputs or label ledgers. Diagnostics and future protocol must remain separately versioned."
+}
