@@ -510,7 +510,7 @@ def environment_record():
 
 def parser():
     result = argparse.ArgumentParser(description=__doc__)
-    result.add_argument("--dataset", choices=["sms", "agnews"], default="sms")
+    result.add_argument("--dataset", choices=["sms", "agnews", "imdb"], default="sms")
     result.add_argument("--mode", choices=["paper", "budget"], required=True)
     result.add_argument("--budgets", type=int, nargs="+", default=[20, 50])
     result.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])

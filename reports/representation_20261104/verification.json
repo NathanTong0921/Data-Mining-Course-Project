@@ -1,0 +1,9 @@
+{
+  "verified_models": 148,
+  "baseline_prediction_parities": 74,
+  "source_budget_cells": 24,
+  "paired_blocks": 48,
+  "new_label_queries": 0,
+  "input_results_sha256": "a30fdd5e3e4a31eeb548b988b796af53caf072ba2585140eb46b4db0ee1b7fbf",
+  "input_config_sha256": "409a42eda547d2773e40e9e4011739eb20aaa48c417c4494f90d26f94d7369a8"
+}

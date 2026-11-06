@@ -1,0 +1,340 @@
+{
+  "status": "passed",
+  "checks_passed": 24792,
+  "scope": "Independent audit of saved results; no project metric/summary/training helper imported; no fits or queries",
+  "model_metrics_recomputed": 222,
+  "source_C_predictions_matched": 74,
+  "source_hashes_checked": 21,
+  "original_input_hashes_checked": 274,
+  "paired_deltas_recomputed": 72,
+  "all_prediction_timestamps_before_evaluation": true,
+  "weights_note": "Independent weak/gold membership and class/source mass reconstruction matches all 222 training logs and is unchanged across C. Exact training helper reviewed separately.",
+  "interpretation": "Conditional sensitivity evidence, not best-C selection or independent confirmation; nested budgets/C are not independent replications.",
+  "outcomes": {
+    "sms": {
+      "positive_pairs": 33,
+      "negative_pairs": 3,
+      "sign_flip_cells": [
+        {
+          "dataset": "sms",
+          "seed": 1,
+          "budget": 20,
+          "positive_C": [
+            100
+          ],
+          "negative_C": [
+            1000,
+            10000
+          ],
+          "zero_C": [],
+          "sign_flip": true
+        },
+        {
+          "dataset": "sms",
+          "seed": 2,
+          "budget": 20,
+          "positive_C": [
+            100,
+            1000
+          ],
+          "negative_C": [
+            10000
+          ],
+          "zero_C": [],
+          "sign_flip": true
+        }
+      ],
+      "repair_delta_means": [
+        {
+          "dataset": "sms",
+          "budget": 20,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": 0.013689644969934208,
+          "delta_sd": 0.004857577212065643,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 20,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": 0.15415614720761708,
+          "delta_sd": 0.23297175908736564,
+          "positive_seeds": 2,
+          "negative_seeds": 1,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 20,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": 0.09665773323469451,
+          "delta_sd": 0.265462136537369,
+          "positive_seeds": 1,
+          "negative_seeds": 2,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 50,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": 0.15463927674385583,
+          "delta_sd": 0.04918428621234747,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 50,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": 0.34781446947421224,
+          "delta_sd": 0.06093513227119589,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 50,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": 0.3045337376680004,
+          "delta_sd": 0.07447191606929687,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 100,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": 0.30309002862317264,
+          "delta_sd": 0.07518532841257279,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 100,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": 0.41430220647863547,
+          "delta_sd": 0.06344507503856858,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 100,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": 0.3539489994242802,
+          "delta_sd": 0.09912996640784996,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 150,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": 0.37608838842107556,
+          "delta_sd": 0.03302429841422647,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 150,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": 0.42223165866050727,
+          "delta_sd": 0.02231819001196608,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "sms",
+          "budget": 150,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": 0.36676853218249117,
+          "delta_sd": 0.004018994964370511,
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        }
+      ]
+    },
+    "agnews": {
+      "positive_pairs": 1,
+      "negative_pairs": 35,
+      "sign_flip_cells": [
+        {
+          "dataset": "agnews",
+          "seed": 2,
+          "budget": 150,
+          "positive_C": [
+            100
+          ],
+          "negative_C": [
+            1000,
+            10000
+          ],
+          "zero_C": [],
+          "sign_flip": true
+        }
+      ],
+      "repair_delta_means": [
+        {
+          "dataset": "agnews",
+          "budget": 20,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": -0.10259187847435558,
+          "delta_sd": 0.08841790836771633,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 20,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": -0.14370009142365447,
+          "delta_sd": 0.08155222572392876,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 20,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": -0.20491534728984084,
+          "delta_sd": 0.12121534488795674,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 50,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": -0.054604847495471565,
+          "delta_sd": 0.023316079750996695,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 50,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": -0.07434753855460004,
+          "delta_sd": 0.02178312146568344,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 50,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": -0.11610729447761307,
+          "delta_sd": 0.014575736582659737,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 100,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": -0.013718495537235956,
+          "delta_sd": 0.004416380216483869,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 100,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": -0.025042534507234777,
+          "delta_sd": 0.00402790165543558,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 100,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": -0.05418000373582118,
+          "delta_sd": 0.010593308087763069,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 150,
+          "C": 100,
+          "n_pairs": 3,
+          "delta_mean": -0.0031814558888022906,
+          "delta_sd": 0.005388153486596857,
+          "positive_seeds": 1,
+          "negative_seeds": 2,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 150,
+          "C": 1000,
+          "n_pairs": 3,
+          "delta_mean": -0.01203997733628274,
+          "delta_sd": 0.013069504692531791,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        },
+        {
+          "dataset": "agnews",
+          "budget": 150,
+          "C": 10000,
+          "n_pairs": 3,
+          "delta_mean": -0.031267185922300454,
+          "delta_sd": 0.020112944399246567,
+          "positive_seeds": 0,
+          "negative_seeds": 3,
+          "tied_seeds": 0
+        }
+      ]
+    }
+  },
+  "audit_script_sha256": "8e075901c422466e38c5a4ac7950c980972c012759a86d14d973f3185a0fd40c",
+  "run_results_sha256": "5bc7d8015433cffbe0cd66311e0035f1330f7f12572735802d5ccc31afcf72d8",
+  "full_audit_sha256": "1017e256ccbd45289a09f2ab91a691daa741a5d9f8b04aee35ec8d38b9d23c96"
+}

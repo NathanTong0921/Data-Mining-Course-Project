@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "created_utc": "2026-11-02T14:46:44.694059+00:00",
+  "source_run": "E:\\data mining\\Data-Mining-Course-Project\\outputs\\repair_C_sensitivity_20261102",
+  "protocol_version": "2026-11-02-repair-C-sensitivity-v1",
+  "input_sha256": {
+    "status.json": "ec101e8112d39402ec7a126d19acba1a43183bd7ccd6b3bd1420902ea6f8a6bb",
+    "config.json": "b4d58deceaf4e81ecbcbe83aacbf28348a8c43017c4c3c4910d977f52545e21f",
+    "protocol_snapshot.json": "74a768db0b13d33979d7777f3914152a6884506511df5c892cc9d1a6da886d60",
+    "results.json": "5bc7d8015433cffbe0cd66311e0035f1330f7f12572735802d5ccc31afcf72d8"
+  },
+  "recorded_experiment_source_sha256": {
+    "project/run_budget_v2.py": "18763cb19afaaa2927efddc3d93ea787a0c9d8f6c6fef5872b729732b276ed5f",
+    "project/budget_protocol_v2.json": "da6c28c7a478b18ee3d6eca8587fcf941d8b30397a4d7590ba091a8b667eaa79",
+    "project/budget_repair.py": "00eeae8f2beca96c757b8bfeaa50c30a82e75c0d576912e62c7851c582f1bd87",
+    "project/adapter.py": "b8528ac76a1c35bc8655cf10662dfb8e1e37745b15e0c0f59ca4559d140a5b21",
+    "project/repair_worker.py": "fff3a14b41d6c5102223c98b5a0198829c34923cba4523a9952b7708b6f7b7fa",
+    "project/classifier_stability.py": "097a87df56ea7da84a85a83325eafa184d5460eb1e954c77e966bb5c3b5ce746",
+    "project/replay_class_balanced.py": "8ace238554fa012ab43814102a8908285b938c97ca121c4cd6fea734ed46b75f",
+    "project/run_experiments.py": "0b63232debd33e6851e496e140ab236193b09ba232dacb66efb7ae7a69635308",
+    "project/prepare_data.py": "bff9ebca03a7bf3a3e98631e34604edc2b8141fd53c015f21d027739cbcd2602",
+    "rulecleaner_src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rulecleaner_src/example_tree_rules.py": "aa535fd404166237bbce5f942b7c95a5faf429a01177f49c6dd79aadd6969a27",
+    "rulecleaner_src/lf_solver.py": "c8cc2352dac3b2c05a68e6ba60bdb21c686c0768c00c58cf4d10362955364ba9",
+    "rulecleaner_src/LFRepair.py": "4966511bce75d9a6c53e4ab57e1327c22de7240cbd95a4505831479464fba63e",
+    "rulecleaner_src/lfs_tree.py": "fbadea4ca107ddef24bea0905d2b0689a24cc10e6fd6c55aec6a375b9df5154c",
+    "rulecleaner_src/main.py": "874d1e5272d21d1e5d29cee2dc2a8199cfcf62280c922ba41601747967a580b7",
+    "rulecleaner_src/plot_utils.py": "df3e3af407d96237259a1642603dae5b0c843dbeacb26d1010553eb9da2c6390",
+    "rulecleaner_src/TreeRules.py": "b13a5fd125e82e5c79ae05a325928197ecddc03e5632f670f39401089fa6a5de",
+    "rulecleaner_src/utils.py": "d3fd7c9a2ae1fce9f5aa1c5e67c6cea4ebcb56f633d0f1e16a829ae437de83e2",
+    "project/run_repair_sensitivity.py": "805da6ec808c8b832af52e811b84b73112b0bbb57f4e825b0343b0a1c46b9b9d",
+    "project/repair_sensitivity_protocol.json": "74a768db0b13d33979d7777f3914152a6884506511df5c892cc9d1a6da886d60",
+    "project/summarize_budget_v2.py": "8c2b33ac14e38cf5f8111e51360b7be5f28b1ad53ae419290bb880c246f24cb8"
+  },
+  "report_source_sha256": {
+    "project/summarize_repair_sensitivity.py": "6641a9658be7d5b27d4c6fc9870ac20e104e605b0dc6b985e347cc1069c0e685"
+  },
+  "new_label_queries": 0,
+  "refits": 0,
+  "output_sha256": {
+    "baseline_motivation.json": "a2f2a18c11c96ef47c66ed1dc66d3f14e45e2ea1f5fb006e83f5c9ec41862d75",
+    "C_sign_changes.csv": "f5e4c57da35c9c731bcaab9be945f443d4bf1ba1c47ce03ab9af0390d1ea3ecf",
+    "method_summary.csv": "5d992bcda35e50a7281aac0905b63942359dd1aab1f5b755c5796ea32209de34",
+    "paired_deltas.csv": "80478f4de0918fca3445352498cc64ce5840fa73cc17902709ee9759e28c4f9a",
+    "parity_verification.json": "349963677a57ed98d983a25b9042b7bdc5fd25a9095588e35ffaf02bea96df40",
+    "protocol_snapshot.json": "74a768db0b13d33979d7777f3914152a6884506511df5c892cc9d1a6da886d60",
+    "README.md": "5bde4e4a10b79e36500714f94333d3f764e344fadc0c5adcf8c640229da7836c",
+    "repair_delta_summary.csv": "63b41ff8f7a9286eb3108e34eadbfcf1619db2a2eddd9300351c205ae3d4a8f6",
+    "repair_gain_by_C.pdf": "91ed2f482ae159a4d5b1a566620c357ecf53d217f3e4f8deefb5920fe1f50d9e",
+    "repair_gain_by_C.png": "31bb80b4d06e0775800d1cab399fe9f9aeebad48f007619c86ee6da47cb7a347",
+    "results.csv": "1dbf76c23fdefdab84a4072158f01502b54e229f35e9620c74f573c828ab877f",
+    "summary.json": "0598f3a67ff2d9b58f7c3ee5156b5636309f482c176cafbb02d79bf1377117d7",
+    "SUMMARY.md": "380442f3fdbc8109aa1f911ccb02dabba1090c18420d1e18f125af554b591a28",
+    "verification.json": "e592168e2ebde652a677f08bdc5f61d8ab43fb8355cdfccfad521ed38591b0ff"
+  },
+  "curation_script_sha256": "23d8876bf5bc12ff7240223399d5ae5e766da6da57ebe883b955e6e3b2412f1d",
+  "independent_audit_summary_sha256": "e592168e2ebde652a677f08bdc5f61d8ab43fb8355cdfccfad521ed38591b0ff",
+  "independent_audit_full_sha256": "1017e256ccbd45289a09f2ab91a691daa741a5d9f8b04aee35ec8d38b9d23c96"
+}

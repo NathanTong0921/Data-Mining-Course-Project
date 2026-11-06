@@ -1,0 +1,434 @@
+{
+  "date_local": "2026-10-31",
+  "status": "completed",
+  "plan": {
+    "date_local": "2026-10-31",
+    "purpose": "Check author-release data under the paper feedback protocol against recoverable author reference results; do not tune toward a target score.",
+    "datasets": [
+      "sms",
+      "agnews"
+    ],
+    "feedback_sizes": [
+      20
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "selection": "Author balanced known-correct/known-wrong sampling, 10 each; not a real 20-query annotation budget",
+    "evaluation": "Global weak-label accuracy over the full cleaned corpus, including feedback; abstention counts as not correct",
+    "source": "Pinned Zenodo 15589178 author CSV text and file row order, no row order search",
+    "primary_path": "Public original main() with SQL-only input replacement; original CBC defaults and tree/label model implementation",
+    "secondary_path": "Current course project.run_experiments paper mode, including its declared deterministic CBC settings",
+    "thresholds": {
+      "lf_acc_thresh": 0.7,
+      "instance_acc_thresh": 0.8,
+      "min_non_abstain_thresh": 0.8,
+      "instance_acc_on_valid": false,
+      "use_non_abstain": false
+    },
+    "historical_boolean_flags_known": false,
+    "reference": "Exact saved notebook output where available; distinguish from a printed paper table or figure mean",
+    "forbidden": [
+      "Trying permutations or settings to recover a desired score",
+      "Calling macro-F1 from budget mode the paper global accuracy",
+      "Treating this small check as full-paper reproduction",
+      "Pooling old input snapshots with this run"
+    ],
+    "project_source_changed_for_this_check": false
+  },
+  "aggregates": {
+    "sms": {
+      "n": 5,
+      "before": 0.695944717221313,
+      "original_main": {
+        "after_mean": 0.7864702673213312,
+        "after_sample_std": 0.04299761088545181,
+        "min": 0.7339516275686488,
+        "max": 0.8372431351154755,
+        "improved_runs": 5
+      },
+      "project_adapter": {
+        "after_mean": 0.7927623204218949,
+        "after_sample_std": 0.04590953462661555,
+        "min": 0.7437715948354247,
+        "max": 0.856701218403346,
+        "improved_runs": 5
+      }
+    },
+    "agnews": {
+      "n": 5,
+      "before": 0.5437,
+      "original_main": {
+        "after_mean": 0.5273433333333334,
+        "after_sample_std": 0.02879573319087398,
+        "min": 0.5055,
+        "max": 0.5762833333333334,
+        "improved_runs": 1
+      },
+      "project_adapter": {
+        "after_mean": 0.55097,
+        "after_sample_std": 0.06429397695136164,
+        "min": 0.49883333333333335,
+        "max": 0.6362166666666667,
+        "improved_runs": 2
+      },
+      "author_saved_five_rows": {
+        "after_mean": 0.6168866,
+        "after_sample_std": 0.07456382223840191
+      }
+    }
+  },
+  "case_rows": [
+    {
+      "dataset": "sms",
+      "feedback_size": 20,
+      "seed": 1,
+      "before_global_accuracy": 0.695944717221313,
+      "author_saved_after_global_accuracy": null,
+      "original_main_after_global_accuracy": 0.7712311329332606,
+      "project_adapter_after_global_accuracy": 0.7708674304418985,
+      "author_saved_objective": null,
+      "local_objective_both_paths": 261.0,
+      "instance_constraint_flip_lower_bound": 261,
+      "original_target_match_rate": 0.9823529411764705,
+      "original_target_mismatch_count": 6,
+      "project_target_match_rate": 0.9882352941176471,
+      "project_target_mismatch_count": 4,
+      "original_tree_status": "partial_target_realization",
+      "project_tree_status": "partial_target_realization"
+    },
+    {
+      "dataset": "sms",
+      "feedback_size": 20,
+      "seed": 2,
+      "before_global_accuracy": 0.695944717221313,
+      "author_saved_after_global_accuracy": null,
+      "original_main_after_global_accuracy": 0.7659574468085106,
+      "project_adapter_after_global_accuracy": 0.7694126204764503,
+      "author_saved_objective": null,
+      "local_objective_both_paths": 250.0,
+      "instance_constraint_flip_lower_bound": 250,
+      "original_target_match_rate": 0.9852941176470589,
+      "original_target_mismatch_count": 5,
+      "project_target_match_rate": 0.9823529411764705,
+      "project_target_mismatch_count": 6,
+      "original_tree_status": "partial_target_realization",
+      "project_tree_status": "partial_target_realization"
+    },
+    {
+      "dataset": "sms",
+      "feedback_size": 20,
+      "seed": 3,
+      "before_global_accuracy": 0.695944717221313,
+      "author_saved_after_global_accuracy": null,
+      "original_main_after_global_accuracy": 0.8372431351154755,
+      "project_adapter_after_global_accuracy": 0.823058737952355,
+      "author_saved_objective": null,
+      "local_objective_both_paths": 259.0,
+      "instance_constraint_flip_lower_bound": 259,
+      "original_target_match_rate": 0.9882352941176471,
+      "original_target_mismatch_count": 4,
+      "project_target_match_rate": 0.9882352941176471,
+      "project_target_mismatch_count": 4,
+      "original_tree_status": "partial_target_realization",
+      "project_tree_status": "partial_target_realization"
+    },
+    {
+      "dataset": "sms",
+      "feedback_size": 20,
+      "seed": 4,
+      "before_global_accuracy": 0.695944717221313,
+      "author_saved_after_global_accuracy": null,
+      "original_main_after_global_accuracy": 0.7339516275686488,
+      "project_adapter_after_global_accuracy": 0.7437715948354247,
+      "author_saved_objective": null,
+      "local_objective_both_paths": 249.0,
+      "instance_constraint_flip_lower_bound": 249,
+      "original_target_match_rate": 1.0,
+      "original_target_mismatch_count": 0,
+      "project_target_match_rate": 1.0,
+      "project_target_mismatch_count": 0,
+      "original_tree_status": "repaired",
+      "project_tree_status": "repaired"
+    },
+    {
+      "dataset": "sms",
+      "feedback_size": 20,
+      "seed": 5,
+      "before_global_accuracy": 0.695944717221313,
+      "author_saved_after_global_accuracy": null,
+      "original_main_after_global_accuracy": 0.8239679941807602,
+      "project_adapter_after_global_accuracy": 0.856701218403346,
+      "author_saved_objective": null,
+      "local_objective_both_paths": 257.0,
+      "instance_constraint_flip_lower_bound": 257,
+      "original_target_match_rate": 1.0,
+      "original_target_mismatch_count": 0,
+      "project_target_match_rate": 1.0,
+      "project_target_mismatch_count": 0,
+      "original_tree_status": "repaired",
+      "project_tree_status": "repaired"
+    },
+    {
+      "dataset": "agnews",
+      "feedback_size": 20,
+      "seed": 1,
+      "before_global_accuracy": 0.5437,
+      "author_saved_after_global_accuracy": 0.725517,
+      "original_main_after_global_accuracy": 0.507,
+      "project_adapter_after_global_accuracy": 0.49883333333333335,
+      "author_saved_objective": 131.0,
+      "local_objective_both_paths": 143.0,
+      "instance_constraint_flip_lower_bound": 143,
+      "original_target_match_rate": 1.0,
+      "original_target_mismatch_count": 0,
+      "project_target_match_rate": 1.0,
+      "project_target_mismatch_count": 0,
+      "original_tree_status": "repaired",
+      "project_tree_status": "repaired"
+    },
+    {
+      "dataset": "agnews",
+      "feedback_size": 20,
+      "seed": 2,
+      "before_global_accuracy": 0.5437,
+      "author_saved_after_global_accuracy": 0.596433,
+      "original_main_after_global_accuracy": 0.52595,
+      "project_adapter_after_global_accuracy": 0.5062666666666666,
+      "author_saved_objective": 127.0,
+      "local_objective_both_paths": 139.0,
+      "instance_constraint_flip_lower_bound": 139,
+      "original_target_match_rate": 1.0,
+      "original_target_mismatch_count": 0,
+      "project_target_match_rate": 1.0,
+      "project_target_mismatch_count": 0,
+      "original_tree_status": "repaired",
+      "project_tree_status": "repaired"
+    },
+    {
+      "dataset": "agnews",
+      "feedback_size": 20,
+      "seed": 3,
+      "before_global_accuracy": 0.5437,
+      "author_saved_after_global_accuracy": 0.521767,
+      "original_main_after_global_accuracy": 0.5762833333333334,
+      "project_adapter_after_global_accuracy": 0.6041166666666666,
+      "author_saved_objective": 132.0,
+      "local_objective_both_paths": 142.0,
+      "instance_constraint_flip_lower_bound": 142,
+      "original_target_match_rate": 1.0,
+      "original_target_mismatch_count": 0,
+      "project_target_match_rate": 1.0,
+      "project_target_mismatch_count": 0,
+      "original_tree_status": "repaired",
+      "project_tree_status": "repaired"
+    },
+    {
+      "dataset": "agnews",
+      "feedback_size": 20,
+      "seed": 4,
+      "before_global_accuracy": 0.5437,
+      "author_saved_after_global_accuracy": 0.642133,
+      "original_main_after_global_accuracy": 0.5219833333333334,
+      "project_adapter_after_global_accuracy": 0.6362166666666667,
+      "author_saved_objective": 127.0,
+      "local_objective_both_paths": 139.0,
+      "instance_constraint_flip_lower_bound": 139,
+      "original_target_match_rate": 1.0,
+      "original_target_mismatch_count": 0,
+      "project_target_match_rate": 1.0,
+      "project_target_mismatch_count": 0,
+      "original_tree_status": "repaired",
+      "project_tree_status": "repaired"
+    },
+    {
+      "dataset": "agnews",
+      "feedback_size": 20,
+      "seed": 5,
+      "before_global_accuracy": 0.5437,
+      "author_saved_after_global_accuracy": 0.598583,
+      "original_main_after_global_accuracy": 0.5055,
+      "project_adapter_after_global_accuracy": 0.5094166666666666,
+      "author_saved_objective": 133.0,
+      "local_objective_both_paths": 145.0,
+      "instance_constraint_flip_lower_bound": 145,
+      "original_target_match_rate": 1.0,
+      "original_target_mismatch_count": 0,
+      "project_target_match_rate": 1.0,
+      "project_target_mismatch_count": 0,
+      "original_tree_status": "repaired",
+      "project_tree_status": "repaired"
+    }
+  ],
+  "cross_path_checks": [
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 20475,
+      "after_weak_label_mismatch_rows": 398
+    },
+    {
+      "dataset": "sms",
+      "seed": 2,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 26056,
+      "after_weak_label_mismatch_rows": 57
+    },
+    {
+      "dataset": "sms",
+      "seed": 3,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 13674,
+      "after_weak_label_mismatch_rows": 146
+    },
+    {
+      "dataset": "sms",
+      "seed": 4,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 29084,
+      "after_weak_label_mismatch_rows": 82
+    },
+    {
+      "dataset": "sms",
+      "seed": 5,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 32789,
+      "after_weak_label_mismatch_rows": 234
+    },
+    {
+      "dataset": "agnews",
+      "seed": 1,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 100743,
+      "after_weak_label_mismatch_rows": 1352
+    },
+    {
+      "dataset": "agnews",
+      "seed": 2,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 124686,
+      "after_weak_label_mismatch_rows": 3735
+    },
+    {
+      "dataset": "agnews",
+      "seed": 3,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 63739,
+      "after_weak_label_mismatch_rows": 11956
+    },
+    {
+      "dataset": "agnews",
+      "seed": 4,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 145873,
+      "after_weak_label_mismatch_rows": 29754
+    },
+    {
+      "dataset": "agnews",
+      "seed": 5,
+      "same_feedback_ids_text_labels_order": true,
+      "same_initial_lf_matrix_and_labels": true,
+      "same_solver_objective": true,
+      "after_lf_mismatch_entries": 170556,
+      "after_weak_label_mismatch_rows": 8345
+    }
+  ],
+  "reference_limits": {
+    "sms_matching_numeric_reference_available": false,
+    "agnews_reference_is_five_saved_notebook_rows_not_full_figure": true,
+    "historical_feedback_ids_and_boolean_flags_unknown": true
+  },
+  "input_and_output_provenance": {
+    "reference_sha256": "36d8addb7954c468a3df88e49bf8d5a2484a6e27ca8f75b96c0d063f5d0681cb",
+    "original_results_sha256": "d5933e0c98c76f326a558424185d9f17febe535be859896b2292f818a703d5d7",
+    "datasets": {
+      "sms": {
+        "preparation_version": "rulecleaner-author-data-v1",
+        "dataset": "SMS Spam Collection",
+        "source": "RuleCleaner paper dataset release",
+        "source_url": "https://zenodo.org/records/15589178",
+        "archive_url": "https://zenodo.org/api/records/15589178/files/RuleCleanerDatasets.zip/content",
+        "archive_expected_md5": "ba1b88ee3f6f3d130f66dd8f5cbee911",
+        "archive_full_md5_verified": false,
+        "member": "RuleCleanerDatasets/spam.csv",
+        "source_csv_sha256": "5315ff49031a0cd45722972da30d42d73c37f37fd2d9e67500d240a21240a377",
+        "source_size_bytes": 520965,
+        "source_crc32": 1886712493,
+        "source_integrity": "Uncompressed CSV size, CRC32 and SHA256 verified; full ZIP not downloaded",
+        "raw_rows": 5572,
+        "class_counts": {
+          "0": 4825,
+          "1": 747
+        },
+        "labels": {
+          "ham": 0,
+          "spam": 1
+        },
+        "csv_sha256": "f174a2e04a15a31caddb934ee69f879d20c68c82eea63bba128ab57b27f69228",
+        "text_policy": "Author content field preserved verbatim; no cleaning during preparation",
+        "row_order": "Original author CSV file order; no sort or deduplication",
+        "id_policy": "author_sms_<original cid>; original cid also stored as author_cid",
+        "target_policy": "Author binary class column; no inferred category remapping",
+        "split_policy": "No source split provided. Budget runner uses its fixed 80/20 split grouped by cleaned text. Paper mode uses the full cleaned corpus.",
+        "historical_sql_order_verified": false,
+        "note": "Author release data aligned; historical feedback selections and full-paper numerical reproduction are not established. Old public-source results must not be pooled with this version."
+      },
+      "agnews": {
+        "preparation_version": "rulecleaner-author-data-v1",
+        "dataset": "AG News, Business/Sci-Tech subset",
+        "source": "RuleCleaner paper dataset release",
+        "source_url": "https://zenodo.org/records/15589178",
+        "archive_url": "https://zenodo.org/api/records/15589178/files/RuleCleanerDatasets.zip/content",
+        "archive_expected_md5": "ba1b88ee3f6f3d130f66dd8f5cbee911",
+        "archive_full_md5_verified": false,
+        "member": "RuleCleanerDatasets/agnews.csv",
+        "source_csv_sha256": "15ed8e2e98e34748f7e781d939768139ea37d7de249bdfae675183ab41c523da",
+        "source_size_bytes": 15647008,
+        "source_crc32": 2001592482,
+        "source_integrity": "Uncompressed CSV size, CRC32 and SHA256 verified; full ZIP not downloaded",
+        "raw_rows": 60000,
+        "class_counts": {
+          "0": 30000,
+          "1": 30000
+        },
+        "labels": {
+          "Technology": 0,
+          "Business": 1
+        },
+        "csv_sha256": "636627c17ff2bbb0ad86b170aef42fdd0e9ad2fa40afadb4270c7597821a04ea",
+        "text_policy": "Author content field preserved verbatim; no cleaning during preparation",
+        "row_order": "Original author CSV file order; no sort or deduplication",
+        "id_policy": "author_agnews_<original cid>; original cid also stored as author_cid",
+        "target_policy": "Author binary class column; no inferred category remapping",
+        "split_policy": "No source split provided. Budget runner uses its fixed 80/20 split grouped by cleaned text. Paper mode uses the full cleaned corpus.",
+        "historical_sql_order_verified": false,
+        "note": "Author release data aligned; historical feedback selections and full-paper numerical reproduction are not established. Old public-source results must not be pooled with this version."
+      }
+    }
+  },
+  "project_source_changed_for_this_check": false,
+  "github_pushed": false
+}

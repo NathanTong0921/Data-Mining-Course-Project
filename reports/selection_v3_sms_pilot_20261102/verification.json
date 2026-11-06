@@ -1,0 +1,1253 @@
+{
+  "status": "passed",
+  "checks_passed": 307,
+  "checks": [
+    {
+      "name": "pilot completed",
+      "passed": true
+    },
+    {
+      "name": "planned settings",
+      "passed": true
+    },
+    {
+      "name": "13 completed predictions",
+      "passed": true
+    },
+    {
+      "name": "frozen base protocol",
+      "passed": true
+    },
+    {
+      "name": "source hash project/run_budget_v2.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/run_budget_v2.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/budget_protocol_v2.json",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/budget_protocol_v2.json",
+      "passed": true
+    },
+    {
+      "name": "source hash project/budget_repair.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/budget_repair.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/adapter.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/adapter.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/repair_worker.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/repair_worker.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/classifier_stability.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/classifier_stability.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/replay_class_balanced.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/replay_class_balanced.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/run_experiments.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/run_experiments.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/prepare_data.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source project/prepare_data.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/run_selection_v3.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/query_selection.py",
+      "passed": true
+    },
+    {
+      "name": "source hash project/selection_protocol_v3.json",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/example_tree_rules.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/example_tree_rules.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/lf_solver.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/lf_solver.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/LFRepair.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/LFRepair.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/lfs_tree.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/lfs_tree.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/main.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/main.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/plot_utils.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/plot_utils.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/TreeRules.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/TreeRules.py",
+      "passed": true
+    },
+    {
+      "name": "source hash rulecleaner_src/utils.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged v2 source rulecleaner_src/utils.py",
+      "passed": true
+    },
+    {
+      "name": "split exact v2 parity",
+      "passed": true
+    },
+    {
+      "name": "baseline LF and weak array parity",
+      "passed": true
+    },
+    {
+      "name": "baseline train ID ordering",
+      "passed": true
+    },
+    {
+      "name": "random: acquisition batch schedule",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 requested size",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 positions",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "random: batch0 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 requested size",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 positions",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 independently rebuilt frozen input fingerprints",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "random: batch1 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 requested size",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 positions",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 independently rebuilt frozen input fingerprints",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "random: batch2 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 requested size",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 positions",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 independently rebuilt frozen input fingerprints",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "random: batch3 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "random: exact 50 unique paid queries",
+      "passed": true
+    },
+    {
+      "name": "random: sequential charges",
+      "passed": true
+    },
+    {
+      "name": "random: order file",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: acquisition batch schedule",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 requested size",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 positions",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch0 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 requested size",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 positions",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 independently rebuilt frozen input fingerprints",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 complete unlabelled pool",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 disagreement scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 RNG uncovered_exploration",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 RNG disagreement_ties",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 RNG diversity_ties",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 quota",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 highest-disagreement shortlist",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step0 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step0 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step1 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step1 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step2 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step2 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step3 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step3 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step4 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step4 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step5 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step5 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step6 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step6 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step7 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 greedy step7 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch1 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 requested size",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 positions",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 independently rebuilt frozen input fingerprints",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 complete unlabelled pool",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 disagreement scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 RNG uncovered_exploration",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 RNG disagreement_ties",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 RNG diversity_ties",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 quota",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 highest-disagreement shortlist",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step0 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step0 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step1 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step1 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step2 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step2 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step3 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step3 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step4 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step4 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step5 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step5 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step6 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step6 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step7 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 greedy step7 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch2 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 requested size",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 unique unpaid valid IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 positions",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 independently rebuilt frozen input fingerprints",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 complete unlabelled pool",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 disagreement scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 RNG uncovered_exploration",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 RNG disagreement_ties",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 RNG diversity_ties",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 quota",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 highest-disagreement shortlist",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step0 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step0 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step1 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step1 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step2 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step2 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step3 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step3 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step4 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step4 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step5 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step5 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step6 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step6 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step7 distance",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 greedy step7 all scores",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 independently replayed IDs",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 acquisition artifact receipt hash",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 selection precedes every reveal",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: batch3 receipt and ledger",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: exact 50 unique paid queries",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: sequential charges",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: order file",
+      "passed": true
+    },
+    {
+      "name": "result row cardinality",
+      "passed": true
+    },
+    {
+      "name": "exactly one shared zero-query Weak",
+      "passed": true
+    },
+    {
+      "name": "Weak_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "Weak_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_20\\Direct_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_20\\Direct_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_20\\Weak_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_20\\Weak_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_20\\Repair_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_20\\Repair_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_50\\Direct_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_50\\Direct_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_50\\Weak_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_50\\Weak_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_50\\Repair_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_random\\seed_1\\budget_50\\Repair_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_20\\Direct_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_20\\Direct_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_20\\Weak_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_20\\Weak_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_20\\Repair_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_20\\Repair_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_50\\Direct_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_50\\Direct_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_50\\Weak_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_50\\Weak_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_50\\Repair_Gold_test_predictions.csv test IDs",
+      "passed": true
+    },
+    {
+      "name": "policy_disagreement_diversity\\seed_1\\budget_50\\Repair_Gold_test_predictions.csv metrics",
+      "passed": true
+    },
+    {
+      "name": "all 13 prediction artifacts predate evaluation boundary",
+      "passed": true
+    },
+    {
+      "name": "results follow evaluation boundary",
+      "passed": true
+    },
+    {
+      "name": "boundary expected fit count",
+      "passed": true
+    },
+    {
+      "name": "random: all queried labels match source",
+      "passed": true
+    },
+    {
+      "name": "random/B20 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "random/B20 paid-only C",
+      "passed": true
+    },
+    {
+      "name": "random/B20 recorded CV chooses common C",
+      "passed": true
+    },
+    {
+      "name": "random/B20 repair uses exact paid IDs/labels",
+      "passed": true
+    },
+    {
+      "name": "random/B20 repaired cache ID ordering",
+      "passed": true
+    },
+    {
+      "name": "random/B20 shared IDs/C Direct",
+      "passed": true
+    },
+    {
+      "name": "random/B20 unique targets and gold overrides Direct",
+      "passed": true
+    },
+    {
+      "name": "random/B20 source counts and weight detail Direct",
+      "passed": true
+    },
+    {
+      "name": "random/B20 shared IDs/C Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B20 unique targets and gold overrides Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B20 source counts and weight detail Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B20 shared IDs/C Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B20 unique targets and gold overrides Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B20 source counts and weight detail Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 paid/C parity",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 repaired labels parity",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 before.npy parity",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 target.npy parity",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 actual_query_outputs.npy parity",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 Direct predictions",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 Weak_Gold predictions",
+      "passed": true
+    },
+    {
+      "name": "random/B20 v2 Repair_Gold predictions",
+      "passed": true
+    },
+    {
+      "name": "random/B50 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "random/B50 paid-only C",
+      "passed": true
+    },
+    {
+      "name": "random/B50 CV fold0 ID/group disjoint",
+      "passed": true
+    },
+    {
+      "name": "random/B50 CV fold1 ID/group disjoint",
+      "passed": true
+    },
+    {
+      "name": "random/B50 CV fold2 ID/group disjoint",
+      "passed": true
+    },
+    {
+      "name": "random/B50 recorded CV chooses common C",
+      "passed": true
+    },
+    {
+      "name": "random/B50 repair uses exact paid IDs/labels",
+      "passed": true
+    },
+    {
+      "name": "random/B50 repaired cache ID ordering",
+      "passed": true
+    },
+    {
+      "name": "random/B50 shared IDs/C Direct",
+      "passed": true
+    },
+    {
+      "name": "random/B50 unique targets and gold overrides Direct",
+      "passed": true
+    },
+    {
+      "name": "random/B50 source counts and weight detail Direct",
+      "passed": true
+    },
+    {
+      "name": "random/B50 shared IDs/C Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B50 unique targets and gold overrides Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B50 source counts and weight detail Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B50 shared IDs/C Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B50 unique targets and gold overrides Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B50 source counts and weight detail Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 paid/C parity",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 repaired labels parity",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 before.npy parity",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 target.npy parity",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 actual_query_outputs.npy parity",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 Direct predictions",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 Weak_Gold predictions",
+      "passed": true
+    },
+    {
+      "name": "random/B50 v2 Repair_Gold predictions",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity: all queried labels match source",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 paid-only C",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 recorded CV chooses common C",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 repair uses exact paid IDs/labels",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 repaired cache ID ordering",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 shared IDs/C Direct",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 unique targets and gold overrides Direct",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 source counts and weight detail Direct",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 shared IDs/C Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 unique targets and gold overrides Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 source counts and weight detail Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 shared IDs/C Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 unique targets and gold overrides Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B20 source counts and weight detail Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 paid prefix",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 paid-only C",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 recorded CV chooses common C",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 repair uses exact paid IDs/labels",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 repaired cache ID ordering",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 shared IDs/C Direct",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 unique targets and gold overrides Direct",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 source counts and weight detail Direct",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 shared IDs/C Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 unique targets and gold overrides Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 source counts and weight detail Weak+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 shared IDs/C Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 unique targets and gold overrides Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "disagreement_diversity/B50 source counts and weight detail Repair+Gold",
+      "passed": true
+    },
+    {
+      "name": "common B20 paid_prefix.json",
+      "passed": true
+    },
+    {
+      "name": "common B20 C_selection.json",
+      "passed": true
+    },
+    {
+      "name": "common B20 Direct_test_predictions.csv",
+      "passed": true
+    },
+    {
+      "name": "common B20 Weak_Gold_test_predictions.csv",
+      "passed": true
+    },
+    {
+      "name": "common B20 Repair_Gold_test_predictions.csv",
+      "passed": true
+    },
+    {
+      "name": "shared Weak predictions match v2",
+      "passed": true
+    }
+  ],
+  "details": {
+    "selection_replay": "Independent NumPy/SciPy math; no production selector calls; text-only TF-IDF before label load",
+    "classifier_fits": 0,
+    "repair_fits": 0,
+    "rows_audited": 13,
+    "paid_queries_per_policy": 50,
+    "batch_sizes": [
+      20,
+      10,
+      10,
+      10
+    ],
+    "source_dense_similarity_bound": [
+      2000,
+      128
+    ],
+    "limitations": "Artifact hashes/timestamps and source review corroborate timing; no process sandbox or historical runtime memory instrumentation."
+  },
+  "error": null
+}

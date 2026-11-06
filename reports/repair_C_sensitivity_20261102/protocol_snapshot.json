@@ -1,0 +1,61 @@
+{
+  "protocol_version": "2026-11-02-repair-C-sensitivity-v1",
+  "status": "Specified before this cached-label replay. Existing v2 and selection-pilot test outcomes have already been observed; development sensitivity analysis, not an untouched confirmatory test.",
+  "research_question": "Does the incremental downstream value of rule repair retain its direction when classifier regularization changes, holding queried labels and repaired weak labels fixed?",
+  "primary_comparison": "Repair+Gold minus Weak+Gold at the SAME dataset, split, seed, budget and fixed C",
+  "secondary_comparisons": ["Repair+Gold minus Direct", "Weak+Gold minus Direct"],
+  "base_protocol_version": "2026-10-31-budget-v2",
+  "base_protocol_sha256": "da6c28c7a478b18ee3d6eca8587fcf941d8b30397a4d7590ba091a8b667eaa79",
+  "datasets": ["sms", "agnews"],
+  "budgets": [20, 50, 100, 150],
+  "seeds": [1, 2, 3],
+  "C_values": [100, 1000, 10000],
+  "C_rationale": "Exactly the three candidates in the existing v2 protocol, without adding values based on new test performance. Larger C means weaker regularization for this fixed total-sample-weight convention of 1.",
+  "methods": ["Weak", "Direct", "Weak+Gold", "Repair+Gold"],
+  "model_rows": 222,
+  "primary_paired_rows": 72,
+  "source_runs": {
+    "sms": "outputs/sms_budget_v2_random_s123_20261102",
+    "agnews": "outputs/agnews_budget_v2_random_s123_20261102"
+  },
+  "intervention": "Refit only the downstream classifier at every declared C. Reuse original and repaired weak labels from the same completed v2 cells. Do not recompute rule repair or label aggregation.",
+  "held_fixed": [
+    "Author datasets, grouped training/test split and cleaned text order",
+    "Training-text-only TF-IDF representation and v2 classifier implementation",
+    "Original and repaired weak-label caches and their training ID order",
+    "Same paid prefix for all three queried methods within a cell",
+    "Source/class weighting formula, source masses, total training weight and gold override",
+    "Logistic-regression solver, training seed, stopping rule and prediction rule"
+  ],
+  "label_boundary": {
+    "training_gold": "Read only the current paid prefix from existing query ledgers",
+    "new_queries": 0,
+    "training_csv_truth": "Not used to fit models or make any choice",
+    "evaluation": "All requested fits and saved predictions precede test-truth evaluation",
+    "test_parameter_selection": "Forbidden: report ALL declared C values; no best-test-C winner or test-tuned replacement for the original CV result"
+  },
+  "checks": [
+    "Completed, compatible v2 source runs and matching current source fingerprints",
+    "Caches match source training IDs, paid prefixes match recorded random order and nested budgets",
+    "Predictions at each source cell's CV-selected C exactly match original v2 predictions; Weak C=1000 also matches",
+    "All 222 model rows and 72 primary pairs present with no duplicates",
+    "Prediction, protocol, input and source hashes recorded; source outputs unchanged"
+  ],
+  "analysis": {
+    "primary_metric": "Held-out macro-F1, binary labels [0,1]",
+    "secondary_metrics": ["Class-1 recall", "Accuracy", "Predicted class-1 fraction", "Paid-label training recall", "Convergence warnings"],
+    "grouping": "For each dataset/budget/C, report all three paired seed differences, their mean and sample SD. Show paired differences across C for each seed and count sign changes.",
+    "sign_zero_tolerance": 1e-12,
+    "dependence": "Budgets are nested, C refits reuse the same observations, and query seeds share a fixed test split. These are NOT 72 independent replications. Do not pool datasets or claim significance from this grid.",
+    "interpretation": "Consistent benefit across these C values supports robustness only within the current features, weights, classifier family, supplied rules and split. Sign reversals mean the conclusion must be qualified by classifier regularization.",
+    "cannot_establish": [
+      "Rule repair is universally necessary or unnecessary",
+      "The best achievable independently tuned performance of each method",
+      "The causal source of differences between SMS and AG News",
+      "Performance under different embeddings, classifiers, source weights or data splits",
+      "Total human effort including initial rule creation, which remains unmeasured"
+    ]
+  },
+  "next_decision": "First interpret the complete sensitivity grid. Retain active-selection pilot as an optional secondary analysis; do not expand it as the main milestone.",
+  "preservation": "Use a new output directory; no changes to original v2, selection-pilot outputs or author algorithm. No Git push in this experiment."
+}

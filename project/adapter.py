@@ -76,9 +76,10 @@ def _repair_module():
 
 
 def build_rules(dataset: str = "sms") -> list:
-    """Return original Witan SMS (17) or binary AG News (9) rule trees.
+    """Return original Witan SMS (17), AG News (9), or IMDb (7) rule trees.
 
     SMS: 0=ham, 1=spam. AG News: 0=technology, 1=business.
+    IMDb: 0=negative, 1=positive.
     Keyword predicates retain upstream case-sensitive SUBSTRING semantics.
     """
     module = importlib.import_module("rulecleaner_src.example_tree_rules")
@@ -88,7 +89,9 @@ def build_rules(dataset: str = "sms") -> list:
             return module.gen_spam_funcs()
         if name in {"agnews", "ag"}:
             return module.gen_agnews_funcs()
-    raise ValueError("Supported datasets: sms and agnews (technology/business).")
+        if name == "imdb":
+            return module.gen_imdb_funcs()
+    raise ValueError("Supported datasets: sms, agnews (technology/business), and imdb.")
 
 
 def apply_rules(rules: list, texts: pd.DataFrame) -> np.ndarray:
@@ -173,13 +176,19 @@ def validate_milp_solution(problem, tolerance: float = 1e-5) -> dict:
     }
 
 
-def _solve(original, labels, *, time_limit, seed, parameters):
+def _solve(original, labels, *, time_limit, seed, parameters, solver_profile="project"):
     import pulp
+    if solver_profile not in {"project", "author"}:
+        raise ValueError("Unknown CBC solver profile")
     upstream = importlib.import_module("rulecleaner_src.lf_solver")
-    columns = [f"lf_{i}" for i in range(original.shape[1])]
+    first_column = 1 if solver_profile == "author" else 0
+    columns = [f"lf_{i + first_column}" for i in range(original.shape[1])]
     frame = pd.DataFrame(original, columns=columns)
     frame["expected_label"] = np.asarray(labels, dtype=int)
-    info = {"valid": False, "proven_optimal": False, "time_limit_seconds": time_limit}
+    info = {"valid": False, "proven_optimal": False, "time_limit_seconds": time_limit,
+            "solver_profile": solver_profile,
+            "added_seed_thread_options": solver_profile == "project",
+            "lf_columns": columns}
 
     with tempfile.TemporaryDirectory(prefix="rulecleaner-cbc-") as directory:
         log_path = Path(directory) / "cbc.log"
@@ -222,11 +231,20 @@ def _solve(original, labels, *, time_limit, seed, parameters):
         class PulpProxy:
             def __getattr__(self, name):
                 if name == "PULP_CBC_CMD":
-                    return lambda **ignored: CheckedCBC(
-                        msg=False, timeLimit=float(time_limit), threads=1,
-                        options=[f"randomSeed {int(seed) + 1}", f"randomCbcSeed {int(seed) + 1}"],
-                        logPath=str(log_path),
-                    )
+                    def make_solver(**ignored):
+                        settings = dict(msg=False, timeLimit=float(time_limit), logPath=str(log_path))
+                        if solver_profile == "project":
+                            settings.update(threads=1, options=[f"randomSeed {int(seed) + 1}",
+                                                               f"randomCbcSeed {int(seed) + 1}"])
+                        solver = CheckedCBC(**settings)
+                        # PuLP's CBC launcher splits unquoted temp-file paths on
+                        # whitespace. Relative UUID names avoid that Windows
+                        # failure without changing the optimization settings.
+                        if any(character.isspace() for character in solver.tmpDir):
+                            solver.tmpDir = ""
+                            info["temporary_files_relative_to_cwd"] = True
+                        return solver
+                    return make_solver
                 return getattr(pulp, name)
 
         start = time.perf_counter()
@@ -234,7 +252,7 @@ def _solve(original, labels, *, time_limit, seed, parameters):
             with patch.object(upstream, "pulp", PulpProxy()), open(os.devnull, "w") as sink, redirect_stdout(sink):
                 target, objective = upstream.lf_constraint_solve_no_new_lf(frame, **parameters)
             info["objective_flips"] = float(objective)
-            return target.to_numpy(dtype=np.int8), info
+            return target.loc[:, columns].to_numpy(dtype=np.int8), info
         except Exception as error:
             info["error"] = f"{type(error).__name__}: {error}"
             info["valid"] = False

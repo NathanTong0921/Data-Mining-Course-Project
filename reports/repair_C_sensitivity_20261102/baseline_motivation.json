@@ -1,0 +1,1050 @@
+{
+  "scope": "Read existing results, CV records and predictions only; no new labels or model fits",
+  "datasets": {
+    "sms": {
+      "summary": {
+        "C_counts": {
+          "1000": 2,
+          "100": 10
+        },
+        "status_counts": {
+          "fallback": 2,
+          "selected": 10
+        },
+        "selected_with_tied_best_candidates": 10,
+        "selected_with_all_three_tied": 10,
+        "perfect_paid_training_both_classes_count": 12,
+        "test_class1_recall_range": [
+          0.0,
+          0.1388888888888889
+        ],
+        "test_zero_class1_recall_count": 2,
+        "all_classifier_status_fitted": true,
+        "all_no_convergence_warnings": true,
+        "all_three_methods_shared_C": true,
+        "budget_means": {
+          "20": {
+            "test_macro_f1": 0.4667319506454924,
+            "test_class1_recall": 0.0023148148148148147,
+            "training_pool_positive_rate": 0.0012074560410535054,
+            "test_positive_rate": 0.00030807147258163895
+          },
+          "50": {
+            "test_macro_f1": 0.47382708052811506,
+            "test_class1_recall": 0.009259259259259259,
+            "training_pool_positive_rate": 0.0037733001282922044,
+            "test_positive_rate": 0.0012322858903265558
+          },
+          "100": {
+            "test_macro_f1": 0.5114739581731164,
+            "test_class1_recall": 0.04861111111111111,
+            "training_pool_positive_rate": 0.007999396271979473,
+            "test_positive_rate": 0.006469500924214417
+          },
+          "150": {
+            "test_macro_f1": 0.5715494500604791,
+            "test_class1_recall": 0.11574074074074074,
+            "training_pool_positive_rate": 0.015470530525998038,
+            "test_positive_rate": 0.015403573629081947
+          }
+        }
+      },
+      "cells": [
+        {
+          "seed": 1,
+          "budget": 20,
+          "C": 1000.0,
+          "selection_status": "fallback",
+          "fallback_reason": "fewer_than_two_distinct_paid_groups_in_a_class",
+          "cv_scores": {},
+          "best_C_ties": [],
+          "gold_class_counts": {
+            "0": 19,
+            "1": 1
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.000905592030790129,
+          "test_positive_count": 0,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0,
+          "test_macro_f1": 0.4643564356435644,
+          "test_class1_recall": 0.0,
+          "classifier_iterations": 6,
+          "coefficient_l2_norm": 7.844149054763836,
+          "intercept": [
+            -3.2081787425862935
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 1,
+          "budget": 50,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.4737903225806452,
+            "1000": 0.4737903225806452,
+            "10000": 0.4737903225806452
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 45,
+            "1": 5
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.0038487661308580483,
+          "test_positive_count": 1,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0009242144177449168,
+          "test_macro_f1": 0.47148298064934846,
+          "test_class1_recall": 0.006944444444444444,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.192684044984522,
+          "intercept": [
+            -0.9087671574166326
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 1,
+          "budget": 100,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.47335178482719464,
+            "1000": 0.47335178482719464,
+            "10000": 0.47335178482719464
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 90,
+            "1": 10
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.0070183382386235,
+          "test_positive_count": 6,
+          "test_rows": 1082,
+          "test_positive_rate": 0.005545286506469501,
+          "test_macro_f1": 0.5057398212512413,
+          "test_class1_recall": 0.041666666666666664,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.046334851496037,
+          "intercept": [
+            -0.6543001522662212
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 1,
+          "budget": 150,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.46780010924747767,
+            "1000": 0.46780010924747767,
+            "10000": 0.46780010924747767
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 132,
+            "1": 18
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.013357482454154404,
+          "test_positive_count": 12,
+          "test_rows": 1082,
+          "test_positive_rate": 0.011090573012939002,
+          "test_macro_f1": 0.5440545510266626,
+          "test_class1_recall": 0.08333333333333333,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.698798409891999,
+          "intercept": [
+            -0.46506206095377245
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 20,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.47368421052631576,
+            "1000": 0.47368421052631576,
+            "10000": 0.47368421052631576
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 18,
+            "1": 2
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.0020375820692777906,
+          "test_positive_count": 1,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0009242144177449168,
+          "test_macro_f1": 0.47148298064934846,
+          "test_class1_recall": 0.006944444444444444,
+          "classifier_iterations": 5,
+          "coefficient_l2_norm": 4.882413663109693,
+          "intercept": [
+            -1.2706743486277285
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 50,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.4731588287488908,
+            "1000": 0.4731588287488908,
+            "10000": 0.4731588287488908
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 45,
+            "1": 5
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.0038487661308580483,
+          "test_positive_count": 2,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0018484288354898336,
+          "test_macro_f1": 0.4785152802856483,
+          "test_class1_recall": 0.013888888888888888,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.1959200391122335,
+          "intercept": [
+            -0.8837113801959121
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 100,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.6510416666666666,
+            "1000": 0.6510416666666666,
+            "10000": 0.6510416666666666
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 93,
+            "1": 7
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.004075164138555581,
+          "test_positive_count": 2,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0018484288354898336,
+          "test_macro_f1": 0.4785152802856483,
+          "test_class1_recall": 0.013888888888888888,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.154269705995307,
+          "intercept": [
+            -0.8483212114839394
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 150,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.576483533244,
+            "1000": 0.576483533244,
+            "10000": 0.576483533244
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 133,
+            "1": 17
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.01788544260810505,
+          "test_positive_count": 20,
+          "test_rows": 1082,
+          "test_positive_rate": 0.018484288354898338,
+          "test_macro_f1": 0.5909512195121951,
+          "test_class1_recall": 0.1388888888888889,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.735709955593812,
+          "intercept": [
+            -0.4502262994978177
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 20,
+          "C": 1000.0,
+          "selection_status": "fallback",
+          "fallback_reason": "fewer_than_two_distinct_paid_groups_in_a_class",
+          "cv_scores": {},
+          "best_C_ties": [],
+          "gold_class_counts": {
+            "0": 19,
+            "1": 1
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.0006791940230925968,
+          "test_positive_count": 0,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0,
+          "test_macro_f1": 0.4643564356435644,
+          "test_class1_recall": 0.0,
+          "classifier_iterations": 7,
+          "coefficient_l2_norm": 7.867189200326387,
+          "intercept": [
+            -3.2347295208769697
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 50,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.4737903225806452,
+            "1000": 0.4737903225806452,
+            "10000": 0.4737903225806452
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 45,
+            "1": 5
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.003622368123160516,
+          "test_positive_count": 1,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0009242144177449168,
+          "test_macro_f1": 0.47148298064934846,
+          "test_class1_recall": 0.006944444444444444,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.191355391976451,
+          "intercept": [
+            -0.9172175303669925
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 100,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.4671845689584863,
+            "1000": 0.4671845689584863,
+            "10000": 0.4671845689584863
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 88,
+            "1": 12
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.012904686438759338,
+          "test_positive_count": 13,
+          "test_rows": 1082,
+          "test_positive_rate": 0.012014787430683918,
+          "test_macro_f1": 0.5501667729824595,
+          "test_class1_recall": 0.09027777777777778,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.954271725630883,
+          "intercept": [
+            -0.5819173805931136
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 150,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.5974319857615052,
+            "1000": 0.5974319857615052,
+            "10000": 0.5974319857615052
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 134,
+            "1": 16
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.015168666515734662,
+          "test_positive_count": 18,
+          "test_rows": 1082,
+          "test_positive_rate": 0.0166358595194085,
+          "test_macro_f1": 0.5796425796425797,
+          "test_class1_recall": 0.125,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.807264342724948,
+          "intercept": [
+            -0.5354650841238296
+          ],
+          "classifier_status": "fitted"
+        }
+      ]
+    },
+    "agnews": {
+      "summary": {
+        "C_counts": {
+          "100": 9,
+          "1000": 2,
+          "10000": 1
+        },
+        "status_counts": {
+          "selected": 12
+        },
+        "selected_with_tied_best_candidates": 8,
+        "selected_with_all_three_tied": 5,
+        "perfect_paid_training_both_classes_count": 12,
+        "test_class1_recall_range": [
+          0.00016764459346186087,
+          0.9964794635373009
+        ],
+        "test_zero_class1_recall_count": 0,
+        "all_classifier_status_fitted": true,
+        "all_no_convergence_warnings": true,
+        "all_three_methods_shared_C": true,
+        "budget_means": {
+          "20": {
+            "test_macro_f1": 0.35524169024541385,
+            "test_class1_recall": 0.3399832355406538,
+            "training_pool_positive_rate": 0.331340028614688,
+            "test_positive_rate": 0.33077905491698595
+          },
+          "50": {
+            "test_macro_f1": 0.58788549007524,
+            "test_class1_recall": 0.4699636770047499,
+            "training_pool_positive_rate": 0.33212484893945077,
+            "test_positive_rate": 0.33130656893775334
+          },
+          "100": {
+            "test_macro_f1": 0.7630550502322139,
+            "test_class1_recall": 0.716848281642917,
+            "training_pool_positive_rate": 0.4484310538817352,
+            "test_positive_rate": 0.4496362929646288
+          },
+          "150": {
+            "test_macro_f1": 0.7882211998581776,
+            "test_class1_recall": 0.7975412126292261,
+            "training_pool_positive_rate": 0.5042505313164145,
+            "test_positive_rate": 0.5064412238325282
+          }
+        }
+      },
+      "cells": [
+        {
+          "seed": 1,
+          "budget": 20,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.49595959595959593,
+            "1000": 0.49595959595959593,
+            "10000": 0.49595959595959593
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 8,
+            "1": 12
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.9802058590657166,
+          "test_positive_count": 11759,
+          "test_rows": 12006,
+          "test_positive_rate": 0.9794269531900717,
+          "test_macro_f1": 0.3713059533715443,
+          "test_class1_recall": 0.9964794635373009,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.267598221847979,
+          "intercept": [
+            0.189863358928963
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 1,
+          "budget": 50,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.3352455716586151,
+            "1000": 0.3352455716586151,
+            "10000": 0.3352455716586151
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 23,
+            "1": 27
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.6998999874984373,
+          "test_positive_count": 8379,
+          "test_rows": 12006,
+          "test_positive_rate": 0.6979010494752623,
+          "test_macro_f1": 0.682443689325541,
+          "test_class1_recall": 0.8948868398994132,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.795347039838833,
+          "intercept": [
+            0.04144297471909787
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 1,
+          "budget": 100,
+          "C": 1000.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.686089056983366,
+            "1000": 0.69836860670194,
+            "10000": 0.69836860670194
+          },
+          "best_C_ties": [
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 47,
+            "1": 53
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.5809684543901321,
+          "test_positive_count": 6947,
+          "test_rows": 12006,
+          "test_positive_rate": 0.5786273529901715,
+          "test_macro_f1": 0.7547252084798554,
+          "test_class1_recall": 0.8368818105616094,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 16.168563195346046,
+          "intercept": [
+            0.049075676234818975
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 1,
+          "budget": 150,
+          "C": 10000.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.6896192490454786,
+            "1000": 0.6896192490454786,
+            "10000": 0.6956675023313394
+          },
+          "best_C_ties": [
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 68,
+            "1": 82
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.581781055965329,
+          "test_positive_count": 6991,
+          "test_rows": 12006,
+          "test_positive_rate": 0.5822921872397134,
+          "test_macro_f1": 0.7688341739088863,
+          "test_class1_recall": 0.8548197820620285,
+          "classifier_iterations": 5,
+          "coefficient_l2_norm": 36.035265978536806,
+          "intercept": [
+            0.09558577658619102
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 20,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.44102564102564107,
+            "1000": 0.44102564102564107,
+            "10000": 0.44102564102564107
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 16,
+            "1": 4
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.00027086719173229984,
+          "test_positive_count": 1,
+          "test_rows": 12006,
+          "test_positive_rate": 8.329168748958855e-05,
+          "test_macro_f1": 0.334923241008591,
+          "test_class1_recall": 0.00016764459346186087,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.1980603924288,
+          "intercept": [
+            -0.7564524076464127
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 50,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.5013341192651537,
+            "1000": 0.5013341192651537,
+            "10000": 0.4596816976127321
+          },
+          "best_C_ties": [
+            "100",
+            "1000"
+          ],
+          "gold_class_counts": {
+            "0": 33,
+            "1": 17
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.044109680376713756,
+          "test_positive_count": 571,
+          "test_rows": 12006,
+          "test_positive_rate": 0.047559553556555056,
+          "test_macro_f1": 0.43072394720453133,
+          "test_class1_recall": 0.09388097233864208,
+          "classifier_iterations": 3,
+          "coefficient_l2_norm": 4.889255560895457,
+          "intercept": [
+            -0.22639753456798853
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 100,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.61341936133384,
+            "1000": 0.61341936133384,
+            "10000": 0.61341936133384
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 53,
+            "1": 47
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.40965537358836523,
+          "test_positive_count": 4947,
+          "test_rows": 12006,
+          "test_positive_rate": 0.4120439780109945,
+          "test_macro_f1": 0.7777649649660854,
+          "test_class1_recall": 0.692875104777871,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.136488895907226,
+          "intercept": [
+            -0.026584867261510985
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 2,
+          "budget": 150,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.6906203429972532,
+            "1000": 0.6823915621869586,
+            "10000": 0.6823915621869586
+          },
+          "best_C_ties": [
+            "100"
+          ],
+          "gold_class_counts": {
+            "0": 73,
+            "1": 77
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.5205025628203526,
+          "test_positive_count": 6232,
+          "test_rows": 12006,
+          "test_positive_rate": 0.5190737964351158,
+          "test_macro_f1": 0.800799160044038,
+          "test_class1_recall": 0.8219614417435037,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 3.6742400040169954,
+          "intercept": [
+            0.010816724644004223
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 20,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.3757575757575758,
+            "1000": 0.3757575757575758,
+            "10000": 0.3757575757575758
+          },
+          "best_C_ties": [
+            "100",
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 12,
+            "1": 8
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.013543359586614994,
+          "test_positive_count": 154,
+          "test_rows": 12006,
+          "test_positive_rate": 0.012826919873396635,
+          "test_macro_f1": 0.3594958763561063,
+          "test_class1_recall": 0.02330259849119866,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 5.261278216075377,
+          "intercept": [
+            -0.23101875561102178
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 50,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.3826346801346801,
+            "1000": 0.36370766488413553,
+            "10000": 0.36370766488413553
+          },
+          "best_C_ties": [
+            "100"
+          ],
+          "gold_class_counts": {
+            "0": 28,
+            "1": 22
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.25236487894320125,
+          "test_positive_count": 2983,
+          "test_rows": 12006,
+          "test_positive_rate": 0.24845910378144262,
+          "test_macro_f1": 0.6504888336956478,
+          "test_class1_recall": 0.42112321877619446,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.832199242627222,
+          "intercept": [
+            -0.0678432572998559
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 100,
+          "C": 100.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.7133460124865585,
+            "1000": 0.6923008412053525,
+            "10000": 0.7021574720297253
+          },
+          "best_C_ties": [
+            "100"
+          ],
+          "gold_class_counts": {
+            "0": 55,
+            "1": 45
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.35466933366670833,
+          "test_positive_count": 4301,
+          "test_rows": 12006,
+          "test_positive_rate": 0.35823754789272033,
+          "test_macro_f1": 0.7566749772507009,
+          "test_class1_recall": 0.6207879295892708,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 4.1524948900314005,
+          "intercept": [
+            -0.0305492327968673
+          ],
+          "classifier_status": "fitted"
+        },
+        {
+          "seed": 3,
+          "budget": 150,
+          "C": 1000.0,
+          "selection_status": "selected",
+          "fallback_reason": null,
+          "cv_scores": {
+            "100": 0.7541932997869351,
+            "1000": 0.7554248268805311,
+            "10000": 0.7554248268805311
+          },
+          "best_C_ties": [
+            "1000",
+            "10000"
+          ],
+          "gold_class_counts": {
+            "0": 80,
+            "1": 70
+          },
+          "paid_training_recalls": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "training_pool_positive_rate": 0.4104679751635621,
+          "test_positive_count": 5018,
+          "test_rows": 12006,
+          "test_positive_rate": 0.4179576878227553,
+          "test_macro_f1": 0.7950302656216086,
+          "test_class1_recall": 0.7158424140821459,
+          "classifier_iterations": 4,
+          "coefficient_l2_norm": 16.497670188349247,
+          "intercept": [
+            -0.1001249754864223
+          ],
+          "classifier_status": "fitted"
+        }
+      ]
+    }
+  },
+  "input_hashes": {
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\results.json": "90ef3bde8792d52b0f4dde07da84b8977e0fa135f2318bba878e731fb7720ffd",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_20\\C_selection.json": "44edda742859c95059653a3b84549233ff9fa23b454634dfafed259e78d060ed",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_20\\Direct_training.json": "58ad46cbdff6e73794f02657aa5313e5a8c398c464a129d3861f7ae0f9694486",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_20\\Direct_test_predictions.csv": "760e2666698f719f8b03b173c14d4994e8717074c53265e75579417c7b9db934",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_50\\C_selection.json": "325c98e546a66383b7dfa5a8637d8f728716e20c9336adc6b38a540ab70dc797",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_50\\Direct_training.json": "74fa1b84656ec1f5821affd8eff4be19d300f92564767d5c687e01eff13bd6f8",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_50\\Direct_test_predictions.csv": "ad64857e31bbbfe720de8e01d9fe0367ddcb37155709eb3943be983bbc500c25",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_100\\C_selection.json": "4e2fa0141841df3880919014d53a5ecbb9f3ef23ee7624ed0765bd9c4c4047b9",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_100\\Direct_training.json": "fa4191bb64eefb77738a313058284700a1c824eb5be49b9df38babca7df07043",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_100\\Direct_test_predictions.csv": "1991ab348e11b933dc125a853846808752d8f62c43012ccf9150466738b68f59",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_150\\C_selection.json": "fe237c40062c44b57083dd7af477944b0163a343b86869827414138ef56bf8bf",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_150\\Direct_training.json": "b52d01b586c2c501a5709f4680041891a3c70f0d7cd530e21116c514121e04ce",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_150\\Direct_test_predictions.csv": "dd131f7c061a793e1e10566bcbf76ed2b82d6f84b2f9bff232c354898cc70ebb",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_20\\C_selection.json": "65ac6bf66e609a752a1b27c8bde2e2c326e31473640afde3145049b733dfeb51",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_20\\Direct_training.json": "425bd2095ec0fe522b38dcf68e66d2b18feb74023ffa9ffcb979297cb900c494",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_20\\Direct_test_predictions.csv": "45c389505bd77b57d5decbe5a1603d9c39f783537020e68a5832a836483f124f",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_50\\C_selection.json": "11b876e8b5ad85aed05a0f19f8584ccf17b98ab19b42dbd7be1bdd4ac2dad796",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_50\\Direct_training.json": "8f7a86e7760e923544f1d1f63c9f0002c086176cc77bcca28bef77188be682d7",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_50\\Direct_test_predictions.csv": "cef43f4516b80fcd71444c1fd04d1378fe7e4bcd22177dec0d2d1691d881a8bf",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_100\\C_selection.json": "8dddef1d127b1e68811f073359de893137aac1e8b6c01fa0ac10e0b49970ac98",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_100\\Direct_training.json": "4971586313397d91a3f0e24b1a8761bf84e01233330b4c50a43a9f7975a15e30",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_100\\Direct_test_predictions.csv": "cef43f4516b80fcd71444c1fd04d1378fe7e4bcd22177dec0d2d1691d881a8bf",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_150\\C_selection.json": "bbf26b42c303f7b0f5276ee9fb7b9d89b7b866b1cceed24729bc59ddaba6d269",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_150\\Direct_training.json": "d3f0245c05517caa25b464d285d16ca3764be569c3144888716f45f78f62b373",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_150\\Direct_test_predictions.csv": "5c60c8a9db8760e9a8cd9d833c4fe504b990c274422004a889a5c7c97e009e3a",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_20\\C_selection.json": "032d53a429e5c506dafacd29a9f884f5c0891d7a8098ebdd7b793d23b64153f4",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_20\\Direct_training.json": "c67f141c51a5bc6cb3e63ab2e4e1dcf47f0263b40684788b60859f86c2862fda",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_20\\Direct_test_predictions.csv": "760e2666698f719f8b03b173c14d4994e8717074c53265e75579417c7b9db934",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_50\\C_selection.json": "34ee17b700837a52bf5d5aed73c3613271244af991f277210579855621baa06a",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_50\\Direct_training.json": "20f481ef78bc1931db6f3d2d7d425d4017fc7e7594b4eb8aa682aeacad8796e7",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_50\\Direct_test_predictions.csv": "00932558dfad4ff791322d1689369f6056fba662599f8bcc73affaa12a1fe1f8",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_100\\C_selection.json": "2509b10ef1b6e70aca558cf5a06e6e34f23812b5127966e876eb482ff7356837",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_100\\Direct_training.json": "60c86f75e15006e7151f8c1f191072d676d05d9f690b24f0dece0b8b27903e95",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_100\\Direct_test_predictions.csv": "d37efed04be6d6ed16a5dc89eee48a32395a8384f366083fc30b58fe955de504",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_150\\C_selection.json": "e8e8de512ad027b822ff72f42facee4b5cba237a62c9251e92ea83d3f4a15359",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_150\\Direct_training.json": "54aa56fdf2dc874738d496f2ab0526b552fbc315f7bbaa28ceb79cdd5d678f7d",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_150\\Direct_test_predictions.csv": "6b221e5cb8382fe5020c6c0676e0d18a02f0d10fbdd511da83330b285b0f4b5a",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\results.json": "6b13aa7d03a11d88c4745a95ff28da93f80ef44be357797e9a56f2a2dd0f957e",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_20\\C_selection.json": "a18c7d379237974319e29958d50ff7322cb10dc1a21093536355f017ea2e0990",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_20\\Direct_training.json": "65b93ce089794b6432f6d1fb5f3079b6dd313fa88a01f8296769046bcc272c01",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_20\\Direct_test_predictions.csv": "39e42c515a53630239e8969c677a8aa47c4a7afe823b0249d48aa2e2dbd1d8ce",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_50\\C_selection.json": "b5da1423dc095995e79aee59bc2b358e61e0c144248c9867cd3ed02bd889111d",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_50\\Direct_training.json": "d5ffff9d1b41f3a319056d19c8bae57a9ebfda8ad5093288a80dd29af3abe68e",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_50\\Direct_test_predictions.csv": "b229f5225aa5e58788106564c63ffbd83932335ec351907b86398bebde43d0c9",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\C_selection.json": "0fc79d28e840bac81c5129046fa16a275fd9428075a7efacfb4809ee0f3ae561",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\Direct_training.json": "c328f7c9e300860a6d9575e8ad554030917a8860f2f71789f2958f8455c82c06",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\Direct_test_predictions.csv": "c34d46f04ba0c8711ef764ba10e15f74b065e425270155892be0b0afe623894f",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_150\\C_selection.json": "5a156c5b565ab50ecda5a27895ff6f2eb0af6ee2d9031901ebd95d832832813b",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_150\\Direct_training.json": "661aa70de447dd00afa02c14f7a9553cb9107d851d55e0cb6b79dcb2fcfad2ca",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_150\\Direct_test_predictions.csv": "71b8af261cddf17b06f5f4c6c6c98b0ac68054dbc9c0177c70b4eb3bd1ee344a",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_20\\C_selection.json": "9abd202c5eb10729a11e8c59cb914b61645102e71b2384b75d54cd6062ce1afc",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_20\\Direct_training.json": "6e185f0ab0785556ee7008eec35d21bbb535267c5766eaf2f298b54b852f2918",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_20\\Direct_test_predictions.csv": "2c2093ff5c7071c381cb4ff516716803bed51b196fbe9cf6e3ac33918745c4a3",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_50\\C_selection.json": "cb2d4a0a6bf55728f2265a012af66234982a676aaaf2d83dab3cde693f85bd8c",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_50\\Direct_training.json": "03c1aaf4187dedb6f3b0c6da4f3b73e42085be30e544fdbc15a8b494cea8b5a2",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_50\\Direct_test_predictions.csv": "5ba37a7dfeb59f18d8b1b21e9012e65e04f57bf1e545e2bb94df2d22418b9113",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_100\\C_selection.json": "2df55bb7c4d6efad5bac21a7018888231acd2c432ea2732d2d8e255f84233833",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_100\\Direct_training.json": "e534861ee6bc4d67688f3c00ecbd77880e84abbe49a05f88d8afe7e93a66adcd",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_100\\Direct_test_predictions.csv": "614ac86b6c7a2177d736409ea01c6c9f8ec786fce2baa05d8198ae147ea8ed00",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_150\\C_selection.json": "92371aee5f6d018636747f55fd9d4ec78ffa629cdc1d96c0595c8643e21ed275",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_150\\Direct_training.json": "666ab152bbb3c0cba439a304704b2eefb02644a51531bfcf0ab7319af07cf258",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_150\\Direct_test_predictions.csv": "3e93eea092bf9fca490c3b2e50cf9ec72a077cdade69c32f1219cbe268152301",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_20\\C_selection.json": "55b363477c00881ffdc3523fbdf69dbaac9f73bb1fa5eabd605a735938775d5a",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_20\\Direct_training.json": "b31b06350f7232e60f1a9e0440d0fa1851853da103d001460fd4882b2fafc867",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_20\\Direct_test_predictions.csv": "024061443c351fea3fe4112dd0eeb52a94b18c1a282dc861c7d12f64a4c8dede",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_50\\C_selection.json": "4fd7c76ae32b5b9c1301339ec024ad0aec7006e822e16d1bdc74e7ed46680839",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_50\\Direct_training.json": "5f51354066d2689035923ea3976ab9c4f26c0f2ac8553aca8aac403578e7183a",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_50\\Direct_test_predictions.csv": "f16b2c2688e1f55b3a33f488df195b258e47448f523bd8bd0a43fb0811e40ade",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_100\\C_selection.json": "da41c95accb07be244b81aee28972494f1159132c72c300b0d1f5e4696b707b3",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_100\\Direct_training.json": "b428c609fac982e001202569b1cbb1fcae04da0480382bf644784121ef05b34a",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_100\\Direct_test_predictions.csv": "c6bca8f8c74645623e2a2bc9a20f3bda4948d09177ceac108cda3e5863ed4c2c",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_150\\C_selection.json": "023b3fc967606e796d28286abfabe1c92fb8ca6cbc6c9c494a6442538c174028",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_150\\Direct_training.json": "fe50e985fa5c943fa8594aa1c851302a52a21433542ecfd0b43fa9465b96ac39",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_150\\Direct_test_predictions.csv": "7d5b1530d6f9a84d22891170c7275ad82ba4ecf7802f9debee962c00622f4c81"
+  },
+  "interpretation": [
+    "Ties/fallbacks provide concrete evidence that the tiny paid CV often does not distinguish all three C candidates.",
+    "Perfect paid training recall with low held-out recall is a generalization concern, not solver nonconvergence or proof of a wrong C.",
+    "Both repair comparators already share C, so the planned sweep tests an interaction with common regularization rather than correcting unequal tuning.",
+    "Use all fixed C outcomes; do not choose a new C from held-out performance or call this an independent confirmation."
+  ]
+}

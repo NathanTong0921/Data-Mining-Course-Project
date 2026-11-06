@@ -23,6 +23,7 @@ htmlcov/
 !/data/README.md
 !/data/sms_manifest.json
 !/data/agnews_manifest.json
+!/data/imdb_manifest.json
 
 # Raw experiment products stay local; curated reports/ is intentionally tracked
 /outputs/
@@ -41,6 +42,11 @@ htmlcov/
 Thumbs.db
 .vscode/
 .idea/
+
+# Personal explanations and delivery files stay local.
+/PROJECT_SUMMARY.md
+/output/
+/tmp/pdfs/
 .ipynb_checkpoints/
 
 # Do not add a global *.csv rule: the small reports/**/*.csv files are evidence.

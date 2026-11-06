@@ -1,0 +1,160 @@
+[
+  {
+    "rule_index": 0,
+    "before": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(lor,going,da))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=0)",
+    "after": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(lor,going,da))\n    PredicateNode(id=4, pred=keyword_predicate-word-(ur), added=True)\n        PredicateNode(id=7, pred=keyword_predicate-word-(important), added=True)\n            PredicateNode(id=13, pred=keyword_predicate-word-(use), added=True)\n                PredicateNode(id=19, pred=keyword_predicate-word-(anyway), added=True)\n                    PredicateNode(id=25, pred=keyword_predicate-word-(home), added=True)\n                        PredicateNode(id=28, pred=keyword_predicate-word-(university), added=True)\n                            PredicateNode(id=31, pred=keyword_predicate-word-(yes), added=True)\n                                LabelNode(id=32, label=0, added=True)\n                                LabelNode(id=33, label=-1, added=True)\n                            LabelNode(id=30, label=-1, added=True)\n                        LabelNode(id=27, label=-1, added=True)\n                    LabelNode(id=21, label=-1, added=True)\n                LabelNode(id=15, label=-1, added=True)\n            LabelNode(id=9, label=1, added=True)\n        PredicateNode(id=10, pred=keyword_predicate-word-(order), added=True)\n            PredicateNode(id=16, pred=keyword_predicate-word-(chance), added=True)\n                PredicateNode(id=22, pred=keyword_predicate-word-(per), added=True)\n                    LabelNode(id=23, label=-1, added=True)\n                    LabelNode(id=24, label=1, added=True)\n                LabelNode(id=18, label=1, added=True)\n            LabelNode(id=12, label=0, added=True)\n    LabelNode(id=3, label=0)",
+    "actual_nodes_before": 3,
+    "actual_nodes_after": 23,
+    "query_rows_changed": 26,
+    "before_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(lor,going,da)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": -1
+    },
+    "after_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(lor,going,da)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(ur)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(important)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(use)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(anyway)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(home)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(university)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(yes)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": 0
+    },
+    "queried_example": {
+      "id": "author_sms_8695",
+      "text": "small problem in auction: punj now asking tiwary",
+      "gold_label": 0,
+      "before_rule_output": -1,
+      "after_rule_output": 0
+    },
+    "selection": "First changed rule and first changed paid row in recorded order",
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 50
+  },
+  {
+    "rule_index": 1,
+    "before": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(txt,www,free))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=1)",
+    "after": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(txt,www,free))\n    PredicateNode(id=4, pred=keyword_predicate-word-(service), added=True)\n        PredicateNode(id=7, pred=keyword_predicate-word-(show), added=True)\n            PredicateNode(id=10, pred=keyword_predicate-word-(text), added=True)\n                PredicateNode(id=13, pred=keyword_predicate-word-(get), added=True)\n                    PredicateNode(id=19, pred=keyword_predicate-word-(small), added=True)\n                        PredicateNode(id=25, pred=keyword_predicate-word-(dear), added=True)\n                            PredicateNode(id=28, pred=keyword_predicate-word-(told), added=True)\n                                PredicateNode(id=31, pred=keyword_predicate-word-(still), added=True)\n                                    PredicateNode(id=34, pred=keyword_predicate-word-(got), added=True)\n                                        LabelNode(id=35, label=0, added=True)\n                                        PredicateNode(id=40, pred=keyword_predicate-word-(enough), added=True)\n                                            LabelNode(id=41, label=-1, added=True)\n                                            LabelNode(id=42, label=0, added=True)\n                                    PredicateNode(id=37, pred=keyword_predicate-word-(check), added=True)\n                                        LabelNode(id=38, label=0, added=True)\n                                        LabelNode(id=39, label=-1, added=True)\n                                LabelNode(id=30, label=-1, added=True)\n                            LabelNode(id=27, label=-1, added=True)\n                        LabelNode(id=21, label=-1, added=True)\n                    PredicateNode(id=22, pred=keyword_predicate-word-(time), added=True)\n                        LabelNode(id=23, label=-1, added=True)\n                        LabelNode(id=24, label=0, added=True)\n                PredicateNode(id=16, pred=keyword_predicate-word-(affidavit), added=True)\n                    LabelNode(id=17, label=1, added=True)\n                    LabelNode(id=18, label=0, added=True)\n            LabelNode(id=9, label=-1, added=True)\n        LabelNode(id=6, label=1, added=True)\n    LabelNode(id=3, label=1)",
+    "actual_nodes_before": 3,
+    "actual_nodes_after": 29,
+    "query_rows_changed": 40,
+    "before_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(txt,www,free)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": -1
+    },
+    "after_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(txt,www,free)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(service)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(show)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(text)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(get)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(small)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(dear)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(told)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(still)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(got)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": 0
+    },
+    "queried_example": {
+      "id": "author_sms_7222",
+      "text": "i.ll post her out l8r. in class",
+      "gold_label": 0,
+      "before_rule_output": -1,
+      "after_rule_output": 0
+    },
+    "selection": "First changed rule and first changed paid row in recorded order",
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 50
+  }
+]

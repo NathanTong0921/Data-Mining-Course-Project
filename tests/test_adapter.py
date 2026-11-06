@@ -22,6 +22,16 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(outputs[0, 0], 0)  # technology
         self.assertEqual(outputs[1, 1], 1)  # business
 
+    def test_imdb_original_rules_and_sentiment_mapping(self):
+        rules = build_rules("imdb")
+        self.assertEqual(len(rules), 7)
+        outputs = apply_rules(rules, pd.DataFrame({"text": [
+            "the worst movie ever", "a wonderful movie", "the plot was ordinary",
+        ]}))
+        self.assertEqual(outputs[0, 0], 0)
+        self.assertEqual(outputs[1, 3], 1)
+        np.testing.assert_array_equal(outputs[2], np.full(7, -1))
+
     def test_solver_validation_rejects_fractional_and_infeasible(self):
         problem = pulp.LpProblem("check", pulp.LpMinimize)
         variable = pulp.LpVariable("label", 0, 1, cat="Integer")

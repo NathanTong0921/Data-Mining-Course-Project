@@ -1,0 +1,40 @@
+{
+  "snorkel_prediction_sets": 52,
+  "paired_training_cells": 48,
+  "lr_paired_contrasts": 96,
+  "scored_lr_wg_rg_predictions": 192,
+  "scored_direct_predictions": 96,
+  "budget_summary_rows": 16,
+  "new_queries": 0,
+  "sign_zero_tolerance": 1e-12,
+  "holdout_files": {
+    "20261012/sms": {
+      "source_split_sha256": "55ca16396bcf2ac119ceda3cec28487bf1d1e463edbe262dd195f80fbcc750b3",
+      "data_sha256": "f174a2e04a15a31caddb934ee69f879d20c68c82eea63bba128ab57b27f69228",
+      "test_ids_sha256": "b43c5b407e683c6b04fdefd09267a24440d2830ce7e63fed72dfb9f0951b96dd",
+      "manifest_sha256": "0aa7082ff5fbfcb6205e60ee232135f85e7145330344f4fcae9e6005086b7d55"
+    },
+    "20261012/agnews": {
+      "source_split_sha256": "b4377060272a23b3bdfed81bd17feb61ff2935a3a90ae390618000c71f01bc7c",
+      "data_sha256": "636627c17ff2bbb0ad86b170aef42fdd0e9ad2fa40afadb4270c7597821a04ea",
+      "test_ids_sha256": "3442237b109e354291021c1f5d97960c0647a956964a907d254f98c4e6eeb372",
+      "manifest_sha256": "4c293746d73a7d1d91a27f71d200eba7f0997da966f52337914412384059f219"
+    },
+    "20261104/sms": {
+      "source_split_sha256": "70f7b177a70cfe23ad57c3ce2c1e60b903861720276f0bd75e5ad5205d9caa36",
+      "data_sha256": "f174a2e04a15a31caddb934ee69f879d20c68c82eea63bba128ab57b27f69228",
+      "test_ids_sha256": "e5955035b747df8faa3ad6ab5ff9c9d91663a9aa2e1f181dee165758c0b9a2e7",
+      "manifest_sha256": "4d771e06d0cae25f89ed14915e3250970feb7467b66ab1161347c3ed30dd7e55"
+    },
+    "20261104/agnews": {
+      "source_split_sha256": "c83369d57a65314dc076f99b848abb71a66d067773a770df926c7d29d844c94d",
+      "data_sha256": "636627c17ff2bbb0ad86b170aef42fdd0e9ad2fa40afadb4270c7597821a04ea",
+      "test_ids_sha256": "ba3b6b9e48a827d48b471ff91ba9d04244ae098ac42abb02053bbeaf8314e3c5",
+      "manifest_sha256": "4bd60b90a84d2ba1e5140ca6d2296de0b6c2823613a538eaa6fb1a0a183c0a47"
+    }
+  },
+  "lr_results_sha256": {
+    "20261012": "a30fdd5e3e4a31eeb548b988b796af53caf072ba2585140eb46b4db0ee1b7fbf",
+    "20261104": "405ff38fe26d451244bc8582f95fbe02200e96c9e0abb0e9acd5d6fd3ba2f727"
+  }
+}

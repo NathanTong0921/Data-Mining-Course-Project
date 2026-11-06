@@ -1,0 +1,1526 @@
+{
+  "status": "passed",
+  "scope": "Weak-label transition audit only; CSV truth and test labels not read; no fits, repairs or queries",
+  "gold_note": "Current paid-prefix IDs excluded from every weak partition. Paid labels parsed as part of JSON but never used to classify transitions.",
+  "definition": "Old covered means original aggregated weak label != -1, not individual LF firing. New added means original weak=-1 and repaired weak!= -1.",
+  "summaries": {
+    "sms": {
+      "cells": 12,
+      "original_covered_lost_cells": 0,
+      "empty_old_covered_cells": 0,
+      "empty_new_added_cells": 0,
+      "empty_old_repaired_retained_cells": 0,
+      "cells_with_both_weak_classes_before": 12,
+      "cells_with_both_weak_classes_after_on_old": 12,
+      "cells_with_both_weak_classes_in_added": 12,
+      "count_ranges": {
+        "original_covered_non_gold": [
+          3552,
+          3671
+        ],
+        "old_same": [
+          1743,
+          3177
+        ],
+        "old_flipped": [
+          493,
+          1928
+        ],
+        "old_lost": [
+          0,
+          0
+        ],
+        "new_added": [
+          709,
+          728
+        ],
+        "still_uncovered": [
+          0,
+          0
+        ]
+      },
+      "by_budget": {
+        "20": [
+          {
+            "seed": 1,
+            "old_flipped": 1928,
+            "old_lost": 0,
+            "new_added": 726,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 609,
+              "1": 117
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 970,
+            "old_lost": 0,
+            "new_added": 728,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 304,
+              "1": 424
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 493,
+            "old_lost": 0,
+            "new_added": 727,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 725,
+              "1": 2
+            }
+          }
+        ],
+        "50": [
+          {
+            "seed": 1,
+            "old_flipped": 679,
+            "old_lost": 0,
+            "new_added": 724,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 691,
+              "1": 33
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 1303,
+            "old_lost": 0,
+            "new_added": 723,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 519,
+              "1": 204
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 818,
+            "old_lost": 0,
+            "new_added": 723,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 669,
+              "1": 54
+            }
+          }
+        ],
+        "100": [
+          {
+            "seed": 1,
+            "old_flipped": 832,
+            "old_lost": 0,
+            "new_added": 720,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 680,
+              "1": 40
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 938,
+            "old_lost": 0,
+            "new_added": 714,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 663,
+              "1": 51
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 1186,
+            "old_lost": 0,
+            "new_added": 718,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 613,
+              "1": 105
+            }
+          }
+        ],
+        "150": [
+          {
+            "seed": 1,
+            "old_flipped": 1086,
+            "old_lost": 0,
+            "new_added": 715,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 636,
+              "1": 79
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 874,
+            "old_lost": 0,
+            "new_added": 709,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 665,
+              "1": 44
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 857,
+            "old_lost": 0,
+            "new_added": 709,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 659,
+              "1": 50
+            }
+          }
+        ]
+      }
+    },
+    "agnews": {
+      "cells": 12,
+      "original_covered_lost_cells": 0,
+      "empty_old_covered_cells": 0,
+      "empty_new_added_cells": 0,
+      "empty_old_repaired_retained_cells": 0,
+      "cells_with_both_weak_classes_before": 12,
+      "cells_with_both_weak_classes_after_on_old": 12,
+      "cells_with_both_weak_classes_in_added": 12,
+      "count_ranges": {
+        "original_covered_non_gold": [
+          32152,
+          32243
+        ],
+        "old_same": [
+          18103,
+          25283
+        ],
+        "old_flipped": [
+          6959,
+          14140
+        ],
+        "old_lost": [
+          0,
+          0
+        ],
+        "new_added": [
+          15687,
+          15734
+        ],
+        "still_uncovered": [
+          0,
+          0
+        ]
+      },
+      "by_budget": {
+        "20": [
+          {
+            "seed": 1,
+            "old_flipped": 14140,
+            "old_lost": 0,
+            "new_added": 15731,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 1217,
+              "1": 14514
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 6959,
+            "old_lost": 0,
+            "new_added": 15732,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 13394,
+              "1": 2338
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 11990,
+            "old_lost": 0,
+            "new_added": 15734,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 11351,
+              "1": 4383
+            }
+          }
+        ],
+        "50": [
+          {
+            "seed": 1,
+            "old_flipped": 10918,
+            "old_lost": 0,
+            "new_added": 15721,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 9411,
+              "1": 6310
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 11266,
+            "old_lost": 0,
+            "new_added": 15722,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 10910,
+              "1": 4812
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 10768,
+            "old_lost": 0,
+            "new_added": 15721,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 9742,
+              "1": 5979
+            }
+          }
+        ],
+        "100": [
+          {
+            "seed": 1,
+            "old_flipped": 11133,
+            "old_lost": 0,
+            "new_added": 15702,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 8267,
+              "1": 7435
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 8627,
+            "old_lost": 0,
+            "new_added": 15707,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 9765,
+              "1": 5942
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 9691,
+            "old_lost": 0,
+            "new_added": 15708,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 9610,
+              "1": 6098
+            }
+          }
+        ],
+        "150": [
+          {
+            "seed": 1,
+            "old_flipped": 8008,
+            "old_lost": 0,
+            "new_added": 15687,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 8470,
+              "1": 7217
+            }
+          },
+          {
+            "seed": 2,
+            "old_flipped": 8153,
+            "old_lost": 0,
+            "new_added": 15691,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 6595,
+              "1": 9096
+            }
+          },
+          {
+            "seed": 3,
+            "old_flipped": 9814,
+            "old_lost": 0,
+            "new_added": 15692,
+            "new_added_class_counts": {
+              "-1": 0,
+              "0": 9316,
+              "1": 6376
+            }
+          }
+        ]
+      }
+    }
+  },
+  "cells": [
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "budget": 20,
+      "training_rows": 4417,
+      "paid_rows_excluded": 20,
+      "eligible_non_gold_rows": 4397,
+      "original_covered_non_gold": 3671,
+      "repaired_covered_non_gold": 4397,
+      "old_same": 1743,
+      "old_flipped": 1928,
+      "old_lost": 0,
+      "new_added": 726,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3559,
+        "1": 112
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 1831,
+        "1": 1840
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 609,
+        "1": 117
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 1731,
+        "0_to_1": 1828,
+        "1_to_-1": 0,
+        "1_to_0": 100,
+        "1_to_1": 12
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "budget": 50,
+      "training_rows": 4417,
+      "paid_rows_excluded": 50,
+      "eligible_non_gold_rows": 4367,
+      "original_covered_non_gold": 3643,
+      "repaired_covered_non_gold": 4367,
+      "old_same": 2964,
+      "old_flipped": 679,
+      "old_lost": 0,
+      "new_added": 724,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3531,
+        "1": 112
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 3068,
+        "1": 575
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 691,
+        "1": 33
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2960,
+        "0_to_1": 571,
+        "1_to_-1": 0,
+        "1_to_0": 108,
+        "1_to_1": 4
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "budget": 100,
+      "training_rows": 4417,
+      "paid_rows_excluded": 100,
+      "eligible_non_gold_rows": 4317,
+      "original_covered_non_gold": 3597,
+      "repaired_covered_non_gold": 4317,
+      "old_same": 2765,
+      "old_flipped": 832,
+      "old_lost": 0,
+      "new_added": 720,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3486,
+        "1": 111
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2866,
+        "1": 731
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 680,
+        "1": 40
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2760,
+        "0_to_1": 726,
+        "1_to_-1": 0,
+        "1_to_0": 106,
+        "1_to_1": 5
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "budget": 150,
+      "training_rows": 4417,
+      "paid_rows_excluded": 150,
+      "eligible_non_gold_rows": 4267,
+      "original_covered_non_gold": 3552,
+      "repaired_covered_non_gold": 4267,
+      "old_same": 2466,
+      "old_flipped": 1086,
+      "old_lost": 0,
+      "new_added": 715,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3442,
+        "1": 110
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2550,
+        "1": 1002
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 636,
+        "1": 79
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2453,
+        "0_to_1": 989,
+        "1_to_-1": 0,
+        "1_to_0": 97,
+        "1_to_1": 13
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 2,
+      "budget": 20,
+      "training_rows": 4417,
+      "paid_rows_excluded": 20,
+      "eligible_non_gold_rows": 4397,
+      "original_covered_non_gold": 3669,
+      "repaired_covered_non_gold": 4397,
+      "old_same": 2699,
+      "old_flipped": 970,
+      "old_lost": 0,
+      "new_added": 728,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3558,
+        "1": 111
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2714,
+        "1": 955
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 304,
+        "1": 424
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2651,
+        "0_to_1": 907,
+        "1_to_-1": 0,
+        "1_to_0": 63,
+        "1_to_1": 48
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 2,
+      "budget": 50,
+      "training_rows": 4417,
+      "paid_rows_excluded": 50,
+      "eligible_non_gold_rows": 4367,
+      "original_covered_non_gold": 3644,
+      "repaired_covered_non_gold": 4367,
+      "old_same": 2341,
+      "old_flipped": 1303,
+      "old_lost": 0,
+      "new_added": 723,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3533,
+        "1": 111
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2416,
+        "1": 1228
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 519,
+        "1": 204
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2323,
+        "0_to_1": 1210,
+        "1_to_-1": 0,
+        "1_to_0": 93,
+        "1_to_1": 18
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 2,
+      "budget": 100,
+      "training_rows": 4417,
+      "paid_rows_excluded": 100,
+      "eligible_non_gold_rows": 4317,
+      "original_covered_non_gold": 3603,
+      "repaired_covered_non_gold": 4317,
+      "old_same": 2665,
+      "old_flipped": 938,
+      "old_lost": 0,
+      "new_added": 714,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3494,
+        "1": 109
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2760,
+        "1": 843
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 663,
+        "1": 51
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2658,
+        "0_to_1": 836,
+        "1_to_-1": 0,
+        "1_to_0": 102,
+        "1_to_1": 7
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 2,
+      "budget": 150,
+      "training_rows": 4417,
+      "paid_rows_excluded": 150,
+      "eligible_non_gold_rows": 4267,
+      "original_covered_non_gold": 3558,
+      "repaired_covered_non_gold": 4267,
+      "old_same": 2684,
+      "old_flipped": 874,
+      "old_lost": 0,
+      "new_added": 709,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3450,
+        "1": 108
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2774,
+        "1": 784
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 665,
+        "1": 44
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2675,
+        "0_to_1": 775,
+        "1_to_-1": 0,
+        "1_to_0": 99,
+        "1_to_1": 9
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 3,
+      "budget": 20,
+      "training_rows": 4417,
+      "paid_rows_excluded": 20,
+      "eligible_non_gold_rows": 4397,
+      "original_covered_non_gold": 3670,
+      "repaired_covered_non_gold": 4397,
+      "old_same": 3177,
+      "old_flipped": 493,
+      "old_lost": 0,
+      "new_added": 727,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3559,
+        "1": 111
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 3286,
+        "1": 384
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 725,
+        "1": 2
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 3176,
+        "0_to_1": 383,
+        "1_to_-1": 0,
+        "1_to_0": 110,
+        "1_to_1": 1
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 3,
+      "budget": 50,
+      "training_rows": 4417,
+      "paid_rows_excluded": 50,
+      "eligible_non_gold_rows": 4367,
+      "original_covered_non_gold": 3644,
+      "repaired_covered_non_gold": 4367,
+      "old_same": 2826,
+      "old_flipped": 818,
+      "old_lost": 0,
+      "new_added": 723,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3535,
+        "1": 109
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2923,
+        "1": 721
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 669,
+        "1": 54
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2820,
+        "0_to_1": 715,
+        "1_to_-1": 0,
+        "1_to_0": 103,
+        "1_to_1": 6
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 3,
+      "budget": 100,
+      "training_rows": 4417,
+      "paid_rows_excluded": 100,
+      "eligible_non_gold_rows": 4317,
+      "original_covered_non_gold": 3599,
+      "repaired_covered_non_gold": 4317,
+      "old_same": 2413,
+      "old_flipped": 1186,
+      "old_lost": 0,
+      "new_added": 718,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3494,
+        "1": 105
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2498,
+        "1": 1101
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 613,
+        "1": 105
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2403,
+        "0_to_1": 1091,
+        "1_to_-1": 0,
+        "1_to_0": 95,
+        "1_to_1": 10
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "sms",
+      "seed": 3,
+      "budget": 150,
+      "training_rows": 4417,
+      "paid_rows_excluded": 150,
+      "eligible_non_gold_rows": 4267,
+      "original_covered_non_gold": 3558,
+      "repaired_covered_non_gold": 4267,
+      "old_same": 2701,
+      "old_flipped": 857,
+      "old_lost": 0,
+      "new_added": 709,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 3454,
+        "1": 104
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 2799,
+        "1": 759
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 659,
+        "1": 50
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 2698,
+        "0_to_1": 756,
+        "1_to_-1": 0,
+        "1_to_0": 101,
+        "1_to_1": 3
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 1,
+      "budget": 20,
+      "training_rows": 47994,
+      "paid_rows_excluded": 20,
+      "eligible_non_gold_rows": 47974,
+      "original_covered_non_gold": 32243,
+      "repaired_covered_non_gold": 47974,
+      "old_same": 18103,
+      "old_flipped": 14140,
+      "old_lost": 0,
+      "new_added": 15731,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15774,
+        "1": 16469
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 5028,
+        "1": 27215
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 1217,
+        "1": 14514
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 3331,
+        "0_to_1": 12443,
+        "1_to_-1": 0,
+        "1_to_0": 1697,
+        "1_to_1": 14772
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 1,
+      "budget": 50,
+      "training_rows": 47994,
+      "paid_rows_excluded": 50,
+      "eligible_non_gold_rows": 47944,
+      "original_covered_non_gold": 32223,
+      "repaired_covered_non_gold": 47944,
+      "old_same": 21305,
+      "old_flipped": 10918,
+      "old_lost": 0,
+      "new_added": 15721,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15766,
+        "1": 16457
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 14764,
+        "1": 17459
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 9411,
+        "1": 6310
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 9806,
+        "0_to_1": 5960,
+        "1_to_-1": 0,
+        "1_to_0": 4958,
+        "1_to_1": 11499
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 1,
+      "budget": 100,
+      "training_rows": 47994,
+      "paid_rows_excluded": 100,
+      "eligible_non_gold_rows": 47894,
+      "original_covered_non_gold": 32192,
+      "repaired_covered_non_gold": 47894,
+      "old_same": 21059,
+      "old_flipped": 11133,
+      "old_lost": 0,
+      "new_added": 15702,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15755,
+        "1": 16437
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 14452,
+        "1": 17740
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 8267,
+        "1": 7435
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 9537,
+        "0_to_1": 6218,
+        "1_to_-1": 0,
+        "1_to_0": 4915,
+        "1_to_1": 11522
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 1,
+      "budget": 150,
+      "training_rows": 47994,
+      "paid_rows_excluded": 150,
+      "eligible_non_gold_rows": 47844,
+      "original_covered_non_gold": 32157,
+      "repaired_covered_non_gold": 47844,
+      "old_same": 24149,
+      "old_flipped": 8008,
+      "old_lost": 0,
+      "new_added": 15687,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15742,
+        "1": 16415
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 15562,
+        "1": 16595
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 8470,
+        "1": 7217
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 11648,
+        "0_to_1": 4094,
+        "1_to_-1": 0,
+        "1_to_0": 3914,
+        "1_to_1": 12501
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 2,
+      "budget": 20,
+      "training_rows": 47994,
+      "paid_rows_excluded": 20,
+      "eligible_non_gold_rows": 47974,
+      "original_covered_non_gold": 32242,
+      "repaired_covered_non_gold": 47974,
+      "old_same": 25283,
+      "old_flipped": 6959,
+      "old_lost": 0,
+      "new_added": 15732,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15767,
+        "1": 16475
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 18954,
+        "1": 13288
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 13394,
+        "1": 2338
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 13881,
+        "0_to_1": 1886,
+        "1_to_-1": 0,
+        "1_to_0": 5073,
+        "1_to_1": 11402
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 2,
+      "budget": 50,
+      "training_rows": 47994,
+      "paid_rows_excluded": 50,
+      "eligible_non_gold_rows": 47944,
+      "original_covered_non_gold": 32222,
+      "repaired_covered_non_gold": 47944,
+      "old_same": 20956,
+      "old_flipped": 11266,
+      "old_lost": 0,
+      "new_added": 15722,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15756,
+        "1": 16466
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 18424,
+        "1": 13798
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 10910,
+        "1": 4812
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 11457,
+        "0_to_1": 4299,
+        "1_to_-1": 0,
+        "1_to_0": 6967,
+        "1_to_1": 9499
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 2,
+      "budget": 100,
+      "training_rows": 47994,
+      "paid_rows_excluded": 100,
+      "eligible_non_gold_rows": 47894,
+      "original_covered_non_gold": 32187,
+      "repaired_covered_non_gold": 47894,
+      "old_same": 23560,
+      "old_flipped": 8627,
+      "old_lost": 0,
+      "new_added": 15707,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15738,
+        "1": 16449
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 14469,
+        "1": 17718
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 9765,
+        "1": 5942
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 10790,
+        "0_to_1": 4948,
+        "1_to_-1": 0,
+        "1_to_0": 3679,
+        "1_to_1": 12770
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 2,
+      "budget": 150,
+      "training_rows": 47994,
+      "paid_rows_excluded": 150,
+      "eligible_non_gold_rows": 47844,
+      "original_covered_non_gold": 32153,
+      "repaired_covered_non_gold": 47844,
+      "old_same": 24000,
+      "old_flipped": 8153,
+      "old_lost": 0,
+      "new_added": 15691,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15725,
+        "1": 16428
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 16378,
+        "1": 15775
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 6595,
+        "1": 9096
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 11975,
+        "0_to_1": 3750,
+        "1_to_-1": 0,
+        "1_to_0": 4403,
+        "1_to_1": 12025
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 3,
+      "budget": 20,
+      "training_rows": 47994,
+      "paid_rows_excluded": 20,
+      "eligible_non_gold_rows": 47974,
+      "original_covered_non_gold": 32240,
+      "repaired_covered_non_gold": 47974,
+      "old_same": 20250,
+      "old_flipped": 11990,
+      "old_lost": 0,
+      "new_added": 15734,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15769,
+        "1": 16471
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 17817,
+        "1": 14423
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 11351,
+        "1": 4383
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 10798,
+        "0_to_1": 4971,
+        "1_to_-1": 0,
+        "1_to_0": 7019,
+        "1_to_1": 9452
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 3,
+      "budget": 50,
+      "training_rows": 47994,
+      "paid_rows_excluded": 50,
+      "eligible_non_gold_rows": 47944,
+      "original_covered_non_gold": 32223,
+      "repaired_covered_non_gold": 47944,
+      "old_same": 21455,
+      "old_flipped": 10768,
+      "old_lost": 0,
+      "new_added": 15721,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15760,
+        "1": 16463
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 15498,
+        "1": 16725
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 9742,
+        "1": 5979
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 10245,
+        "0_to_1": 5515,
+        "1_to_-1": 0,
+        "1_to_0": 5253,
+        "1_to_1": 11210
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 3,
+      "budget": 100,
+      "training_rows": 47994,
+      "paid_rows_excluded": 100,
+      "eligible_non_gold_rows": 47894,
+      "original_covered_non_gold": 32186,
+      "repaired_covered_non_gold": 47894,
+      "old_same": 22495,
+      "old_flipped": 9691,
+      "old_lost": 0,
+      "new_added": 15708,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15743,
+        "1": 16443
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 15018,
+        "1": 17168
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 9610,
+        "1": 6098
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 10535,
+        "0_to_1": 5208,
+        "1_to_-1": 0,
+        "1_to_0": 4483,
+        "1_to_1": 11960
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    },
+    {
+      "dataset": "agnews",
+      "seed": 3,
+      "budget": 150,
+      "training_rows": 47994,
+      "paid_rows_excluded": 150,
+      "eligible_non_gold_rows": 47844,
+      "original_covered_non_gold": 32152,
+      "repaired_covered_non_gold": 47844,
+      "old_same": 22338,
+      "old_flipped": 9814,
+      "old_lost": 0,
+      "new_added": 15692,
+      "still_uncovered": 0,
+      "original_old_class_counts": {
+        "-1": 0,
+        "0": 15730,
+        "1": 16422
+      },
+      "repaired_old_class_counts": {
+        "-1": 0,
+        "0": 14108,
+        "1": 18044
+      },
+      "new_added_class_counts": {
+        "-1": 0,
+        "0": 9316,
+        "1": 6376
+      },
+      "old_transition_class_counts": {
+        "0_to_-1": 0,
+        "0_to_0": 10012,
+        "0_to_1": 5718,
+        "1_to_-1": 0,
+        "1_to_0": 4096,
+        "1_to_1": 12326
+      },
+      "old_covered_empty": false,
+      "old_repaired_retained_empty": false,
+      "new_added_empty": false,
+      "all_original_weak_empty": false,
+      "all_repaired_weak_empty": false,
+      "partition_conservation": true,
+      "weak_ids_match_split": true,
+      "paid_ids_excluded_from_every_weak_partition": true
+    }
+  ],
+  "input_sha256": {
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\split.json": "55ca16396bcf2ac119ceda3cec28487bf1d1e463edbe262dd195f80fbcc750b3",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\train_baseline_labels.npz": "f70f34556ffcc4d099681b09c8eec4fb8c146db1740a78f47a3ce776c442ee95",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_20\\paid_prefix.json": "a84f74bfbad13aeea2b943837b0a30b061f3b1ebc204c146455e41b220ce7f40",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_20\\train_repaired_labels.npz": "8e958dfab795b6606cc3e8957412cd40dbdf218db84b2fe0ba8a5da6b65cdda9",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_50\\paid_prefix.json": "7291af507a7386806589563539c7ff9eaadcd0a3bfa3f5da68e243cbc0d670ca",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_50\\train_repaired_labels.npz": "66fb247c165a911ea8e6428cf1cc21d39a73845cf4afc43ce5767b5b6f5ed2d2",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_100\\paid_prefix.json": "3561ed01a621f74d0a5b78536e41d38ff354505be65b8f83e7c5a96a2917d577",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_100\\train_repaired_labels.npz": "90619b009a99e47f8432dbab31b4324a4422159b0bc7c609769f0139a2fddcb6",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_150\\paid_prefix.json": "57da799c6b184d1704de029c8f3499b35ab48325185a5ebfab75ed3bbe015d4c",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_1\\budget_150\\train_repaired_labels.npz": "f37dcaa470d117c26ccb0e9e7f91f75c34b310a52c4c07baad49fb5819100419",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_20\\paid_prefix.json": "f42214867877ae732f9074f77a6aad15f7672a719b40e1519bb8562c0f65ba3b",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_20\\train_repaired_labels.npz": "ee7f070e25aaf9afaf4056d5b7d1a9c5e9e770217e6e7c3afa9f6f00fc6c532b",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_50\\paid_prefix.json": "d04d1faaf5c7fa80d4ea05746df1d2725cc32cc11a76cd872bd3306075e5b336",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_50\\train_repaired_labels.npz": "09876da4df3ba35d705637e90ff7756be87d5bca685a7f072b1e236997c256c1",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_100\\paid_prefix.json": "b3752cb0047890d2b0e4b7e26e5d0dd50ea0552232d8abe1d752bc0972123ce8",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_100\\train_repaired_labels.npz": "4e46977f31e91f554853588f35db12ea4fce30283a8396c046acf45d48f52f52",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_150\\paid_prefix.json": "e086d11bfada90d32aae298122a46f9389bf5f4d745043b8319144bcfeac81e8",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_2\\budget_150\\train_repaired_labels.npz": "e159cedb2c4f102b4c6c1262f63fb33e0106a9a70c9ea0b0ce185fa90a3cc0bb",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_20\\paid_prefix.json": "749695b5ecef530c24f126c93021b626ad700246a9b68502d386d9f5d37a80fd",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_20\\train_repaired_labels.npz": "4267a0da5f11a1442b831da5e4b2430f2a40305625dee0c288f2039623863c61",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_50\\paid_prefix.json": "fa42fe6e59fc3b1f4db8d8c4e76101c48d26ad5089b52cb4840dbcbb5a905171",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_50\\train_repaired_labels.npz": "1dcfa5e48ca25205d0a0b287caf55a41ae73bacfb02b3a896be5a3d8e7910c12",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_100\\paid_prefix.json": "c9648620fb7ca06d39bae1f0646f90eb3e193d1a1e3abd53d0d7b42ea94ef447",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_100\\train_repaired_labels.npz": "5ce4ae5b1d08c22cca6bb9a09b4ae7a4e72fdfbafc4b64f8c1d0b10291e2f1fd",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_150\\paid_prefix.json": "031a6f7ea0a51846a521979d8ff7b2bd66fa8700edfb833b4f9e9e8b44bafcdb",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_random_s123_20261102\\seed_3\\budget_150\\train_repaired_labels.npz": "f4bd6d61cd27857c96c08cd8e1214856b2875fde9f4628b04bf5e6472951c5fb",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\split.json": "b4377060272a23b3bdfed81bd17feb61ff2935a3a90ae390618000c71f01bc7c",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\train_baseline_labels.npz": "acf9f6daa0e5f374dcaea47ef673d79203c1ee09d62420ab3c470fff1974ff7c",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_20\\paid_prefix.json": "91d8774b893695f75cb272fb6d5448a7395184b26450110e95b8db19169bdbfe",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_20\\train_repaired_labels.npz": "d8cdbb8c7ded83dab8d2790325e56b8acc893372e83db54cd6b277ce10d9e55d",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_50\\paid_prefix.json": "29f26fc135360f38e7d430220335dc25947057a1adf803c279dd978d669bb246",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_50\\train_repaired_labels.npz": "057eeab7c6afaef3f931a705232ccd0103acac73c884e99e625fdff82b073fae",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\paid_prefix.json": "d12610cef569d9ab33af77a3990cee598625a35fa10c2b2d4c155e6a3a8ad38d",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\train_repaired_labels.npz": "714d14d4e7913e6a9737aec700514dea42015bbd12c5c7bcf420db52d4dcdbc2",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_150\\paid_prefix.json": "499cc1748d7413dc38c38cd75de02c74aab52b9072e3c58f0126b5bd8dba7780",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_150\\train_repaired_labels.npz": "7e1e09dca1647a1384859570965af05ca7542c9e9cff735bd31f434a707f7760",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_20\\paid_prefix.json": "4b114a3dc354199b576c3c792155f610f5c0f037bee4142efd5292b0bdabf3b0",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_20\\train_repaired_labels.npz": "7d76055caded524a76ce32fd756752b3a6ee83c9ec3357a3e57f3808fe17468e",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_50\\paid_prefix.json": "f0b7f555b724d24bf0122ac3e461118c458bbc3a76ae67ca7054e003def58864",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_50\\train_repaired_labels.npz": "5426a089e724decb8c3bc12cd1f7edb0e6dbec6e1046dcc957cc5c3e38c1b09d",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_100\\paid_prefix.json": "c2f723bc41b561a5f6749326a3fd93af917a69d71e5213412b36d65d89665b5f",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_100\\train_repaired_labels.npz": "56806380fd3be869dc53e23c3ea50f686bb9c5975064923b98d43d3885520b5e",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_150\\paid_prefix.json": "7f1db446977ba95f348a909898d44725dbe43a9d3e55e9753072e27a5c477c19",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_2\\budget_150\\train_repaired_labels.npz": "f83fb90c164f752e0ca8379713fcb2c731e929b230b742d7e924559dabb6f187",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_20\\paid_prefix.json": "1ef256d70bb448ce736b25a4e67b0f981d2909855ebd5ea015a4a7462e5c5140",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_20\\train_repaired_labels.npz": "4d70062eca5de8113518a09d56eb5db6818b773cdfbc7ae6933b5b0132775d70",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_50\\paid_prefix.json": "f5b61f47ea89170ecef5ad87ea77a513cbc0b01fbc9355daf1ce475d6dd8ac4e",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_50\\train_repaired_labels.npz": "cc61be64f8bb1a8fd8048c070261134d7f61d1a7fa762a1bdd6cb45b27066290",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_100\\paid_prefix.json": "268d0936438f0f430be08863c64eb0058d4f25f3277b972182279d83f1c4c17f",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_100\\train_repaired_labels.npz": "f9c575215731839e9d84cdb132362232260bd157b48d4c9218dbfbb66c968701",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_150\\paid_prefix.json": "7cb529fc09894b6fad5820300d3064d0ced9608cffd9185b17c3fcc761c1e9e7",
+    "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_3\\budget_150\\train_repaired_labels.npz": "6155b9233e0909b16895c78aa78ed2705b1a1608a6f7385b180d688840d07574"
+  },
+  "script_sha256": "e252cdb73d77f8ca6995d9a918d59211a9ed912dd06046aa5dd0592c646f5a71",
+  "interpretation": "Transitions are weak-label changes, not verified error corrections; ground truth was not read."
+}

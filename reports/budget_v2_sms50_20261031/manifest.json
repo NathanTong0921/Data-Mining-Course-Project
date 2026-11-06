@@ -1,0 +1,519 @@
+{
+  "date_local": "2026-10-31",
+  "scope": "One author-data SMS budget-v2 pilot, B50/seed1",
+  "protocol_version": "2026-10-31-budget-v2",
+  "source_run": "outputs\\sms_budget_v2_b50_s1_20261031",
+  "config_sha256": "f569abf7815158c8b72c27127001f196b7974b8f654a92964c4d2761f07b8727",
+  "data": {
+    "source_rows": 5572,
+    "cleaned_rows": 5499,
+    "dropped_short_or_empty_rows": 73,
+    "source_sha256": "f174a2e04a15a31caddb934ee69f879d20c68c82eea63bba128ab57b27f69228",
+    "cleaned_id_text_sha256": "5096954ba0657d0d59f71b97d6bb0f32a6724fa2f230a5c6a0fef38a78d3e794",
+    "unique_cleaned_texts": 5119,
+    "cleaner": "author utils.clean_text; ascii, punctuation filter, lowercase, short-text removal"
+  },
+  "source_sha256": {
+    "project/run_budget_v2.py": "18763cb19afaaa2927efddc3d93ea787a0c9d8f6c6fef5872b729732b276ed5f",
+    "project/budget_protocol_v2.json": "da6c28c7a478b18ee3d6eca8587fcf941d8b30397a4d7590ba091a8b667eaa79",
+    "project/budget_repair.py": "00eeae8f2beca96c757b8bfeaa50c30a82e75c0d576912e62c7851c582f1bd87",
+    "project/adapter.py": "b8528ac76a1c35bc8655cf10662dfb8e1e37745b15e0c0f59ca4559d140a5b21",
+    "project/repair_worker.py": "fff3a14b41d6c5102223c98b5a0198829c34923cba4523a9952b7708b6f7b7fa",
+    "project/classifier_stability.py": "097a87df56ea7da84a85a83325eafa184d5460eb1e954c77e966bb5c3b5ce746",
+    "project/replay_class_balanced.py": "8ace238554fa012ab43814102a8908285b938c97ca121c4cd6fea734ed46b75f",
+    "project/run_experiments.py": "0b63232debd33e6851e496e140ab236193b09ba232dacb66efb7ae7a69635308",
+    "project/prepare_data.py": "bff9ebca03a7bf3a3e98631e34604edc2b8141fd53c015f21d027739cbcd2602",
+    "rulecleaner_src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rulecleaner_src/example_tree_rules.py": "aa535fd404166237bbce5f942b7c95a5faf429a01177f49c6dd79aadd6969a27",
+    "rulecleaner_src/lf_solver.py": "c8cc2352dac3b2c05a68e6ba60bdb21c686c0768c00c58cf4d10362955364ba9",
+    "rulecleaner_src/LFRepair.py": "4966511bce75d9a6c53e4ab57e1327c22de7240cbd95a4505831479464fba63e",
+    "rulecleaner_src/lfs_tree.py": "fbadea4ca107ddef24bea0905d2b0689a24cc10e6fd6c55aec6a375b9df5154c",
+    "rulecleaner_src/main.py": "874d1e5272d21d1e5d29cee2dc2a8199cfcf62280c922ba41601747967a580b7",
+    "rulecleaner_src/plot_utils.py": "df3e3af407d96237259a1642603dae5b0c843dbeacb26d1010553eb9da2c6390",
+    "rulecleaner_src/TreeRules.py": "b13a5fd125e82e5c79ae05a325928197ecddc03e5632f670f39401089fa6a5de",
+    "rulecleaner_src/utils.py": "d3fd7c9a2ae1fce9f5aa1c5e67c6cea4ebcb56f633d0f1e16a829ae437de83e2"
+  },
+  "copied_reports": [
+    {
+      "source": "outputs\\sms_budget_v2_b50_s1_20261031\\SUMMARY.md",
+      "report": "SUMMARY.md",
+      "sha256": "0e18727a5d787542da585b7275a1c9ec9f75fba5581b4c66b1da550df071b754"
+    },
+    {
+      "source": "outputs\\sms_budget_v2_b50_s1_20261031\\rule_cases.json",
+      "report": "rule_cases.json",
+      "sha256": "2196dacadec08c5571d3de6c96019814cb875bbed94d62b25887e4d3f9a7d13c"
+    },
+    {
+      "source": "outputs\\sms_budget_v2_b50_s1_20261031\\protocol_snapshot.json",
+      "report": "protocol_snapshot.json",
+      "sha256": "da6c28c7a478b18ee3d6eca8587fcf941d8b30397a4d7590ba091a8b667eaa79"
+    },
+    {
+      "source": "outputs\\sms_budget_v2_b50_s1_20261031\\seed_1\\budget_50\\C_selection.json",
+      "report": "C_selection.json",
+      "sha256": "325c98e546a66383b7dfa5a8637d8f728716e20c9336adc6b38a540ab70dc797"
+    }
+  ],
+  "compact_results": [
+    {
+      "dataset": "sms",
+      "seed": null,
+      "budget": 0,
+      "method": "Weak",
+      "query_count": 0,
+      "C": 1000.0,
+      "macro_f1": 0.4616134819831731,
+      "spam_recall": 0.006944444444444444,
+      "accuracy": 0.8382624768946395,
+      "repair_status": null,
+      "target_match_rate": null
+    },
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "budget": 50,
+      "method": "Direct",
+      "query_count": 50,
+      "C": 100.0,
+      "macro_f1": 0.47148298064934846,
+      "spam_recall": 0.006944444444444444,
+      "accuracy": 0.8678373382624769,
+      "repair_status": null,
+      "target_match_rate": null
+    },
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "budget": 50,
+      "method": "Weak+Gold",
+      "query_count": 50,
+      "C": 100.0,
+      "macro_f1": 0.46775457871970394,
+      "spam_recall": 0.006944444444444444,
+      "accuracy": 0.8567467652495379,
+      "repair_status": null,
+      "target_match_rate": null
+    },
+    {
+      "dataset": "sms",
+      "seed": 1,
+      "budget": 50,
+      "method": "Repair+Gold",
+      "query_count": 50,
+      "C": 100.0,
+      "macro_f1": 0.6774405652465849,
+      "spam_recall": 0.2569444444444444,
+      "accuracy": 0.9011090573012939,
+      "repair_status": "partial_target_realization",
+      "target_match_rate": 0.9988235294117647
+    }
+  ],
+  "repair": {
+    "status": "partial_target_realization",
+    "target_match_rate": 0.9988235294117647,
+    "target_mismatch_count": 1,
+    "nodes_before_total": 51,
+    "nodes_after_total": 545,
+    "tree_seconds": 5.7215990999829955,
+    "solver_profile": "author",
+    "parameters": {
+      "lf_acc_thresh": 0.7,
+      "instance_acc_thresh": 0.8,
+      "min_non_abstain_thresh": 0.8,
+      "instance_acc_on_valid": false,
+      "use_non_abstain": false
+    }
+  },
+  "before_rule_stats": {
+    "n_rows": 4417,
+    "n_rules": 17,
+    "coverage": 0.834955852388499,
+    "conflict_rate": 0.06678741227077202,
+    "conflict_rate_on_covered": 0.07998915401301518,
+    "mean_firing_rules": 1.878424269866425
+  },
+  "after_rule_stats": {
+    "n_rows": 4417,
+    "n_rules": 17,
+    "coverage": 1.0,
+    "conflict_rate": 0.19040072447362463,
+    "conflict_rate_on_covered": 0.19040072447362463,
+    "mean_firing_rules": 14.139687570749377
+  },
+  "tests_passed": 57,
+  "independent_review": {
+    "status": "passed",
+    "scope": "Read-only saved-pilot audit; no training, refits or parameter changes",
+    "run": "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_budget_v2_b50_s1_20261031",
+    "source_code_files_verified": 18,
+    "data_and_source_hashes_match_current": true,
+    "unique_paid_queries": 50,
+    "paid_class_counts": {
+      "0": 45,
+      "1": 5
+    },
+    "shared_paid_ids_and_C": true,
+    "weak_zero_query_fixed_C": 1000,
+    "train_test_rows": [
+      4417,
+      1082
+    ],
+    "train_test_id_and_text_overlap": 0,
+    "same_split_and_initial_labels_as_author_data_B20_check": true,
+    "same_first_20_queries_as_B20_check": true,
+    "cv": {
+      "paid_only_folds": [
+        {
+          "fold": 0,
+          "train_paid": 34,
+          "validation_paid": 16,
+          "validation_class_counts": {
+            "0": 15,
+            "1": 1
+          }
+        },
+        {
+          "fold": 1,
+          "train_paid": 33,
+          "validation_paid": 17,
+          "validation_class_counts": {
+            "0": 15,
+            "1": 2
+          }
+        },
+        {
+          "fold": 2,
+          "train_paid": 33,
+          "validation_paid": 17,
+          "validation_class_counts": {
+            "0": 15,
+            "1": 2
+          }
+        }
+      ],
+      "candidate_mean_macro_f1": {
+        "100.0": 0.4737903225806452,
+        "1000.0": 0.4737903225806452,
+        "10000.0": 0.4737903225806452
+      },
+      "selected_C": 100,
+      "selection_reason": "All three candidate means tie; predeclared smallest-C tie rule selects100. No fallback or test score used."
+    },
+    "repair": {
+      "target_shape": [
+        50,
+        17
+      ],
+      "target_entries": 850,
+      "mismatch_entries": 1,
+      "target_match_rate": 0.9988235294117647,
+      "status": "partial_target_realization",
+      "solver_optimal": true,
+      "target_meets_constraints": true,
+      "worker_feedback_only_current_paid_50": true
+    },
+    "methods": {
+      "Weak": {
+        "queries": 0,
+        "C": 1000,
+        "metrics_recomputed_from_saved_predictions": {
+          "macro_f1": 0.4616134819831731,
+          "accuracy": 0.8382624768946395,
+          "spam_recall": 0.006944444444444444
+        },
+        "test_confusion_matrix_labels_0_1": [
+          [
+            906,
+            32
+          ],
+          [
+            143,
+            1
+          ]
+        ],
+        "source_counts_weights": {
+          "gold": {
+            "class_0": 0,
+            "class_1": 0,
+            "present_classes": 0,
+            "weight_total": 0.0,
+            "class_0_weight": 0.0,
+            "class_1_weight": 0.0
+          },
+          "weak": {
+            "class_0": 3576,
+            "class_1": 112,
+            "present_classes": 2,
+            "weight_total": 1.0000000000000002,
+            "class_0_weight": 0.4999999999999999,
+            "class_1_weight": 0.49999999999999983
+          }
+        },
+        "paid_training_recalls": {
+          "0": {
+            "count": 0,
+            "training_recall": null
+          },
+          "1": {
+            "count": 0,
+            "training_recall": null
+          }
+        },
+        "convergence_warnings": []
+      },
+      "Direct": {
+        "queries": 50,
+        "C": 100,
+        "metrics_recomputed_from_saved_predictions": {
+          "macro_f1": 0.47148298064934846,
+          "accuracy": 0.8678373382624769,
+          "spam_recall": 0.006944444444444444
+        },
+        "test_confusion_matrix_labels_0_1": [
+          [
+            938,
+            0
+          ],
+          [
+            143,
+            1
+          ]
+        ],
+        "source_counts_weights": {
+          "gold": {
+            "class_0": 45,
+            "class_1": 5,
+            "present_classes": 2,
+            "weight_total": 0.9999999999999998,
+            "class_0_weight": 0.5000000000000001,
+            "class_1_weight": 0.5
+          },
+          "weak": {
+            "class_0": 0,
+            "class_1": 0,
+            "present_classes": 0,
+            "weight_total": 0.0,
+            "class_0_weight": 0.0,
+            "class_1_weight": 0.0
+          }
+        },
+        "paid_training_recalls": {
+          "0": {
+            "count": 45,
+            "training_recall": 1.0
+          },
+          "1": {
+            "count": 5,
+            "training_recall": 1.0
+          }
+        },
+        "convergence_warnings": []
+      },
+      "Weak+Gold": {
+        "queries": 50,
+        "C": 100,
+        "metrics_recomputed_from_saved_predictions": {
+          "macro_f1": 0.46775457871970394,
+          "accuracy": 0.8567467652495379,
+          "spam_recall": 0.006944444444444444
+        },
+        "test_confusion_matrix_labels_0_1": [
+          [
+            926,
+            12
+          ],
+          [
+            143,
+            1
+          ]
+        ],
+        "source_counts_weights": {
+          "gold": {
+            "class_0": 45,
+            "class_1": 5,
+            "present_classes": 2,
+            "weight_total": 0.4999999999999999,
+            "class_0_weight": 0.25000000000000006,
+            "class_1_weight": 0.25
+          },
+          "weak": {
+            "class_0": 3531,
+            "class_1": 112,
+            "present_classes": 2,
+            "weight_total": 0.5,
+            "class_0_weight": 0.2500000000000001,
+            "class_1_weight": 0.24999999999999997
+          }
+        },
+        "paid_training_recalls": {
+          "0": {
+            "count": 45,
+            "training_recall": 1.0
+          },
+          "1": {
+            "count": 5,
+            "training_recall": 1.0
+          }
+        },
+        "convergence_warnings": []
+      },
+      "Repair+Gold": {
+        "queries": 50,
+        "C": 100,
+        "metrics_recomputed_from_saved_predictions": {
+          "macro_f1": 0.6774405652465849,
+          "accuracy": 0.9011090573012939,
+          "spam_recall": 0.2569444444444444
+        },
+        "test_confusion_matrix_labels_0_1": [
+          [
+            938,
+            0
+          ],
+          [
+            107,
+            37
+          ]
+        ],
+        "source_counts_weights": {
+          "gold": {
+            "class_0": 45,
+            "class_1": 5,
+            "present_classes": 2,
+            "weight_total": 0.4999999999999999,
+            "class_0_weight": 0.25000000000000006,
+            "class_1_weight": 0.25
+          },
+          "weak": {
+            "class_0": 3759,
+            "class_1": 608,
+            "present_classes": 2,
+            "weight_total": 0.49999999999999994,
+            "class_0_weight": 0.24999999999999994,
+            "class_1_weight": 0.25
+          }
+        },
+        "paid_training_recalls": {
+          "0": {
+            "count": 45,
+            "training_recall": 1.0
+          },
+          "1": {
+            "count": 5,
+            "training_recall": 1.0
+          }
+        },
+        "convergence_warnings": []
+      }
+    },
+    "interpretation": "Single seed and budget, exploratory development. Higher Repair+Gold macro-F1 is not evidence of stable superiority. Direct paid training recall is1while holdout spam recall is1/144; this is a generalization observation, not a reason to tune on test labels."
+  },
+  "author_profile_fixed_input_verification": [
+    {
+      "dataset": "sms",
+      "same_frozen_target": true,
+      "target_shape": [
+        20,
+        17
+      ],
+      "objective": 261.0,
+      "solver_details": {
+        "valid": true,
+        "proven_optimal": true,
+        "time_limit_seconds": 600,
+        "solver_profile": "author",
+        "added_seed_thread_options": false,
+        "lf_columns": [
+          "lf_1",
+          "lf_2",
+          "lf_3",
+          "lf_4",
+          "lf_5",
+          "lf_6",
+          "lf_7",
+          "lf_8",
+          "lf_9",
+          "lf_10",
+          "lf_11",
+          "lf_12",
+          "lf_13",
+          "lf_14",
+          "lf_15",
+          "lf_16",
+          "lf_17"
+        ],
+        "seconds": 0.2487847000011243,
+        "status_code": 1,
+        "status": "Optimal",
+        "solution_status_code": 1,
+        "solution_status": "Optimal Solution Found",
+        "validation": {
+          "valid": true,
+          "violations_count": 0,
+          "violations": [],
+          "variables_checked": 3060,
+          "constraints_checked": 2757,
+          "tolerance": 1e-05
+        },
+        "objective_flips": 261.0,
+        "total_seconds": 0.3157824999943841,
+        "time_limit_reached": false,
+        "log_tail": "MixedIntegerRounding2 was tried 4 times and created 22 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)\nFlowCover was tried 4 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)\nTwoMirCuts was tried 4 times and created 1068 cuts of which 0 were active after adding rounds of cuts (0.012 seconds)\nZeroHalf was tried 4 times and created 320 cuts of which 0 were active after adding rounds of cuts (0.018 seconds)\n\nResult - Optimal solution found\n\nObjective value:                261.00000000\nEnumerated nodes:               0\nTotal iterations:               401\nTime (CPU seconds):             0.19\nTime (Wallclock seconds):       0.18\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       0.21   (Wallclock seconds):       0.21\n"
+      }
+    },
+    {
+      "dataset": "agnews",
+      "same_frozen_target": true,
+      "target_shape": [
+        20,
+        9
+      ],
+      "objective": 143.0,
+      "solver_details": {
+        "valid": true,
+        "proven_optimal": true,
+        "time_limit_seconds": 600,
+        "solver_profile": "author",
+        "added_seed_thread_options": false,
+        "lf_columns": [
+          "lf_1",
+          "lf_2",
+          "lf_3",
+          "lf_4",
+          "lf_5",
+          "lf_6",
+          "lf_7",
+          "lf_8",
+          "lf_9"
+        ],
+        "seconds": 0.21482149997609667,
+        "status_code": 1,
+        "status": "Optimal",
+        "solution_status_code": 1,
+        "solution_status": "Optimal Solution Found",
+        "validation": {
+          "valid": true,
+          "violations_count": 0,
+          "violations": [],
+          "variables_checked": 1620,
+          "constraints_checked": 1469,
+          "tolerance": 1e-05
+        },
+        "objective_flips": 143.0,
+        "total_seconds": 0.2506141999911051,
+        "time_limit_reached": false,
+        "log_tail": "MixedIntegerRounding2 was tried 4 times and created 27 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)\nFlowCover was tried 4 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)\nTwoMirCuts was tried 4 times and created 548 cuts of which 0 were active after adding rounds of cuts (0.007 seconds)\nZeroHalf was tried 4 times and created 81 cuts of which 0 were active after adding rounds of cuts (0.004 seconds)\n\nResult - Optimal solution found\n\nObjective value:                143.00000000\nEnumerated nodes:               0\nTotal iterations:               286\nTime (CPU seconds):             0.17\nTime (Wallclock seconds):       0.17\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       0.18   (Wallclock seconds):       0.18\n"
+      }
+    }
+  ],
+  "synced_files": [
+    "project/adapter.py",
+    "project/budget_repair.py",
+    "project/budget_protocol_v2.json",
+    "project/run_budget_v2.py",
+    "tests/test_budget_repair.py",
+    "tests/test_budget_v2.py"
+  ],
+  "github_pushed": false
+}

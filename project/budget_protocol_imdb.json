@@ -1,0 +1,119 @@
+{
+  "protocol_version": "2026-11-06-budget-v2-imdb",
+  "status": "Specified before the IMDb experiment. Extends the frozen v2 settings to a third task after inspecting SMS and AG News results.",
+  "research_question": "Given existing labeling rules, does repair add value beyond using the same queried gold labels directly?",
+  "primary_comparison": "Repaired rules with Snorkel direct classification versus Direct trained on identical paid labels; Repair+Gold minus Weak+Gold tests downstream repair benefit",
+  "datasets": [
+    "imdb"
+  ],
+  "data_source": "RuleCleaner author Zenodo release 15589178; source and prepared CSV hashes recorded in each run",
+  "split": {
+    "seed": 20261012,
+    "test_size": 0.2,
+    "group": "Full cleaned text; duplicates stay in one partition",
+    "labels_used_for_splitting": false,
+    "scope": "Course-project holdout derived from the author corpus; not the original paper evaluation"
+  },
+  "query_policy": {
+    "name": "uniform random without replacement",
+    "selection_input": "Training IDs, text and runtime cid only; no gold labels",
+    "budgets_are_nested": true,
+    "shared_across_methods": true,
+    "charge": "One per unique training ID at first reveal; repeated use for CV, repair and training has no additional query charge",
+    "development_labels": "No additional validation labels are acquired; all tuning labels are from the current paid prefix",
+    "initial_rules": "Given author Witan-derived assets; prior rule-writing cost and historical label use are not measured"
+  },
+  "features": {
+    "tfidf_max_features": 20000,
+    "tfidf_ngrams": [
+      1,
+      2
+    ],
+    "tfidf_min_df": 1,
+    "tfidf_sublinear_tf": true,
+    "fit_scope": "Outer training texts only. Paid CV shares this transductive training-pool representation; no outer test text in vocabulary fitting."
+  },
+  "label_model": {
+    "epochs": 500,
+    "seed": 123,
+    "device": "cpu",
+    "uncovered": "abstain"
+  },
+  "repair": {
+    "solver_profile": "author",
+    "solver_seconds": 600,
+    "startup_seconds": 60,
+    "repair_seconds": 600,
+    "lf_acc_thresh": 0.7,
+    "instance_acc_thresh": 0.8,
+    "min_non_abstain_thresh": 0.8,
+    "instance_acc_on_valid": false,
+    "use_non_abstain": false,
+    "solver_profile_note": "Use CBC's author-default seed/thread settings and lf_1 through lf_N column names with existing feasibility checks; record any explicit CLI override. V1 used added deterministic seed/thread options and lf_0 through lf_(N-1).",
+    "execution": "Fresh original trees at each budget; solve once, save the complete target before running the unchanged tree algorithm untraced in a supervised separate process",
+    "failure": "Invalid solve or worker failure/timeout falls back to original rules with an explicit status; partial target realization is kept and reported",
+    "cases": "First two changed rules by original rule index; first changed paid example per rule. No test performance used to select cases."
+  },
+  "downstream": {
+    "classifier": "LogisticRegression liblinear",
+    "max_iter": 1000,
+    "random_state": 123,
+    "class_balance": "Within each source, source_mass / (number of present classes * source_class_count)",
+    "gold_mass_if_both_sources_present": 0.5,
+    "weak_mass_if_both_sources_present": 0.5,
+    "only_source_mass": 1.0,
+    "total_weight": 1.0,
+    "gold_overrides_weak": true,
+    "one_row_per_training_id": true,
+    "C_candidates": [
+      100,
+      1000,
+      10000
+    ],
+    "fallback_C": 1000,
+    "zero_query_Weak_C": 1000,
+    "C_selection": "Direct-only stratified grouped CV using only the current paid prefix; at most three usable folds; mean macro-F1, ties choose smaller C",
+    "shared_C": "Direct, Weak+Gold and Repair+Gold share the selected C; this is a common reference rule, not independent optimal tuning for every method",
+    "no_usable_folds": "Use fallback_C and record why; do not query extra labels",
+    "forbidden": "Repaired pseudo-labels must never enter C-selection CV because they may encode validation gold"
+  },
+  "evaluation": {
+    "primary": "Held-out macro-F1, labels [0,1]",
+    "secondary": [
+      "accuracy",
+      "class-1 recall",
+      "rule coverage",
+      "conflict rate",
+      "target realization",
+      "rule node count",
+      "runtime"
+    ],
+    "timing": "Compute holdout metrics only after all requested methods, budgets and seeds have been fitted",
+    "history": "Earlier SMS and AG News results informed this extension. IMDb outcomes have not been inspected when defining this protocol. One prespecified grouped split is evaluated; no dataset-specific retuning."
+  },
+  "first_integrated_pilot": {
+    "dataset": "imdb",
+    "budgets": [
+      20
+    ],
+    "seeds": [
+      1
+    ]
+  },
+  "planned_random_baseline": {
+    "budgets": [
+      20,
+      50,
+      100,
+      150
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "active_selection_implemented": false,
+  "preservation": "Write only to a new output directory; record source/configuration hashes; never combine old and new settings into one performance curve",
+  "base_protocol_sha256": "da6c28c7a478b18ee3d6eca8587fcf941d8b30397a4d7590ba091a8b667eaa79"
+}

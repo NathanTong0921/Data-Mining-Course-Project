@@ -11,7 +11,7 @@
 
 我们此前制作的服务器搬运包、打包程序及归档重放脚本仍保留在原工作目录，未纳入本仓库。历史诊断代码依赖完整 `outputs/` 中的账本、划分与缓存；此处的精选报告只用于阅读，若要原样重放需另行恢复完整本地归档。
 
-使用作者的 SMS 17 条树规则和 AG News 9 条树规则，调用其二分类 MILP 和 `information_gain` 路径修复分支。该分支使用 Gini 指标。当前范围直接使用已有规则树；没有宣称实现论文 Algorithm 3 的通用 Python 标注函数到树的转换能力。
+使用作者的 SMS 17 条、AG News 9 条和 IMDb 7 条树规则，调用其二分类 MILP 和 `information_gain` 路径修复分支。该分支使用 Gini 指标。当前实验直接使用已有规则树，论文 Algorithm 3 的通用 Python 标注函数到树转换未实现。
 
 我们检查的上游快照没有根目录 LICENSE 文件。本课程仓库不为第三方代码另行指定新的许可证；保留文件内已有说明，并明确标注来源。本说明不将公开可访问等同于已获得任意再许可授权。
 
@@ -33,7 +33,9 @@
 4. 求解合法性检查、目标实现情况记录、实际树节点计数与失败回退记录。
 5. 独立进程树修复、分类器权重敏感性诊断、只使用已查询标签的选参组件，以及相应检查。
 
-这些工作是实验适配和项目基础，不等于已完成新的规则修复算法。规则分歧与文本多样性结合的主动选样目前仍是计划中的研究内容。外部进程修复与选参组件尚未整合进第一版完整预算入口。
+这些工作是实验适配和项目基础，不等于已完成新的规则修复算法。规则分歧与文本多样性选样已通过独立 v3 入口完成 SMS 小实验，现保留为辅助研究。主线已完成 [参数敏感性](REPAIR_VALUE_PLAN.md) 和 [弱标签层面的机制消融](REPAIR_MECHANISM_PLAN.md)，后一实验组合原覆盖变化与新增监督，并检查弱类别平衡的作用；它没有修改作者的规则算法。外部进程修复、来源内类别平衡及预算内选参已整合到独立的 `project.run_budget_v2` 入口；第一版入口保留。
+
+v2 默认 `author` 求解配置保留作者的 `lf_1...lf_N` 列名与 CBC 默认种子／线程设置，并继续独立检查整数解和约束合法性。旧 `project` 配置保留其原列名与显式种子／线程参数。已用保存的 SMS／AG News 输入分别检查，新 author 配置的完整目标矩阵与原始作者入口一致；这两次控制检查不等同于整篇论文数值复现。
 
 工程实现、测试和诊断整理使用了 AI 编程助手辅助。课程提交时应按课程要求披露使用范围，并由团队核查代码和结论。
 
@@ -44,12 +46,12 @@
 | SMS Spam Collection | 正常短信 0 / 垃圾短信 1 | [sms_manifest.json](../data/sms_manifest.json) |
 | AG News | Sci/Tech 0 / Business 1 | [agnews_manifest.json](../data/agnews_manifest.json) |
 
-数据本体不随源码上传，由 `project.prepare_data` 从公开来源下载。manifest 记录下载来源、文件校验和、标签映射与构建说明。数据来源和引用应随课程报告保留：
+数据本体不随源码上传。自 2026-10-31 起，`project.prepare_data` 默认使用作者 [Zenodo 数据包（记录 15589178）](https://zenodo.org/records/15589178) 中的 `spam.csv` 和 `agnews.csv`，校验文件并保留作者原文与行顺序。manifest 记录下载来源、文件校验和、标签映射与构建说明。数据集原始引用仍应随课程报告保留：
 
 - SMS：Almeida & Hidalgo (2011)，[UCI 数据条目](https://doi.org/10.24432/C5CC84)。
-- AG News：Zhang, Zhao & LeCun (2015)，*Character-level Convolutional Networks for Text Classification*；实际下载 URL 和拆分记录见 manifest。
+- AG News：Zhang, Zhao & LeCun (2015)，*Character-level Convolutional Networks for Text Classification*。
 
-本项目使用公开下载快照，未证明与作者 PostgreSQL 数据逐字一致。初始规则的历史编写成本与所用样本不完全可追溯，所以结论只讨论给定公开规则条件下的增量查询预算。
+这次切换对齐的是作者发布的 CSV 内容和文件行顺序，不能据此确认历史 PostgreSQL 查询顺序或历史反馈样本相同。两份 CSV 未提供项目测试划分，预算实验使用固定的重复文本分组划分；历史报告的公开替代数据及原划分保持为旧版本证据。初始规则的历史编写成本与所用样本不完全可追溯，所以结论只讨论给定公开规则条件下的增量查询预算。
 
 ## 报告引用建议
 
