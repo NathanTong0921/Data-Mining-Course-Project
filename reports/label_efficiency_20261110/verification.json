@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "curve_count": 330,
+  "paired_count": 90,
+  "input_sha256": {
+    "E:\\data mining\\Data-Mining-Course-Project\\reports\\active_extension_20261110\\model_scores.csv": "15070ffd933236791943bfc8a5d451d6f61fd9dc82ed05dee3a0b56c7046cb07",
+    "E:\\data mining\\Data-Mining-Course-Project\\reports\\robustness_extension_20261110\\model_scores.csv": "1d55ae4c9ae8414d35850cc666e80f3387f7efac3a6beb137d351f2f80acd103"
+  },
+  "budgets": [
+    20,
+    50,
+    100,
+    150
+  ],
+  "normalizer": 130,
+  "integration": "trapezoidal on actual unequal budget spacing; no extrapolation",
+  "uncertainty": "Sample SD across query seeds, not independent test-set confidence intervals",
+  "runtime": "Wall time, not CPU time. Inclusive stages must not be summed with their children. Historic measurements and frozen-encoder cost are reported separately.",
+  "new_label_queries": 0,
+  "source_sha256": "1b85c3ee633dbff2fdd990e6125315c3ada45b9fbce879c8890052ce98263ecb"
+}

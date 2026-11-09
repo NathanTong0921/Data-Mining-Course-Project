@@ -1,3 +1,56 @@
+# 当前重跑入口与历史命令
+
+更新于 2026-11-10。A1–A4 的当前范围和核验见 [总索引](../reports/evidence_extension_20261110/README.md)，三项核心结果见 [主表](../reports/MAIN_RESULTS.md)。B1–B4 暂未新增执行。
+
+## 当前入口
+
+先按 [SETUP](SETUP.md) 安装项目环境并准备作者数据。下列 `python` 指项目环境的解释器；在仓库根目录执行，每条命令成功后再继续。`NEW` 必须替换为未使用的目录后缀。Windows 先将 `TEMP` 和 `TMP` 指向可写的项目 `.test_artifacts`。
+
+A1 三策略从同一批 20 条随机标签开始。先三个种子，保留阶段 CSV／JSON 摘要后扩展到五个种子；两个数据集分别运行：
+
+```powershell
+python -X utf8 -m project.run_active_extension --dataset sms --data data/sms.csv --output outputs/active_extension_NEW/sms --seeds 1 2 3
+python -X utf8 -m project.run_active_extension --dataset sms --data data/sms.csv --output outputs/active_extension_NEW/sms --seeds 1 2 3 4 5 --resume
+python -X utf8 -m project.run_active_extension --dataset agnews --data data/agnews.csv --output outputs/active_extension_NEW/agnews --seeds 1 2 3
+python -X utf8 -m project.run_active_extension --dataset agnews --data data/agnews.csv --output outputs/active_extension_NEW/agnews --seeds 1 2 3 4 5 --resume
+python -X utf8 -m project.summarize_active_extension --sms-input outputs/active_extension_NEW/sms --agnews-input outputs/active_extension_NEW/agnews --output reports/active_extension_NEW
+```
+
+A2 需要固定编码器导出的完整向量，以及用于重放的历史预算、弱标签和预测文件。已知历史源码差异显式列入兼容清单，并以实际预测一致性验证；未知变化拒绝继续。它不是刚克隆后不准备输入就能直接执行的单命令流程。
+
+```powershell
+foreach ($dataset in 'sms','agnews','imdb') {
+    foreach ($split in 20261012,20261104) {
+        python -X utf8 -m project.run_robustness_extension --dataset $dataset --split-seed $split --output "outputs/robustness_extension_NEW/${dataset}_${split}"
+        if ($LASTEXITCODE -ne 0) { throw "A2 failed: $dataset / $split" }
+    }
+}
+python -X utf8 -m project.retry_robustness_infrastructure --input outputs/robustness_extension_NEW --output outputs/robustness_retries_NEW
+python -X utf8 -m project.summarize_robustness_extension --input outputs/robustness_extension_NEW --output reports/robustness_extension_NEW --retry-index outputs/robustness_retries_NEW/retry_index.json
+```
+
+基础设施重试只针对预先指定的 worker 握手权限错误，最多两次、输入和 C 不变；不因超时、部分修复或测试结果不好重试。原失败产物保留，有效结果记录覆盖来源和额外耗时。已有完整断点恢复使用原命令加 `--resume`，源码或输入改变不能静默恢复。
+
+A3 使用 `parameter_extension_protocol.json` 固定的历史输入和哈希，不能随意将另一批输出冒充同一证据。其范围为三个种子、50／150 预算和三个 C，不是 A2 的完整五种子网格。
+
+```powershell
+python -X utf8 -m project.run_parameter_extension --output outputs/parameter_extension_NEW --report reports/parameter_extension_NEW
+python -X utf8 -m project.verify_parameter_extension --input outputs/parameter_extension_NEW --report reports/parameter_extension_NEW
+```
+
+A4 面积必须从 A2 最终有效汇总和 A1 完整汇总读取；零查询参考单独保留，不补造零预算曲线点。计算成本在其他项目实验停止后单独顺序运行，不能用并发的 A1／A2 或 A3 时间代替。
+
+```powershell
+python -X utf8 -m project.summarize_label_efficiency --input A1=reports/active_extension_NEW/model_scores.csv --input A2=reports/robustness_extension_NEW/model_scores.csv --output reports/label_efficiency_NEW
+python -X utf8 -m project.run_cost_benchmarks --output outputs/cost_benchmarks_NEW
+```
+
+成本调度完成后汇总位于 `outputs/cost_benchmarks_NEW/summary/`。串行不代表操作系统独占；每个数据集／策略仅 seed 1，预算 50／150。启动器保留失败目录，无完整收据的输出不能伪装成新鲜运行；若出现基础设施失败，保留异常并用新根目录另行诊断。
+
+## 历史命令与基础流程
+
+以下原文保留 2026-11-06 的工作状态和旧入口参数。其中三个种子、IMDb 单划分及单种子选样先导均属于当时的实验，不能代替上面的当前完整网格。原敏感性 222 次和机制 192 次的数字仍指对应历史研究。
+
 # 补充实验重跑入口
 
 更新于 2026-11-06。三个任务的主比较已完成。本页保留补充实验的重跑命令；完整主表见 [核心实验结果表](../reports/MAIN_RESULTS.md)，按研究问题查证据见 [结果索引](RESULTS.md)。

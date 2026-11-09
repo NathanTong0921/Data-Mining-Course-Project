@@ -1,96 +1,104 @@
-# Core experiment results
+# 三项核心实验结果
 
-2026-11-06. Results use the full cleaned author corpora. SMS and binary AG News use two grouped train/test splits, IMDb uses one. Split 1 has seed 20261012, split 2 has seed 20261104. Each budget uses query seeds 1, 2, 3. Values are full-test macro-F1 means over query seeds. An abstention counts as a false negative for the true class.
+2026-11-10。本表由 A2 最终有效 `summary_by_budget.csv` 自动生成；如有获准的基础设施重试，使用可追溯覆盖后的结果。三个作者数据集均使用完整清洗语料、两个按完整清洗文本分组的训练／测试划分、查询种子 1–5、预算 20／50／100／150。划分 1 的种子为 20261012，划分 2 为 20261104。每格为五个查询种子的全测试集 macro-F1 均值；弃权计作真实类的漏判。
 
-## 1. Original and repaired rules with direct Snorkel classification
+## 1. 修复是否改善规则系统本身
 
-Original rules are a zero-query reference. Repaired rules use the indicated paid-label budget. The original model is fitted once per dataset/split.
+原规则 Snorkel 是每个数据集／划分一次的零查询参考。修复后 Snorkel 使用表中预算的人工标签修复规则，再聚合规则投票直接分类。
 
-| Dataset | Split | Repair budget | Original Snorkel | Repaired Snorkel | Change |
-|---|---:|---:|---:|---:|---:|
-| SMS | 1 | 20 | 0.4070 | 0.5230 | +0.1159 |
-| SMS | 1 | 50 | 0.4070 | 0.6990 | +0.2919 |
-| SMS | 1 | 100 | 0.4070 | 0.7519 | +0.3449 |
-| SMS | 1 | 150 | 0.4070 | 0.7520 | +0.3450 |
-| SMS | 2 | 20 | 0.4082 | 0.6800 | +0.2717 |
-| SMS | 2 | 50 | 0.4082 | 0.7020 | +0.2938 |
-| SMS | 2 | 100 | 0.4082 | 0.7636 | +0.3554 |
-| SMS | 2 | 150 | 0.4082 | 0.7498 | +0.3416 |
-| AG News | 1 | 20 | 0.6442 | 0.5689 | -0.0753 |
-| AG News | 1 | 50 | 0.6442 | 0.6278 | -0.0164 |
-| AG News | 1 | 100 | 0.6442 | 0.6671 | +0.0229 |
-| AG News | 1 | 150 | 0.6442 | 0.6927 | +0.0484 |
-| AG News | 2 | 20 | 0.6524 | 0.5642 | -0.0882 |
-| AG News | 2 | 50 | 0.6524 | 0.6047 | -0.0477 |
-| AG News | 2 | 100 | 0.6524 | 0.6780 | +0.0256 |
-| AG News | 2 | 150 | 0.6524 | 0.6954 | +0.0430 |
-| IMDb | 1 | 20 | 0.5409 | 0.6125 | +0.0715 |
-| IMDb | 1 | 50 | 0.5409 | 0.6073 | +0.0664 |
-| IMDb | 1 | 100 | 0.5409 | 0.6474 | +0.1065 |
-| IMDb | 1 | 150 | 0.5409 | 0.6721 | +0.1312 |
+| 数据集 | 划分 | 修复预算 | 原规则 Snorkel | 修复后 Snorkel | 差值 |
+| --- | --- | --- | --- | --- | --- |
+| SMS | 1 | 20 | 0.4070 | 0.5824 | +0.1754 |
+| SMS | 1 | 50 | 0.4070 | 0.7363 | +0.3293 |
+| SMS | 1 | 100 | 0.4070 | 0.7660 | +0.3590 |
+| SMS | 1 | 150 | 0.4070 | 0.7544 | +0.3473 |
+| SMS | 2 | 20 | 0.4082 | 0.6156 | +0.2074 |
+| SMS | 2 | 50 | 0.4082 | 0.7096 | +0.3013 |
+| SMS | 2 | 100 | 0.4082 | 0.7356 | +0.3273 |
+| SMS | 2 | 150 | 0.4082 | 0.7415 | +0.3332 |
+| AG News | 1 | 20 | 0.6442 | 0.5783 | -0.0659 |
+| AG News | 1 | 50 | 0.6442 | 0.6201 | -0.0241 |
+| AG News | 1 | 100 | 0.6442 | 0.6681 | +0.0238 |
+| AG News | 1 | 150 | 0.6442 | 0.6866 | +0.0424 |
+| AG News | 2 | 20 | 0.6524 | 0.5813 | -0.0711 |
+| AG News | 2 | 50 | 0.6524 | 0.6223 | -0.0300 |
+| AG News | 2 | 100 | 0.6524 | 0.6813 | +0.0289 |
+| AG News | 2 | 150 | 0.6524 | 0.6872 | +0.0348 |
+| IMDb | 1 | 20 | 0.5409 | 0.5796 | +0.0386 |
+| IMDb | 1 | 50 | 0.5409 | 0.6049 | +0.0639 |
+| IMDb | 1 | 100 | 0.5409 | 0.6429 | +0.1020 |
+| IMDb | 1 | 150 | 0.5409 | 0.6705 | +0.1296 |
+| IMDb | 2 | 20 | 0.5387 | 0.5713 | +0.0326 |
+| IMDb | 2 | 50 | 0.5387 | 0.5898 | +0.0510 |
+| IMDb | 2 | 100 | 0.5387 | 0.6318 | +0.0931 |
+| IMDb | 2 | 150 | 0.5387 | 0.6508 | +0.1120 |
 
-## 2. Rule repair versus direct supervised training
+## 2. 同一批标签用于修规则，还是直接训练
 
-All three budgeted methods use the same queried labels. Direct trains logistic regression on gold labels only, using either TF-IDF or frozen MiniLM features.
+三条付费路线使用相同的已查询训练标签和测试集。Direct 仅用人工标签训练逻辑回归，分别使用 TF-IDF 和冻结 MiniLM。此表比较完整方案；它不证明某个学习算法或信息来源普遍最优。
 
-| Dataset | Split | Budget | Repaired Snorkel | Direct TF-IDF | Direct MiniLM |
-|---|---:|---:|---:|---:|---:|
-| SMS | 1 | 20 | 0.5230 | 0.4667 | 0.5871 |
-| SMS | 1 | 50 | 0.6990 | 0.4738 | 0.8784 |
-| SMS | 1 | 100 | 0.7519 | 0.5115 | 0.9102 |
-| SMS | 1 | 150 | 0.7520 | 0.5715 | 0.9137 |
-| SMS | 2 | 20 | 0.6800 | 0.4782 | 0.6791 |
-| SMS | 2 | 50 | 0.7020 | 0.4916 | 0.8246 |
-| SMS | 2 | 100 | 0.7636 | 0.5412 | 0.8751 |
-| SMS | 2 | 150 | 0.7498 | 0.6255 | 0.8820 |
-| AG News | 1 | 20 | 0.5689 | 0.3552 | 0.7182 |
-| AG News | 1 | 50 | 0.6278 | 0.5879 | 0.8233 |
-| AG News | 1 | 100 | 0.6671 | 0.7631 | 0.8532 |
-| AG News | 1 | 150 | 0.6927 | 0.7882 | 0.8501 |
-| AG News | 2 | 20 | 0.5642 | 0.5058 | 0.7614 |
-| AG News | 2 | 50 | 0.6047 | 0.6770 | 0.8007 |
-| AG News | 2 | 100 | 0.6780 | 0.7170 | 0.8399 |
-| AG News | 2 | 150 | 0.6954 | 0.7645 | 0.8384 |
-| IMDb | 1 | 20 | 0.6125 | 0.4009 | 0.5986 |
-| IMDb | 1 | 50 | 0.6073 | 0.6168 | 0.6788 |
-| IMDb | 1 | 100 | 0.6474 | 0.7173 | 0.7069 |
-| IMDb | 1 | 150 | 0.6721 | 0.7470 | 0.7238 |
+| 数据集 | 划分 | 预算 | 修复后 Snorkel | Direct TF-IDF | Direct MiniLM |
+| --- | --- | --- | --- | --- | --- |
+| SMS | 1 | 20 | 0.5824 | 0.4686 | 0.6163 |
+| SMS | 1 | 50 | 0.7363 | 0.4756 | 0.8724 |
+| SMS | 1 | 100 | 0.7660 | 0.5387 | 0.9115 |
+| SMS | 1 | 150 | 0.7544 | 0.6166 | 0.9123 |
+| SMS | 2 | 20 | 0.6156 | 0.4749 | 0.6699 |
+| SMS | 2 | 50 | 0.7096 | 0.4928 | 0.8490 |
+| SMS | 2 | 100 | 0.7356 | 0.5806 | 0.8772 |
+| SMS | 2 | 150 | 0.7415 | 0.6514 | 0.8750 |
+| AG News | 1 | 20 | 0.5783 | 0.3721 | 0.7344 |
+| AG News | 1 | 50 | 0.6201 | 0.6197 | 0.8259 |
+| AG News | 1 | 100 | 0.6681 | 0.7445 | 0.8513 |
+| AG News | 1 | 150 | 0.6866 | 0.7866 | 0.8532 |
+| AG News | 2 | 20 | 0.5813 | 0.5378 | 0.7673 |
+| AG News | 2 | 50 | 0.6223 | 0.6427 | 0.8108 |
+| AG News | 2 | 100 | 0.6813 | 0.7249 | 0.8403 |
+| AG News | 2 | 150 | 0.6872 | 0.7651 | 0.8455 |
+| IMDb | 1 | 20 | 0.5796 | 0.4213 | 0.6007 |
+| IMDb | 1 | 50 | 0.6049 | 0.6230 | 0.6701 |
+| IMDb | 1 | 100 | 0.6429 | 0.7108 | 0.7058 |
+| IMDb | 1 | 150 | 0.6705 | 0.7449 | 0.7264 |
+| IMDb | 2 | 20 | 0.5713 | 0.4143 | 0.5951 |
+| IMDb | 2 | 50 | 0.5898 | 0.5282 | 0.6519 |
+| IMDb | 2 | 100 | 0.6318 | 0.6896 | 0.7001 |
+| IMDb | 2 | 150 | 0.6508 | 0.7420 | 0.7173 |
 
-## 3. Downstream benefit of repair
+## 3. 修复是否帮助下游分类器
 
-W+G uses original-rule weak labels plus queried gold labels. R+G uses repaired-rule weak labels plus the same gold labels. Within each representation, classifier settings and test IDs are shared. Changes are averaged from unrounded paired differences.
+Weak+Gold 使用原规则弱标签＋人工标签；Repair+Gold 使用修复后弱标签＋同一批人工标签。每种表示内部共享 C、训练协议和测试集，差值由未取整的逐种子差汇总。
 
-| Dataset | Split | Budget | TF-IDF W+G | TF-IDF R+G | Change | MiniLM W+G | MiniLM R+G | Change |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| SMS | 1 | 20 | 0.4630 | 0.6079 | +0.1449 | 0.5972 | 0.7118 | +0.1145 |
-| SMS | 1 | 50 | 0.4699 | 0.6245 | +0.1546 | 0.8130 | 0.8718 | +0.0588 |
-| SMS | 1 | 100 | 0.4920 | 0.7951 | +0.3031 | 0.8295 | 0.8776 | +0.0481 |
-| SMS | 1 | 150 | 0.5097 | 0.8858 | +0.3761 | 0.8249 | 0.8705 | +0.0457 |
-| SMS | 2 | 20 | 0.4807 | 0.5917 | +0.1110 | 0.5739 | 0.7535 | +0.1796 |
-| SMS | 2 | 50 | 0.5014 | 0.7116 | +0.2102 | 0.7253 | 0.8084 | +0.0832 |
-| SMS | 2 | 100 | 0.5548 | 0.8445 | +0.2898 | 0.7480 | 0.8290 | +0.0810 |
-| SMS | 2 | 150 | 0.5887 | 0.9097 | +0.3210 | 0.7524 | 0.8010 | +0.0486 |
-| AG News | 1 | 20 | 0.6366 | 0.5340 | -0.1026 | 0.8248 | 0.7857 | -0.0391 |
-| AG News | 1 | 50 | 0.7634 | 0.7088 | -0.0546 | 0.8466 | 0.8273 | -0.0193 |
-| AG News | 1 | 100 | 0.8178 | 0.7990 | -0.0188 | 0.8550 | 0.8526 | -0.0023 |
-| AG News | 1 | 150 | 0.8277 | 0.8150 | -0.0126 | 0.8529 | 0.8474 | -0.0055 |
-| AG News | 2 | 20 | 0.7547 | 0.6208 | -0.1339 | 0.8442 | 0.7695 | -0.0747 |
-| AG News | 2 | 50 | 0.7831 | 0.7254 | -0.0577 | 0.8395 | 0.7992 | -0.0403 |
-| AG News | 2 | 100 | 0.7907 | 0.7743 | -0.0163 | 0.8491 | 0.8421 | -0.0070 |
-| AG News | 2 | 150 | 0.8191 | 0.8015 | -0.0176 | 0.8508 | 0.8332 | -0.0176 |
-| IMDb | 1 | 20 | 0.6127 | 0.5369 | -0.0758 | 0.7047 | 0.6697 | -0.0350 |
-| IMDb | 1 | 50 | 0.7588 | 0.7053 | -0.0535 | 0.7357 | 0.6967 | -0.0390 |
-| IMDb | 1 | 100 | 0.7887 | 0.7569 | -0.0317 | 0.7486 | 0.7302 | -0.0184 |
-| IMDb | 1 | 150 | 0.7921 | 0.7729 | -0.0192 | 0.7489 | 0.7407 | -0.0082 |
+| 数据集 | 划分 | 预算 | TF-IDF W+G | TF-IDF R+G | R−W | MiniLM W+G | MiniLM R+G | R−W |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SMS | 1 | 20 | 0.4655 | 0.6521 | +0.1866 | 0.6222 | 0.7588 | +0.1366 |
+| SMS | 1 | 50 | 0.4746 | 0.6447 | +0.1702 | 0.8194 | 0.8841 | +0.0647 |
+| SMS | 1 | 100 | 0.5069 | 0.8341 | +0.3272 | 0.8256 | 0.8780 | +0.0524 |
+| SMS | 1 | 150 | 0.5376 | 0.8993 | +0.3617 | 0.8252 | 0.8731 | +0.0480 |
+| SMS | 2 | 20 | 0.4780 | 0.5620 | +0.0840 | 0.5737 | 0.7076 | +0.1340 |
+| SMS | 2 | 50 | 0.5002 | 0.7324 | +0.2322 | 0.7384 | 0.8134 | +0.0751 |
+| SMS | 2 | 100 | 0.5768 | 0.8659 | +0.2891 | 0.7515 | 0.8164 | +0.0649 |
+| SMS | 2 | 150 | 0.6040 | 0.9118 | +0.3078 | 0.7500 | 0.7987 | +0.0487 |
+| AG News | 1 | 20 | 0.6869 | 0.5718 | -0.1151 | 0.8330 | 0.7927 | -0.0403 |
+| AG News | 1 | 50 | 0.7862 | 0.7121 | -0.0741 | 0.8462 | 0.7999 | -0.0463 |
+| AG News | 1 | 100 | 0.8211 | 0.8022 | -0.0189 | 0.8566 | 0.8498 | -0.0068 |
+| AG News | 1 | 150 | 0.8254 | 0.8186 | -0.0069 | 0.8551 | 0.8521 | -0.0031 |
+| AG News | 2 | 20 | 0.7600 | 0.6527 | -0.1073 | 0.8430 | 0.7858 | -0.0572 |
+| AG News | 2 | 50 | 0.7812 | 0.7287 | -0.0525 | 0.8458 | 0.8185 | -0.0273 |
+| AG News | 2 | 100 | 0.8008 | 0.7840 | -0.0168 | 0.8478 | 0.8378 | -0.0100 |
+| AG News | 2 | 150 | 0.8142 | 0.8048 | -0.0094 | 0.8534 | 0.8434 | -0.0100 |
+| IMDb | 1 | 20 | 0.6557 | 0.5593 | -0.0963 | 0.7066 | 0.6477 | -0.0589 |
+| IMDb | 1 | 50 | 0.7627 | 0.6936 | -0.0691 | 0.7361 | 0.6895 | -0.0466 |
+| IMDb | 1 | 100 | 0.7888 | 0.7520 | -0.0368 | 0.7530 | 0.7243 | -0.0287 |
+| IMDb | 1 | 150 | 0.7913 | 0.7717 | -0.0195 | 0.7522 | 0.7433 | -0.0090 |
+| IMDb | 2 | 20 | 0.6177 | 0.5396 | -0.0781 | 0.7093 | 0.6491 | -0.0602 |
+| IMDb | 2 | 50 | 0.7279 | 0.6563 | -0.0716 | 0.7314 | 0.6873 | -0.0441 |
+| IMDb | 2 | 100 | 0.7853 | 0.7561 | -0.0293 | 0.7503 | 0.7284 | -0.0218 |
+| IMDb | 2 | 150 | 0.8056 | 0.7910 | -0.0145 | 0.7628 | 0.7491 | -0.0137 |
 
-## Evidence and scope
+## 判读范围与证据
 
-SMS has positive mean downstream repair gains across the tested splits and budgets. AG News and IMDb have negative mean gains in both representations. On IMDb, all 12 repairs improve direct Snorkel macro-F1, while all 12 downstream comparisons per representation decline. These results concern the tested rules, features and training protocol.
+A3 中，AG News／MiniLM／150 标签的 Repair+Gold−Weak+Gold 平均 macro-F1 差：C=100 时为 +0.0035, C=1,000 时为 -0.0068, C=10,000 时为 -0.0251；3/3 个种子发生跨 C 正负反转。因此 AG News 的下降结论必须限定于相应 C、预算和训练协议，不能概括为所有参数下修复都有害。
 
-Splits overlap in source data and budgets are nested. No claim of independent-run statistical significance is made. Initial rules and pretrained representations are treated as given assets. IMDb uses a project split while retaining the author fold for provenance. MiniLM truncates at 256 tokens, affecting 36.31% of IMDb test reviews.
+两个划分共享语料，预算嵌套、查询种子共用测试集。样本标准差描述查询变化，不是独立测试集置信区间；项目已有查看测试结果的开发历史。初始规则与预训练模型作为给定资产，其历史成本未计入查询预算。MiniLM 最多读取 256 tokens；IMDb 全语料约 36.6% 超过该长度（原测试划分 36.31%；第二划分未单独重测比例）。
 
-- [SMS / AG News means and SD](snorkel_holdout_20261104/summary_by_budget.csv)
-- [SMS / AG News 48 paired rows](snorkel_holdout_20261104/paired_changes.csv)
-- [IMDb means and SD](imdb_20261106/summary_by_budget.csv)
-- [IMDb 12 paired rows](imdb_20261106/paired_changes.csv)
-- [Protocol and report index](../docs/RESULTS.md)
+[逐种子配对结果](robustness_extension_20261110/paired_changes.csv) · [均值、样本标准差和符号计数](robustness_extension_20261110/summary_by_budget.csv) · [独立核验及基础设施重试记录](robustness_extension_20261110/independent_verification.json) · [A1–A4 结果总索引](evidence_extension_20261110/README.md) · [Nov6 历史主表](core_results_20261106.md)

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "model_rows": 228,
+  "paired_rows": 72,
+  "summary_rows": 24,
+  "stability_rows": 24,
+  "selected_C_prediction_parities": 76,
+  "independent_metric_recomputations": 228,
+  "input_hash_checks": 650,
+  "new_label_queries": 0
+}

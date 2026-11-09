@@ -1,30 +1,35 @@
 # 实验结果索引
 
-更新于 2026-11-06。三项核心实验的完整均值表见 [核心实验结果表](../reports/MAIN_RESULTS.md)。当前使用作者发布的 SMS、二分类 AG News 与 IMDb 数据，预算为 20、50、100、150，查询种子为 1、2、3。SMS / AG News 各完成两个划分，IMDb 完成一个划分，共 60 个修复条件的配对比较。
+更新于 2026-11-10。当前三项核心结果使用三个作者数据集、各两个分组划分、查询种子 1–5、预算 20／50／100／150，共 120 个配对条件。主表从 A2 最终有效汇总生成，保留各划分。
 
-核心实验分为三项。实验一比较原规则与修复后规则的 Snorkel 直接分类，衡量规则系统自身的改善。实验二比较修复后 Snorkel 与同一批人工标签直接训练的逻辑回归，讨论预算的使用方式。实验三固定下游分类器、人工标签及训练协议，比较 Repair+Gold 与 Weak+Gold，衡量下游修复增益。三项结果表集中在上述核心实验结果表，历史报告按各自实验范围保留。
+[三项核心结果主表](../reports/MAIN_RESULTS.md) · [A1–A4 当前总索引](../reports/evidence_extension_20261110/README.md) · [重跑入口](NEXT_STEPS.md)
 
-本轮 IMDb 使用全部 50,000 条影评，课程分组划分为 39,998 条训练、10,002 条测试，12 次修复均成功。150 条预算时，修复后 Snorkel、Direct TF-IDF、Direct MiniLM 的平均 macro-F1 为 0.6721、0.7470、0.7238。原规则弱标签＋人工标签的 TF-IDF 得到 0.7921，修复后同类流程为 0.7729。两种表示的 12 次配对中，修复对下游的增益均为负。SMS 各设置的平均下游增益为正，AG News 各设置的均值为负。[IMDb 逐预算均值与标准差](../reports/imdb_20261106/summary_by_budget.csv) · [IMDb 逐种子配对结果](../reports/imdb_20261106/paired_changes.csv)
+| 当前问题 | 结果与核验 |
+|---|---|
+| 三策略选样是否改变方案比较 | [A1](../reports/active_extension_20261110/README.md)；原划分、SMS／AG News、五种子、四预算 |
+| 两划分和五查询种子的稳健性 | [A2](../reports/robustness_extension_20261110/RESULTS.md)；846 份保存预测、120 个配对条件 |
+| MiniLM 和 IMDb 的 C 敏感性 | [A3](../reports/parameter_extension_20261110/README.md)；原划分、三种子、50／150 预算、228 次拟合 |
+| 同预算范围内的标签效率 | [曲线面积](../reports/label_efficiency_20261110/auc_summary.csv)、[核验](../reports/label_efficiency_20261110/verification.json) |
+| 同机串行分项成本 | [计时](../reports/compute_cost_20261110/cost_components.csv)、[核验与计时范围](../reports/compute_cost_20261110/verification.json) |
 
-| 要查的问题 | 结果位置 | 覆盖范围 |
-|---|---|---|
-| 三项核心实验结果表 | [核心实验结果表](../reports/MAIN_RESULTS.md) | 三个任务，60 个配对条件 |
-| IMDb 新任务结果与核验 | [逐预算表](../reports/imdb_20261106/summary_by_budget.csv)、[核验记录](../reports/imdb_20261106/verification.json) | 一个划分，74 份 LR 和 13 份 Snorkel 预测 |
-| 直接规则分类与下游分类是否同向 | [Snorkel 对照](../reports/snorkel_holdout_20261104/README.md) | SMS / AG News 两次划分，52 份 Snorkel 预测 |
-| 换一次训练 / 测试划分后结果怎样 | [划分对照](../reports/split_robustness_20261104/README.md) | 两个旧任务的 296 份 LR 预测结果 |
-| TF-IDF 与冻结 MiniLM 的差异 | [表示对照](../reports/representation_20261104/README.md) | 两个旧任务的原划分，148 份 LR 结果 |
-| 修复收益是否依赖正则化 C | [C 敏感性](../reports/repair_C_sensitivity_20261102/README.md) | 222 条模型结果，72 个配对差 |
-| 标签变化、新增覆盖和权重分别怎样影响结果 | [机制消融](../reports/repair_mechanism_20261103/README.md) | 192 条模型结果，48 个四组配对块 |
-| 作者数据上的初始 v2 随机基线 | [两任务基线](../reports/budget_v2_cross_dataset_20261102/README.md) | 每个任务 12 组，合计 74 条结果 |
-| 单条规则具体如何改变 | [50 标签案例](../reports/budget_v2_sms50_20261031/SUMMARY.md) | SMS，seed 1 |
-| 分歧＋多样性选样的先导结果 | [选样试运行](../reports/selection_v3_sms_pilot_20261102/README.md) | SMS 单种子，20 / 50 标签，50 标签时下降 |
-| 作者数据与论文历史数字是否匹配 | [作者数据检查](../reports/author_data_check_20261031/README.md) | 20 条反馈、5 个种子、两个入口 |
+A3 中，AG News／MiniLM／150 标签的 Repair+Gold−Weak+Gold 平均 macro-F1 差：C=100 时为 +0.0035, C=1,000 时为 -0.0068, C=10,000 时为 -0.0251；3/3 个种子发生跨 C 正负反转。因此 AG News 的下降结论必须限定于相应 C、预算和训练协议，不能概括为所有参数下修复都有害。
 
-表中的模型数属于不同实验层次，存在复用和重放。共同预算、共享测试集、嵌套前缀和重叠划分使这些结果相互关联。均值和样本标准差用于描述当前设置下的表现，未据此宣称独立重复的统计显著性。
+不同表存在共享输入、随机条件重叠、缓存重放和嵌套预算，数量不能加成独立实验次数；样本标准差不是独立测试集置信区间。初始规则和预训练历史成本不计入标签预算。B1–B4 暂未新增执行。MiniLM 最多读取 256 tokens；IMDb 全语料约 36.6% 超过该长度（原测试划分 36.31%；第二划分未单独重测比例）。
 
-历史报告中的“下一步”记录当时计划。2026-11-02 选样报告提到的组件扩展目前保留为可选研究，2026-11-03 机制报告提出的文本表示对照已于 2026-11-04 完成，IMDb 扩展于 2026-11-06 完成。部分报告正文属于有哈希记录的原始证据，原文保留，其后续进展以本索引和 NEXT_STEPS 为准。
+## 已完成的历史证据
 
-数据来自作者发布文件，评估划分由课程项目建立。IMDb 原始 fold 保留在数据中，本轮使用课程分组划分。MiniLM 最多读取 256 个 token，约 36% 的 IMDb 影评发生截断。初始规则成本和预训练成本未计入标签查询预算。完整论文历史数值仍未全部复现。
+旧报告的日期、原始范围、数值和后续计划保留；有 manifest 哈希的 Markdown 不修改。当前进展以上方入口为准。
+
+| 历史证据 | 范围 |
+|---|---|
+| [Nov6 主表快照](../reports/core_results_20261106.md)、[IMDb](../reports/imdb_20261106/README.md) | 原三种子，IMDb 单划分 |
+| [Snorkel 对照](../reports/snorkel_holdout_20261104/README.md)、[划分对照](../reports/split_robustness_20261104/README.md) | SMS／AG News 的原三种子范围 |
+| [表示对照](../reports/representation_20261104/README.md) | SMS／AG News 原划分、148 份 LR 预测 |
+| [TF-IDF C 敏感性](../reports/repair_C_sensitivity_20261102/README.md) | 222 条模型结果、72 个配对差 |
+| [覆盖／权重机制消融](../reports/repair_mechanism_20261103/README.md) | SMS／AG News、192 条模型结果、48 个配对块；不是本轮 B 类扩展 |
+| [两任务 v2 基线](../reports/budget_v2_cross_dataset_20261102/README.md)、[SMS 修复案例](../reports/budget_v2_sms50_20261031/SUMMARY.md) | 作者数据上的初始随机比较和案例 |
+| [两策略选样先导](../reports/selection_v3_sms_pilot_20261102/README.md) | SMS、seed 1、20／50 标签；旧策略局限保留 |
+| [作者数据检查](../reports/author_data_check_20261031/README.md) | 数据与论文历史数字的对齐边界 |
 
 ## 旧输入与旧设置的历史记录
 

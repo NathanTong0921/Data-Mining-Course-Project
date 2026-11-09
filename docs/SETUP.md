@@ -2,7 +2,7 @@
 
 以下命令在本仓库根目录运行，需要 **Git、Python 3.12 和下载依赖的网络连接**。本指南创建新环境，不需要复制其他电脑的 `.venv`。实验适配层直接读取 CSV，不需要配置 PostgreSQL。
 
-当前主入口是 `project.run_budget_v2`，支持 SMS、二分类 AG News 和 IMDb，已整合外部进程修复、类别平衡和预算内选参。第一次运行可使用 SMS、50 标签、seed 1。完整项目结果见 [实验结果索引](RESULTS.md)，重跑顺序见 [NEXT_STEPS](NEXT_STEPS.md)。原 `project.run_experiments` 保留第一版及论文反馈检查入口。
+第一次运行使用 `project.run_budget_v2` 的 SMS 小实验，检查环境、数据和预算接口。当前 A1–A4 扩展入口、缓存要求及重跑顺序见 [NEXT_STEPS](NEXT_STEPS.md)，结果见 [当前证据](../reports/evidence_extension_20261110/README.md)。原 `project.run_experiments` 保留第一版及论文反馈检查入口。
 
 ## Windows / PowerShell
 
@@ -97,9 +97,9 @@ git -C vendor/snorkel checkout 57399e9249ea7a6d621151cc83b06bb1fef6e914
 
 ## 完整预算曲线
 
-选样阶段另有 `project.run_selection_v3`，已完成随机与分歧＋多样性的 SMS 20/50 标签试运行，见 [选样试运行说明](../reports/selection_v3_sms_pilot_20261102/README.md)。它现保留为辅助研究，暂不扩展。主线已完成 C 敏感性及四组监督变化机制对照；两者都需要完整 v2 缓存/账本，不新增人工标签或重做修复。实验意义和各自重跑命令见 [补充实验重跑](NEXT_STEPS.md)。v2 汇总器不适用于选样、敏感性或机制输出。
+完整三策略选样已由独立 `project.run_active_extension` 入口和汇总器完成，见 [A1](../reports/active_extension_20261110/README.md)。旧 `project.run_selection_v3` 和 SMS 单种子 20／50 报告保留为历史先导。原 TF-IDF 参数敏感性及覆盖／权重机制消融保留其原范围；新增 A3 见 [参数扩展](../reports/parameter_extension_20261110/README.md)。各入口使用自己的汇总器，不能混用 v2 汇总器。
 
-作者 SMS、AG News 和 IMDb 的 20/50/100/150 标签、seed 1/2/3 均已运行完毕。SMS / AG News 各有两个分组划分，IMDb 有一个划分，完整结果见 [实验结果索引](RESULTS.md)。
+当前 A2 已完成作者 SMS、AG News 和 IMDb 的两个分组划分、20／50／100／150 预算、query seed 1–5。下方 `summarize_budget_v2` 命令仍是基础 v2 的历史三种子网格入口；当前 A2 使用独立扩展和汇总命令，见 [NEXT_STEPS](NEXT_STEPS.md)。
 
 新跑完整网格后，使用 `project.summarize_budget_v2 --input 完整运行目录 --output 全新报告目录` 生成跨种子统计与曲线。默认校验四个预算和三个种子；先导实验等其他网格需要显式指定 `--expected-budgets`、`--expected-seeds`。`project.compare_budget_v2` 对两次完成的网格生成并列比较，并校验源码/协议一致。这些命令不训练模型或查询标签。具体命令见 [补充实验重跑](NEXT_STEPS.md)。
 
@@ -173,6 +173,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Classifier run failed' }
 
 ## IMDb 端到端实验
 
+本节是基础三种子、单划分流程，便于准备和核验历史接口。当前两划分、五种子 A2 另见 [NEXT_STEPS](NEXT_STEPS.md)，不要直接把下列旧入口改为五种子并沿用旧汇总器。
+
 准备好两个环境、NLTK 语料和固定编码器后，依次执行以下步骤。每条命令失败时先解决报错，再继续后面的步骤。首次准备 NLTK 可运行不带 `--skip-nltk` 的数据准备命令。
 
 ```powershell
@@ -192,6 +194,6 @@ if ($LASTEXITCODE -ne 0) { throw 'Snorkel prediction failed' }
 
 ## 重放时的源码与输入要求
 
-预算输出记录实际源码哈希、数据哈希、训练 / 测试 ID 与查询账本。表示、敏感性、第二划分和 Snorkel 入口会核对这些指纹。2026-11-06 接入 IMDb 后，部分共享源码的哈希已变化，所以复查 2026-11-04 等旧运行需要其对应源码版本及完整本地输入。使用当前源码新跑时，在同一源码状态下完成整个后续流程即可。
+预算输出记录实际源码哈希、数据哈希、训练／测试 ID 和查询账本。旧表示／敏感性／Snorkel 入口仍需要匹配版本。当前 A2 显式允许已知历史扩展，并核验实际弱标签、LF 矩阵与预测一致性；A3 分开记录历史与当前指纹，并验证源 C 的预测一致性。不能据此允许任意源码变化或混用缓存。新运行和断点恢复均保留实际版本与输入指纹。
 
 提交到 GitHub 的 `reports/` 是精选证据，原始数据、完整 `outputs/`、模型和向量缓存由下载或运行生成。`status.json` 为 `completed` 才能作为后续输入，失败或未完成目录应单独诊断。运行过程中保留源码状态，使用新目录保存下一次实验。

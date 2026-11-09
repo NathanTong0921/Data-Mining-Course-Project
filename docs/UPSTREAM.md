@@ -33,7 +33,7 @@
 4. 求解合法性检查、目标实现情况记录、实际树节点计数与失败回退记录。
 5. 独立进程树修复、分类器权重敏感性诊断、只使用已查询标签的选参组件，以及相应检查。
 
-这些工作是实验适配和项目基础，不等于已完成新的规则修复算法。规则分歧与文本多样性选样已通过独立 v3 入口完成 SMS 小实验，现保留为辅助研究。主线已完成 [参数敏感性](REPAIR_VALUE_PLAN.md) 和 [弱标签层面的机制消融](REPAIR_MECHANISM_PLAN.md)，后一实验组合原覆盖变化与新增监督，并检查弱类别平衡的作用；它没有修改作者的规则算法。外部进程修复、来源内类别平衡及预算内选参已整合到独立的 `project.run_budget_v2` 入口；第一版入口保留。
+这些工作是实验适配和比较研究，不等于提出新的规则修复算法。当前 [A1–A4](../reports/evidence_extension_20261110/README.md) 补齐三策略选样、两个划分／五种子、MiniLM／IMDb 参数敏感性、标签效率和分项成本。旧两策略先导和覆盖／权重机制消融保留原范围；本轮没有新增 B1–B4 分析。作者规则修复算法仍保留，原入口和历史证据继续可追溯。
 
 v2 默认 `author` 求解配置保留作者的 `lf_1...lf_N` 列名与 CBC 默认种子／线程设置，并继续独立检查整数解和约束合法性。旧 `project` 配置保留其原列名与显式种子／线程参数。已用保存的 SMS／AG News 输入分别检查，新 author 配置的完整目标矩阵与原始作者入口一致；这两次控制检查不等同于整篇论文数值复现。
 
@@ -45,8 +45,9 @@ v2 默认 `author` 求解配置保留作者的 `lf_1...lf_N` 列名与 CBC 默�
 |---|---|---|
 | SMS Spam Collection | 正常短信 0 / 垃圾短信 1 | [sms_manifest.json](../data/sms_manifest.json) |
 | AG News | Sci/Tech 0 / Business 1 | [agnews_manifest.json](../data/agnews_manifest.json) |
+| IMDb | Negative 0 / Positive 1 | [imdb_manifest.json](../data/imdb_manifest.json) |
 
-数据本体不随源码上传。自 2026-10-31 起，`project.prepare_data` 默认使用作者 [Zenodo 数据包（记录 15589178）](https://zenodo.org/records/15589178) 中的 `spam.csv` 和 `agnews.csv`，校验文件并保留作者原文与行顺序。manifest 记录下载来源、文件校验和、标签映射与构建说明。数据集原始引用仍应随课程报告保留：
+数据本体不随源码上传。自 2026-10-31 起，`project.prepare_data` 默认使用作者 [Zenodo 数据包（记录 15589178）](https://zenodo.org/records/15589178) 中的 `spam.csv`、`agnews.csv` 和后来接入的 `imdb.csv`，校验文件并保留作者原文与行顺序。manifest 记录下载来源、文件校验和、标签映射与构建说明。数据集原始引用仍应随课程报告保留：
 
 - SMS：Almeida & Hidalgo (2011)，[UCI 数据条目](https://doi.org/10.24432/C5CC84)。
 - AG News：Zhang, Zhao & LeCun (2015)，*Character-level Convolutional Networks for Text Classification*。

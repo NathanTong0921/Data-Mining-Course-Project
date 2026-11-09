@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "models_rescored": 228,
+  "metrics_per_model": 4,
+  "selected_C_prediction_parities": 76,
+  "paired_rows": 72,
+  "summary_rows": 24,
+  "stability_rows": 24,
+  "copied_files": 8,
+  "input_hash_checks": 650,
+  "current_source_hash_checks": 19,
+  "verifier_sha256": "202b06f43c14f2af92cef1331b43f3a6713a1e675ebad6dbbd3fcad9cd51a224",
+  "verification_scope": "Saved predictions, metrics, paired summaries, C signs and immutable inputs; no refits."
+}
