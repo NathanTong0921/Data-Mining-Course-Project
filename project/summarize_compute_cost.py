@@ -14,6 +14,7 @@ import json
 import math
 from pathlib import Path
 import platform
+from project.portable_paths import repo_path, repo_relative, artifact_path, verify_source_fingerprints
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICIES = ('random', 'disagreement_diversity', 'direct_uncertainty')
@@ -26,20 +27,20 @@ def require(ok, message):
 
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    return json.loads(repo_path(path, root=ROOT).read_text(encoding='utf-8-sig'))
 
 
 def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(repo_path(path, root=ROOT).read_bytes()).hexdigest()
 
 
 def write_json(path, value):
-    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    repo_path(path, root=ROOT).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def write_csv(path, rows):
     fields = list(dict.fromkeys(k for row in rows for k in row))
-    with Path(path).open('w', encoding='utf-8', newline='') as handle:
+    with repo_path(path, root=ROOT).open('w', encoding='utf-8', newline='') as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
@@ -51,20 +52,34 @@ def instant(value):
     return result
 
 
+def portable_command(command):
+    """Store an interpreter-neutral command with repository-relative operands."""
+    if command is None:
+        return None
+    result = list(command)
+    result[0] = 'python'
+    for flag in ('--data', '--output'):
+        if flag in result:
+            index = result.index(flag) + 1
+            result[index] = repo_relative(result[index], root=ROOT)
+    return result
+
+
 def write_benchmark_receipt(folder, started_utc, finished_utc, *, host=None, command=None):
     """Called by the serial launcher with timestamps captured around subprocess.run.
 
 This attests launcher sequencing, not exclusive access to the OS or CPU.
 """
-    folder = Path(folder).resolve()
+    folder = repo_path(folder, root=ROOT)
     require(instant(started_utc) < instant(finished_utc), 'Invalid benchmark interval')
     require(read(folder / 'status.json')['status'] == 'completed', 'Cannot receipt incomplete benchmark')
     path = folder / 'benchmark_receipt.json'
     require(not path.exists(), 'Benchmark receipt already exists')
-    receipt = {'run_path': str(folder), 'host': host or platform.node(), 'started_utc': started_utc,
+    receipt = {'run_path': repo_relative(folder, root=ROOT), 'host': host or platform.node(), 'started_utc': started_utc,
         'finished_utc': finished_utc, 'serial_experiment_execution': True, 'machine_exclusive': False,
-        'command': command, 'fresh_run': True,
-        'files': {name: sha(folder / name) for name in ('config.json', 'status.json', 'timings.json')}}
+        'command': portable_command(command), 'fresh_run': True,
+        'files': {repo_relative(folder / name, root=ROOT): sha(folder / name)
+                  for name in ('config.json', 'status.json', 'timings.json')}}
     write_json(path, receipt)
     return receipt
 
@@ -72,16 +87,19 @@ This attests launcher sequencing, not exclusive access to the OS or CPU.
 def validate_receipts(folders, fingerprints):
     receipts = []
     for folder in folders:
+        folder = repo_path(folder, root=ROOT)
         path = folder / 'benchmark_receipt.json'
         receipt = read(path)
-        fingerprints[str(path)] = sha(path)
+        fingerprints[repo_relative(path, root=ROOT)] = sha(path)
         require(receipt.get('serial_experiment_execution') is True and receipt.get('fresh_run') is True
                 and receipt.get('machine_exclusive') is False, 'Require fresh serial benchmark receipt; OS exclusivity is not claimed')
-        require(Path(receipt['run_path']).resolve() == folder.resolve() and bool(receipt['host']), 'Receipt identity differs')
-        require(set(receipt['files']) == {'config.json', 'status.json', 'timings.json'}, 'Incomplete receipt hashes')
+        require(repo_path(receipt['run_path'], root=ROOT) == folder.resolve() and bool(receipt['host']), 'Receipt identity differs')
+        expected = {folder / name for name in ('config.json', 'status.json', 'timings.json')}
+        require({artifact_path(name, folder, root=ROOT) for name in receipt['files']} == expected, 'Incomplete receipt hashes')
         for name, digest in receipt['files'].items():
-            require(sha(folder / name) == digest, 'Benchmark artifact changed after receipt')
-            fingerprints[str(folder / name)] = digest
+            evidence_path = artifact_path(name, folder, root=ROOT)
+            require(sha(evidence_path) == digest, 'Benchmark artifact changed after receipt')
+            fingerprints[repo_relative(evidence_path, root=ROOT)] = digest
         require(instant(receipt['started_utc']) < instant(receipt['finished_utc']), 'Invalid receipt duration')
         receipts.append(receipt)
     require(len({r['host'] for r in receipts}) == 1, 'Benchmarks came from different hosts')
@@ -95,13 +113,13 @@ def check_seals(folder, fingerprints):
     require(bool(markers), 'No completed benchmark checkpoints')
     for marker in markers:
         record = read(marker)
-        fingerprints[str(marker)] = sha(marker)
+        fingerprints[repo_relative(marker, root=ROOT)] = sha(marker)
         require(bool(record['files']), 'Empty checkpoint seal')
         for rel, digest in record['files'].items():
-            path = (marker.parent / rel).resolve()
+            path = artifact_path(rel, marker.parent, root=ROOT)
             require(path.is_relative_to(folder), 'Checkpoint path escapes benchmark')
             require(sha(path) == digest, f'Changed benchmark checkpoint: {path}')
-            fingerprints[str(path)] = digest
+            fingerprints[repo_relative(path, root=ROOT)] = digest
 
 
 def valid_seconds(row):
@@ -118,7 +136,7 @@ def handshake_io_failure(diagnostic):
 
 def repair_outcomes(folder, fingerprints=None):
     """Reject known worker-handshake infrastructure failures, preserve algorithm outcomes."""
-    folder = Path(folder).resolve()
+    folder = repo_path(folder, root=ROOT)
     config = read(folder / 'config.json')
     active = 'identity' in config
     dataset = config['identity']['dataset'] if active else config['dataset']
@@ -132,7 +150,7 @@ def repair_outcomes(folder, fingerprints=None):
             stored = read(paths[0])
             diagnostic = stored if active else stored['repair']
             if fingerprints is not None:
-                fingerprints[str(paths[0])] = sha(paths[0])
+                fingerprints[repo_relative(paths[0], root=ROOT)] = sha(paths[0])
             require(not handshake_io_failure(diagnostic),
                     f'Worker handshake PermissionError is an infrastructure failure, not normal repair cost: {paths[0]}')
             require(diagnostic['status'] in ('repaired', 'partial_target_realization', 'fallback_original')
@@ -247,13 +265,13 @@ def encoder_costs(fingerprints):
         folder = ROOT / 'outputs' / rel
         manifest_path = folder / 'manifest.json'
         item = read(manifest_path)
-        fingerprints[str(manifest_path)] = sha(manifest_path)
+        fingerprints[repo_relative(manifest_path, root=ROOT)] = sha(manifest_path)
         require(item['status'] == 'completed' and item['device'] == 'cuda'
                 and item['fine_tuned'] is False and item['new_label_queries'] == 0, 'Unexpected historical encoder run')
         for part in item['partitions'].values():
-            path = folder / part['file']
+            path = artifact_path(part['file'], folder, root=ROOT)
             require(sha(path) == part['sha256'], 'Changed historical encoder output')
-            fingerprints[str(path)] = part['sha256']
+            fingerprints[repo_relative(path, root=ROOT)] = part['sha256']
         rows.append({'dataset': dataset, 'seconds': valid_seconds(item), 'device': item['device'],
             'gpu': item['runtime']['gpu'], 'cpu_threads': item['runtime']['cpu_threads'],
             'model_id': item['model_id'], 'revision': item['revision'], 'max_length': item['max_length'],
@@ -269,8 +287,8 @@ def encoder_costs(fingerprints):
 
 
 def summarize(active, robustness, output):
-    active = [Path(p).resolve() for p in active]
-    robustness, output = Path(robustness).resolve(), Path(output).resolve()
+    active = [repo_path(p, root=ROOT) for p in active]
+    robustness, output = repo_path(robustness, root=ROOT), repo_path(output, root=ROOT)
     require(len(active) == 2 and len(set([*active, robustness])) == 3, 'Need two A1 datasets and one distinct A2 run')
     fingerprints = {}
     folders = [*active, robustness]
@@ -301,13 +319,13 @@ def summarize(active, robustness, output):
                     'Not the declared fresh IMDb cost grid')
             c, s = robustness_components(rows, config['dataset'], host)
             sources = config['source_sha256']
-            data_path, data_sha = Path(config['data_path']), config['data_sha256']
+            data_path, data_sha = repo_path(config['data_path'], root=ROOT), config['data_sha256']
         require(sha(data_path) == data_sha, 'Benchmark dataset changed')
-        fingerprints[str(data_path)] = data_sha
-        for rel, digest in sources.items():
-            path = ROOT / rel
-            require(sha(path) == digest, 'Benchmark source changed')
-            fingerprints[str(path)] = digest
+        fingerprints[repo_relative(data_path, root=ROOT)] = data_sha
+        verify_source_fingerprints(sources, root=ROOT)
+        for rel in sources:
+            path = repo_path(rel, root=ROOT)
+            fingerprints[repo_relative(path, root=ROOT)] = sha(path)
         for row in c:
             outcome = repairs[(row['policy'], row['seed'], row['budget'])]
             row.update({k: outcome[k] for k in ('repair_status', 'repair_fallback_reason', 'repair_error_type')})
@@ -328,7 +346,7 @@ def summarize(active, robustness, output):
               'repair_outcomes': repair_records, 'handshake_io_failures_accepted': 0,
               'input_hash_checks': len(fingerprints), 'endpoint_totals_computed': False,
               'numeric_thread_limit': 1, 'input_sha256': fingerprints,
-              'output_sha256': {name: sha(output / name) for name in
+              'output_sha256': {repo_relative(output / name, root=ROOT): sha(output / name) for name in
                                 ('cost_components.csv', 'shared_setup.csv', 'encoder_costs.csv')},
               'limitations': ['A1 and A2 acquisition timers cover different work; random permutation construction is unmeasured.',
                               'A1 classifier prediction is test-only; A2 classifier timing includes train predictions.',

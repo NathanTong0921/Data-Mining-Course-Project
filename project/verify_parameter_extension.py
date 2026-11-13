@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path, verify_source_fingerprints
 import statistics
 import numpy as np
 from project import run_parameter_extension as run
@@ -23,15 +24,15 @@ def manual_metrics(truth, predicted):
             'recall_class_0': recall[0], 'recall_class_1': recall[1]}
 
 
-def verify(root, report=None):
-    root = Path(root).resolve()
+def verify(root, report=None, *, write=True):
+    root = repo_path(root)
     spec = run.old.read_json(root / 'protocol_snapshot.json')
     config = run.old.read_json(root / 'config.json')
     require = run.require
     require(run.old.read_json(root / 'status.json')['status'] == 'completed', 'Incomplete A3 run')
     require(config['protocol'] == spec, 'Protocol mismatch')
     run.verify_hashes(config['input_sha256'])
-    run.verify_hashes(config['source_sha256'])
+    verify_source_fingerprints(config['source_sha256'], root=run.ROOT)
     manifests = run.old.read_json(root / 'predictions_manifest.json')
     stored = run.old.read_json(root / 'results.json')
     expected = run.expected_grid(spec)
@@ -40,16 +41,16 @@ def verify(root, report=None):
     require(set(by_key) == expected and len(by_key) == len(stored), 'Duplicate/missing saved scores')
     refs, ids, truth = {}, {}, {}
     for dataset in ('sms', 'agnews', 'imdb'):
-        paths = {k: run.ROOT / v for k, v in spec['sources'][dataset].items()}
+        paths = {k: repo_path(v, root=run.ROOT) for k, v in spec['sources'][dataset].items()}
         ids[dataset] = run.old.read_json(paths['budget'] / 'split.json')['test_ids']
         truth[dataset] = run.old.read_test_truth(paths['data'], ids[dataset])
-        refs[dataset] = {(r['representation'], r['seed'], r['budget'], r['method']): paths['representation'] / r['prediction_file']
+        refs[dataset] = {(r['representation'], r['seed'], r['budget'], r['method']): artifact_path(r['prediction_file'], paths['representation'])
                          for r in run.old.read_json(paths['representation'] / 'predictions_manifest.json') if r['dataset'] == dataset}
     scores, parity_count = {}, 0
     for row in manifests:
         key = run.row_key(row)
         require(key in expected and key not in scores, 'Invalid manifest model')
-        path = root / row['prediction_file']
+        path = artifact_path(row['prediction_file'], root)
         require(run.old.sha(path) == row['prediction_sha256'], 'Changed prediction')
         values = run.old.prediction_values(path, ids[row['dataset']])
         computed = manual_metrics(truth[row['dataset']], values)
@@ -117,7 +118,7 @@ def verify(root, report=None):
                     'Per-C values mismatch')
     copied = 0
     if report:
-        report = Path(report).resolve()
+        report = repo_path(report)
         for name in ('results.csv', 'paired_deltas.csv', 'summary_by_C.csv', 'C_sign_stability.csv',
                      'feature_timings.csv', 'classifier_timings.csv', 'verification.json', 'protocol_snapshot.json'):
             require(run.old.sha(report / name) == run.old.sha(root / name), 'Published table differs')
@@ -127,9 +128,10 @@ def verify(root, report=None):
               'summary_rows': len(summaries), 'stability_rows': len(stability), 'copied_files': copied,
               'input_hash_checks': len(config['input_sha256']), 'current_source_hash_checks': len(config['source_sha256']),
               'verifier_sha256': run.old.sha(__file__), 'verification_scope': 'Saved predictions, metrics, paired summaries, C signs and immutable inputs; no refits.'}
-    run.save_json(root / 'independent_verification.json', result)
-    if report:
-        run.save_json(report / 'independent_verification.json', result)
+    if write:
+        run.save_json(root / 'independent_verification.json', result)
+        if report:
+            run.save_json(report / 'independent_verification.json', result)
     return result
 
 
@@ -137,5 +139,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', required=True, type=Path)
     parser.add_argument('--report', type=Path)
+    parser.add_argument('--read-only', action='store_true', help='Verify without changing historical evidence')
     args = parser.parse_args()
-    print(json.dumps(verify(args.input, args.report)), flush=True)
+    print(json.dumps(verify(args.input, args.report, write=not args.read_only)), flush=True)

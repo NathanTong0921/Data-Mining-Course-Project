@@ -11,13 +11,14 @@ import time
 import pandas as pd
 from project.run_experiments import save_json
 from project.encode_minilm import file_hash
+from project.portable_paths import repo_path, repo_relative, verify_source_fingerprints
 
 PROTOCOL = Path(__file__).with_name('infrastructure_retry_protocol.json')
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    return json.loads(repo_path(path, root=ROOT).read_text(encoding='utf-8-sig'))
 
 
 def eligible_error(diag, worker_log=''):
@@ -36,16 +37,33 @@ def eligible_error(diag, worker_log=''):
 
 
 def reason(cell):
+    cell = repo_path(cell, root=ROOT)
     diag = read(cell/'repair.json')['repair']
     log = cell/'repair_execution/worker/worker.log'
     return eligible_error(diag, log.read_text(encoding='utf-8',errors='replace') if log.exists() else '')
 
 
+def portable_retry(record):
+    """Normalize a copy; historical retry receipts are never rewritten."""
+    result = dict(record)
+    for field in ('original', 'accepted_retry'):
+        if result.get(field):
+            result[field] = repo_relative(result[field], root=ROOT)
+    if 'attempts' in result:
+        result['attempts'] = [{**item, 'path': repo_relative(item['path'], root=ROOT)}
+                              for item in result['attempts']]
+    return result
+
+
 def verify_controls(original, retry, seed, budget):
+    original, retry = repo_path(original, root=ROOT), repo_path(retry, root=ROOT)
     old_config,new_config = read(original/'config.json'),read(retry/'config.json')
-    for field in ('dataset','split_seed','data_sha256','protocol','source_sha256'):
+    for field in ('dataset','split_seed','data_sha256','protocol'):
         if old_config[field] != new_config[field]:
             raise ValueError(f'Retry changed {field}')
+    # Only explicitly registered path migrations may differ between revisions.
+    for config in (old_config, new_config):
+        verify_source_fingerprints(config['source_sha256'], root=ROOT)
     if read(original/'split.json') != read(retry/'split.json'):
         raise ValueError('Retry changed split')
     suffix = Path(f'seed_{seed}/budget_{budget}')
@@ -71,13 +89,13 @@ def main(argv=None):
     parser.add_argument('--input',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args(argv)
-    output=args.output.resolve()
+    output=repo_path(args.output, root=ROOT)
     output.mkdir(parents=True,exist_ok=True)
     protocol=read(PROTOCOL)
     plan_path=output/'retry_plan.json'
     plan=[]
     # No score file is read while deciding eligibility or freezing the retry plan.
-    for config_path in sorted(args.input.resolve().glob('*/config.json')):
+    for config_path in sorted(repo_path(args.input, root=ROOT).glob('*/config.json')):
         original=config_path.parent
         config=read(config_path)
         if read(original/'status.json')['status']!='completed':
@@ -88,16 +106,20 @@ def main(argv=None):
                 error=reason(cell)
                 if error:
                     plan.append({'dataset':config['dataset'],'split_seed':config['split_seed'],
-                        'seed':seed,'budget':budget,'original':str(original), 'error':error,
+                        'seed':seed,'budget':budget,'original':repo_relative(original, root=ROOT), 'error':error,
                         'repair_json_sha256':file_hash(cell/'repair.json'),
                         'paid_prefix_sha256':file_hash(cell/'paid_prefix.json'),
                         'C_selection_sha256':file_hash(cell/'C_selection.json')})
     frozen={'protocol':protocol,'protocol_sha256':file_hash(PROTOCOL),'eligibility_uses_test_scores':False,'cells':plan}
-    if plan_path.exists() and read(plan_path)!=frozen:
-        raise ValueError('Retry eligibility/protocol changed')
-    save_json(plan_path,frozen)
+    if plan_path.exists():
+        previous_plan = read(plan_path)
+        previous_plan['cells'] = [portable_retry(row) for row in previous_plan['cells']]
+        if previous_plan != frozen:
+            raise ValueError('Retry eligibility/protocol changed')
+    else:
+        save_json(plan_path,frozen)
     index_path=output/'retry_index.json'
-    previous=read(index_path)['cells'] if index_path.exists() else []
+    previous=[portable_retry(row) for row in read(index_path)['cells']] if index_path.exists() else []
     index=[]
     env=os.environ.copy()
     env.update(TEMP=str(ROOT/'.test_artifacts'),TMP=str(ROOT/'.test_artifacts'),OMP_NUM_THREADS='1',
@@ -107,7 +129,7 @@ def main(argv=None):
         old=next((r for r in previous if tuple(r[k] for k in ('dataset','split_seed','seed','budget'))==key),None)
         if old:
             if old.get('accepted_retry'):
-                verify_controls(Path(cell['original']),Path(old['accepted_retry']),cell['seed'],cell['budget'])
+                verify_controls(repo_path(cell['original'], root=ROOT),repo_path(old['accepted_retry'], root=ROOT),cell['seed'],cell['budget'])
                 index.append(old)
                 continue
             raise ValueError('Previous unresolved/incomplete retry requires inspection; will not silently exceed attempt limit')
@@ -121,23 +143,23 @@ def main(argv=None):
             command=[sys.executable,'-X','utf8','-m','project.run_robustness_extension',
                 '--dataset',cell['dataset'],'--split-seed',str(cell['split_seed']),
                 '--seeds',str(cell['seed']),'--budgets',str(cell['budget']),
-                '--data',read(Path(cell['original'])/'config.json')['data_path'],
-                '--force-fresh','--output',str(run)]
+                '--data',repo_relative(read(repo_path(cell['original'], root=ROOT)/'config.json')['data_path'], root=ROOT),
+                '--force-fresh','--output',repo_relative(run, root=ROOT)]
             started=time.perf_counter()
             log_path=output/f'{name}.log'
             with log_path.open('w',encoding='utf-8') as log:
                 process=subprocess.run(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
-            attempt_record={'attempt':attempt,'path':str(run),'whole_attempt_wall_seconds':time.perf_counter()-started,
+            attempt_record={'attempt':attempt,'path':repo_relative(run, root=ROOT),'whole_attempt_wall_seconds':time.perf_counter()-started,
                 'exit_code':process.returncode,'log_sha256':file_hash(log_path)}
             record['attempts'].append(attempt_record)
             if process.returncode:
                 save_json(index_path,{'status':'unresolved','protocol':protocol,'cells':index})
                 raise RuntimeError(f'Retry process failed before completed results: {run}')
-            controls=verify_controls(Path(cell['original']),run,cell['seed'],cell['budget'])
+            controls=verify_controls(repo_path(cell['original'], root=ROOT),run,cell['seed'],cell['budget'])
             error=reason(run/f'seed_{cell["seed"]}/budget_{cell["budget"]}')
             attempt_record.update(controls=controls,eligible_io_failure=error)
             if not error:
-                record['accepted_retry']=str(run)
+                record['accepted_retry']=repo_relative(run, root=ROOT)
                 record['controls']=controls
                 break
         status='completed' if all(r['accepted_retry'] for r in index) else 'unresolved'
@@ -145,7 +167,7 @@ def main(argv=None):
         if not record['accepted_retry']:
             raise RuntimeError('Both prespecified retries failed with handshake I/O errors')
     save_json(index_path,{'status':'completed','protocol':protocol,'cells':index})
-    print(json.dumps({'status':'completed','retried_cells':len(index),'index':str(index_path)}))
+    print(json.dumps({'status':'completed','retried_cells':len(index),'index':repo_relative(index_path, root=ROOT)}))
 
 
 if __name__=='__main__':

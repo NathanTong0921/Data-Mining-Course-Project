@@ -1,5 +1,6 @@
 """Run the unchanged v2 budget experiment on a second grouped split."""
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 from datetime import datetime, timezone
@@ -47,7 +48,7 @@ def check_reference(root, dataset, manifest):
         raise ValueError("Reference is not a completed original v2 grid for these author data")
     paths = [v2.ROOT / path for path in v2.SOURCE_FILES] + sorted((v2.ROOT / "rulecleaner_src").glob("*.py"))
     hashes = {p.relative_to(v2.ROOT).as_posix(): v2.file_sha256(p) for p in paths}
-    if config["source_sha256"] != hashes:
+    if not all(source_compatible(p, h) for p, h in config["source_sha256"].items()):
         raise ValueError("Budget implementation differs from the original v2 run")
     hashes["project/run_split_budget.py"] = v2.file_sha256(Path(__file__))
     return config["data"], hashes
@@ -72,7 +73,7 @@ def main(argv=None):
     for name in ("data", "reference", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args(argv)
-    args.data, args.reference, args.output = (p.resolve() for p in (args.data, args.reference, args.output))
+    args.data, args.reference, args.output = (repo_path(p) for p in (args.data, args.reference, args.output))
     if args.output.is_relative_to(args.reference):
         raise ValueError("New run must be outside the original reference")
     args.budgets, args.seeds = BUDGETS.copy(), SEEDS.copy()
@@ -97,7 +98,7 @@ def main(argv=None):
         config = {"protocol_version": VERSION, "mode": "budget", "arguments": vars(args),
                   "data": info, "data_manifest": manifest, "protocol": protocol,
                   "environment": environment, "source_sha256": sources, "runtime_overrides": SETTINGS,
-                  "reference_path": str(args.reference), "reference_sha256": reference_hashes,
+                  "reference_path": repo_relative(args.reference), "reference_sha256": reference_hashes,
                   "development_label_queries": 0, "started_utc": datetime.now(timezone.utc).isoformat(),
                   "development_note": "Grouped re-split of the same corpus. Fresh query orders, weak labels, repairs and paid-only CV."}
         save_json(args.output / "config.json", config)

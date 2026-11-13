@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 from pathlib import Path
+from project.portable_paths import repo_path
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -108,6 +109,11 @@ def main(argv=None):
     parser.add_argument('--parameters',type=Path)
     parser.add_argument('--output',required=True,type=Path)
     args=parser.parse_args(argv)
+    args.output = repo_path(args.output)
+    args.active = [repo_path(p) for p in args.active]
+    args.robustness = [repo_path(p) for p in args.robustness]
+    if args.parameters:
+        args.parameters = repo_path(args.parameters)
     args.output.mkdir(parents=True,exist_ok=True)
     if args.active: active(args.active,args.output)
     if args.robustness: robustness(args.robustness,args.output)

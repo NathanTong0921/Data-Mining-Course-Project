@@ -1,5 +1,6 @@
 """Verify a completed TF-IDF / MiniLM replay, then compare matched budgets."""
 from __future__ import annotations
+from project.portable_paths import repo_path, artifact_path
 
 import argparse
 import csv
@@ -105,8 +106,8 @@ def validate(root):
     indexed = index_grid(read_json(root / "results.json"))
     seen_paths = set()
     for dataset in DATASETS:
-        source = Path(config["source_paths"][dataset])
-        data = Path(config["data_paths"][dataset])
+        source = repo_path(config["source_paths"][dataset])
+        data = repo_path(config["data_paths"][dataset])
         base = validate_baseline(source)
         require(base["dataset"] == dataset, "Source dataset mismatch")
         require(sha256(data) == base["config"]["data_manifest"]["content"]["csv_sha256"],
@@ -128,7 +129,7 @@ def validate(root):
                 for field in ("C", "n_gold", "n_weak", "weight_gold", "weight_weak",
                               "source_class_counts_and_weights"):
                     require(row[field] == base_row[field], f"{rep} differs from v2 for {field}: {folder}/{method}")
-                path = (root / row["prediction_file"]).resolve()
+                path = artifact_path(row["prediction_file"], root)
                 expected = root / dataset / rep / folder.relative_to(source) / file
                 require(path == expected and path.is_relative_to(root) and path not in seen_paths,
                         f"Ambiguous prediction path {path}")
@@ -224,7 +225,7 @@ def report(indexed, summaries):
 
 
 def summarize(source, destination):
-    root, output = Path(source).resolve(), Path(destination).resolve()
+    root, output = repo_path(source), repo_path(destination)
     require(not output.is_relative_to(root), "Report must be outside the immutable input run")
     if output.exists():
         raise FileExistsError(f"Choose a new report folder: {output}")

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path, source_compatible
 import shutil
 import statistics
 import time
@@ -33,11 +34,11 @@ VERSION = '2026-11-02-repair-C-sensitivity-v1'
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    return json.loads(repo_path(path).read_text(encoding='utf-8'))
 
 
 def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(repo_path(path).read_bytes()).hexdigest()
 
 
 def utc():
@@ -46,7 +47,7 @@ def utc():
 
 def write_csv(path, rows):
     fields = list(dict.fromkeys(key for row in rows for key in row))
-    with Path(path).open('w', encoding='utf-8', newline='') as handle:
+    with repo_path(path).open('w', encoding='utf-8', newline='') as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows({key: json.dumps(value, ensure_ascii=False) if isinstance(value, (list, dict))
@@ -68,6 +69,7 @@ def load_protocol():
 
 def load_feature_frames(data_path, config, split):
     """Both reads exclude the CSV truth column; existing helper verifies hashes."""
+    data_path = repo_path(data_path)
     train = load_text_only(data_path, config, split)
     raw = pd.read_csv(data_path, usecols=['id', 'text'], dtype={'id': str, 'text': str})
     raw['text'] = raw.text.map(clean_text)
@@ -78,7 +80,7 @@ def load_feature_frames(data_path, config, split):
 
 def prepare_dataset(dataset, source, data_path, protocol):
     """Validate completed source, then expose only text, weak labels and paid prefixes."""
-    source, data_path = Path(source).resolve(), Path(data_path).resolve()
+    source, data_path = repo_path(source), repo_path(data_path)
     checked = validate_run(source, protocol['budgets'], protocol['seeds'])
     config = checked['config']
     require(checked['dataset'] == dataset, 'Source dataset differs from CLI argument')
@@ -88,7 +90,7 @@ def prepare_dataset(dataset, source, data_path, protocol):
     expected_source = config.get('source_sha256', {})
     require(bool(expected_source), 'Missing source fingerprints')
     for relative, digest in expected_source.items():
-        require(sha(ROOT / relative) == digest, f'Source implementation changed: {relative}')
+        require(source_compatible(relative, digest, root=ROOT), f'Source implementation changed: {relative}')
     require(config['runtime_overrides'] == {
         'solver_profile': 'author', 'solver_seconds': 600, 'startup_seconds': 60,
         'repair_seconds': 600, 'label_model_epochs': 500}, 'Unsupported source overrides')
@@ -96,10 +98,10 @@ def prepare_dataset(dataset, source, data_path, protocol):
     require(manifest['content'] == config['data_manifest']['content'], 'Author manifest changed')
     split = read_json(source / 'split.json')
     train, test = load_feature_frames(data_path, config, split)
-    files = {str(source / relative): digest for relative, digest in checked['input_sha256'].items()}
-    for path in (data_path, Path(manifest['path']), source / 'train_baseline_labels.npz',
+    files = {repo_relative(artifact_path(relative, source)): digest for relative, digest in checked['input_sha256'].items()}
+    for path in (data_path, repo_path(manifest['path']), source / 'train_baseline_labels.npz',
                  source / 'Weak_test_predictions.csv'):
-        files[str(path)] = sha(path)
+        files[repo_relative(path)] = sha(path)
     original, shape = cache_labels(source / 'train_baseline_labels.npz', train.id.tolist(), with_ids=True)
     cells = {}
     for seed in protocol['seeds']:
@@ -108,7 +110,7 @@ def prepare_dataset(dataset, source, data_path, protocol):
         order = read_json(order_path)['ids']
         validate_saved_query_prefix(order, train.id.tolist(), max(protocol['budgets']), seed)
         for path in (order_path, ledger_path):
-            files[str(path)] = sha(path)
+            files[repo_relative(path)] = sha(path)
         for budget in protocol['budgets']:
             folder = seed_dir / f'budget_{budget}'
             paid = read_paid_prefix(ledger_path, budget, train.id.tolist(), expected_order=order[:budget])
@@ -119,7 +121,7 @@ def prepare_dataset(dataset, source, data_path, protocol):
             require(selection['paid_ids'] == order[:budget], 'CV paid prefix differs')
             for path in [cache_path] + [folder / f'{method.replace("+", "_")}_test_predictions.csv'
                                         for method in METHODS]:
-                files[str(path)] = sha(path)
+                files[repo_relative(path)] = sha(path)
             cells[(seed, budget)] = {'paid': paid, 'repaired': repaired,
                 'source_selected_C': selection['selected_C'], 'source_C_selection_status': selection['status'],
                 'repair_status': read_json(folder / 'repair.json')['repair']['status']}
@@ -174,7 +176,7 @@ def fit_all(prepared, protocol, output):
                     'source_selected_C': 1000 if cell is None else cell['source_selected_C'],
                     'source_C_selection_status': None if cell is None else cell['source_C_selection_status'],
                     'repair_status': cell['repair_status'] if method == 'Repair+Gold' else None,
-                    'prediction_file': prediction_path.relative_to(output).as_posix(),
+                    'prediction_file': repo_relative(prediction_path),
                     'prediction_sha256': sha(prediction_path), 'prediction_saved_utc': utc()})
             print(f'{dataset} fixed C={c_value}: fitted {len(jobs)} models; no new labels', flush=True)
     require(len(pending) == protocol['model_rows'], 'Incomplete model grid')
@@ -183,6 +185,7 @@ def fit_all(prepared, protocol, output):
 
 
 def prediction_values(path, test_ids):
+    path = repo_path(path)
     frame = pd.read_csv(path, dtype={'id': str})
     require(frame.columns.tolist() == ['id', 'prediction'] and frame.id.tolist() == test_ids,
             f'Prediction IDs/schema differ: {path}')
@@ -201,7 +204,7 @@ def verify_parity(pending, prepared, output):
             item['source'] / f"seed_{row['seed']}" / f"budget_{row['budget']}")
         source_path = folder / f"{row['method'].replace('+', '_')}_test_predictions.csv"
         old = prediction_values(source_path, item['split']['test_ids'])
-        new = prediction_values(output / row['prediction_file'], item['split']['test_ids'])
+        new = prediction_values(artifact_path(row['prediction_file'], output), item['split']['test_ids'])
         require(np.array_equal(old, new), f'V2 prediction parity failed: {row["prediction_file"]}')
         checks.append({key: row[key] for key in ('dataset', 'seed', 'budget', 'method', 'C')})
     expected = sum(1 + len(item['cells']) * len(METHODS) for item in prepared.values())
@@ -214,7 +217,7 @@ def read_test_truth(data_path, test_ids):
     """Evaluation-only: parse labels for test IDs, never return training truth."""
     needed, found = set(test_ids), {}
     require(len(needed) == len(test_ids), 'Duplicate test IDs')
-    with Path(data_path).open(encoding='utf-8-sig', newline='') as handle:
+    with repo_path(data_path).open(encoding='utf-8-sig', newline='') as handle:
         for row in csv.DictReader(handle):
             if row['id'] in needed:
                 require(row['id'] not in found and row['label'] in ('0', '1'), 'Invalid test truth')
@@ -226,7 +229,7 @@ def read_test_truth(data_path, test_ids):
 def evaluate(pending, prepared, protocol, output):
     require(len(pending) == protocol['model_rows'], 'Evaluation before complete fits')
     for row in pending:
-        require(sha(output / row['prediction_file']) == row['prediction_sha256'], 'Prediction changed before evaluation')
+        require(sha(artifact_path(row['prediction_file'], output)) == row['prediction_sha256'], 'Prediction changed before evaluation')
     save_json(output / 'evaluation_boundary.json', {'all_requested_fits_completed': True,
         'fitted_method_count': len(pending), 'new_label_queries': 0,
         'test_labels_used_for_selection_or_tuning': False, 'evaluation_started_utc': utc(),
@@ -235,7 +238,7 @@ def evaluate(pending, prepared, protocol, output):
              for dataset, item in prepared.items()}
     rows = []
     for row in pending:
-        prediction = prediction_values(output / row['prediction_file'], prepared[row['dataset']]['split']['test_ids'])
+        prediction = prediction_values(artifact_path(row['prediction_file'], output), prepared[row['dataset']]['split']['test_ids'])
         rows.append({**row, **classification_metrics(truth[row['dataset']], prediction, row['dataset']),
                      'test_prediction_positive_rate': float(np.mean(prediction == 1))})
     return rows
@@ -309,7 +312,7 @@ def parser():
 
 def main(argv=None):
     args = parser().parse_args(argv)
-    output = args.output.resolve()
+    output = repo_path(args.output)
     if output.exists() and any(output.iterdir()):
         raise FileExistsError('Use a new/empty output directory; existing evidence is preserved')
     protocol = load_protocol()
@@ -325,7 +328,7 @@ def main(argv=None):
         sources = {relative: sha(ROOT / relative) for relative in prepared['sms']['config']['source_sha256']}
         for path in (Path(__file__), PROTOCOL_PATH, ROOT / 'project/summarize_budget_v2.py'):
             sources[path.relative_to(ROOT).as_posix()] = sha(path)
-        config = {'protocol': protocol, 'protocol_version': VERSION, 'arguments': vars(args),
+        config = {'protocol': protocol, 'protocol_version': VERSION, 'arguments': {k: repo_relative(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
             'source_sha256': sources, 'input_sha256': paths, 'environment': environment_record(),
             'new_label_queries': 0, 'rule_refits': 0, 'label_model_refits': 0, 'started_utc': utc()}
         save_json(output / 'config.json', config)

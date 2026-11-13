@@ -1,0 +1,45 @@
+{
+  "version": "2026-11-10-imdb-parity-v1",
+  "purpose": "Complete IMDb counterparts of the formal experiments already run on SMS or AG News; retain historical evidence unchanged.",
+  "evaluation_status": "Exploratory development extension after earlier holdout outcomes were inspected; not a new untouched final test.",
+  "dataset": "imdb",
+  "original_split_seed": 20261012,
+  "query_seeds": [1, 2, 3, 4, 5],
+  "budgets": [20, 50, 100, 150],
+  "sampling": {
+    "representation": "tfidf",
+    "main_policies": ["random", "disagreement_diversity", "direct_uncertainty", "predicted_stratified"],
+    "oracle_policies": ["oracle_true_stratified", "oracle_paper_feedback"],
+    "cold_start": 20,
+    "batch_size": 10,
+    "random_reference": "Reuse verified original-split A2 five-seed predictions and query ledgers; reuse is not a new independent repeat.",
+    "oracles": "Separate feedback-count diagnostics with explicit inspected-training-label counts; never count as matched query-budget methods."
+  },
+  "mechanism": {
+    "arms": ["original", "old_only", "new_only", "full"],
+    "weightings": ["class_balanced", "uniform_weak"],
+    "representation": "tfidf",
+    "fits": 160,
+    "limits": "Use cached weak labels and queried gold only. Label flips are not known corrections; no hidden training-gold diagnostic. Historical SMS/AG counterpart used three seeds, new IMDb uses five as requested."
+  },
+  "parameter_sensitivity": {
+    "representations": ["tfidf", "minilm"],
+    "C_values": [100, 1000, 10000],
+    "paid_fits": 360,
+    "zero_query_fits": 6,
+    "limits": "All fixed C values reported. No test-based best-C selection, new queries, new repairs or new encoding."
+  },
+  "full_gold_reference": {
+    "split_seeds": [20261012, 20261104],
+    "representations": ["tfidf", "minilm"],
+    "C_values": [100, 1000, 10000],
+    "fits": 12,
+    "limits": "Deterministic fully supervised references have no query seed; do not fabricate five repeats or include them in low-budget rankings."
+  },
+  "efficiency_and_cost": {
+    "budget_area": "Per-seed trapezoidal macro-F1 area over 20..150 divided by 130; main policies and privileged controls remain separate.",
+    "serial_cost": "Fresh IMDb active-runner random, disagreement_diversity and direct_uncertainty, seed 1, budgets 50 and 150, numeric threads 1. Run after other experiment jobs stop, preserving the same descriptive scope as SMS/AG cost baselines."
+  },
+  "reporting": "Persist each seed's predictions, queried IDs, scores and paired differences. Display five-seed means for new stochastic comparisons; save SD and all individual seeds separately. Preserve failures and partial repairs.",
+  "excluded": ["Repeated debug/pilot runs", "B1 hidden-training-gold quality diagnosis", "B3 repair-constraint redesign", "B4 selection component redesign", "Repair budgets above 150", "Automatic git push"]
+}

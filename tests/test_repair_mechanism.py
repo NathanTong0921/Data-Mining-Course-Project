@@ -1,6 +1,7 @@
 """Hard-label arms, source weights, gold isolation and factorial replay checks."""
 import copy
 from pathlib import Path
+from project.portable_paths import artifact_path
 import shutil
 import tempfile
 import unittest
@@ -160,7 +161,7 @@ class MechanismTests(unittest.TestCase):
             pending = mechanism.fit_all(prepared, protocol, output)
         self.assertEqual(len(pending), 32)
         for row in pending:
-            path = output / row['targets_file']
+            path = artifact_path(row['targets_file'], output)
             with np.load(path, allow_pickle=False) as saved:
                 self.assertEqual(saved['is_gold'].sum(), row['budget'])
                 self.assertEqual(len(saved['ids']), len(set(saved['ids'].tolist())))
@@ -169,7 +170,7 @@ class MechanismTests(unittest.TestCase):
                 folder = prepared[row['dataset']]['source'] / f"seed_{row['seed']}" / f"budget_{row['budget']}"
                 folder.mkdir(parents=True, exist_ok=True)
                 name = 'Weak_Gold' if row['arm'] == 'original' else 'Repair_Gold'
-                shutil.copyfile(output / row['prediction_file'], folder / f'{name}_test_predictions.csv')
+                shutil.copyfile(artifact_path(row['prediction_file'], output), folder / f'{name}_test_predictions.csv')
         self.assertEqual(len(mechanism.verify_parity(pending, prepared, protocol, output)), 8)
         real_truth = mechanism.common.read_test_truth
         def checked_truth(*args):

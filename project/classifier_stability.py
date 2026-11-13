@@ -12,6 +12,7 @@ import json
 import time
 import warnings
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path
 
 import numpy as np
 import pandas as pd
@@ -35,15 +36,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(repo_path(path).read_bytes()).hexdigest()
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(repo_path(path).read_text(encoding="utf-8"))
 
 
 def load_text_only(path: Path, source_config: dict, saved_split: dict):
     """Recover the original training order without parsing any truth column."""
+    path = repo_path(path)
     if sha256(path) != source_config["data"]["source_sha256"]:
         raise ValueError("Data file checksum differs from the completed source run")
     raw = pd.read_csv(path, usecols=["id", "text"], dtype={"id": str, "text": str})
@@ -85,7 +87,7 @@ def read_paid_prefix(path: Path, budget: int, train_ids, expected_order=None):
     if len(positions) != len(train_ids):
         raise ValueError("Duplicate training IDs")
     entries, seen = [], set()
-    with Path(path).open(encoding="utf-8") as handle:
+    with repo_path(path).open(encoding="utf-8") as handle:
         for index in range(budget):
             line = handle.readline()
             if not line:
@@ -323,12 +325,13 @@ def main(argv=None):
     parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
-    repo_root = args.repo_root.resolve()
-    args.source_root = args.source_root.resolve() if args.source_root else repo_root / "outputs"
-    args.data_root = args.data_root.resolve() if args.data_root else repo_root / "data"
-    output = args.output.resolve() if args.output else repo_root / "outputs/stability_20261020/classifier"
+    repo_root = repo_path(args.repo_root)
+    args.source_root = repo_path(args.source_root, root=repo_root) if args.source_root else repo_root / "outputs"
+    args.data_root = repo_path(args.data_root, root=repo_root) if args.data_root else repo_root / "data"
+    output = repo_path(args.output, root=repo_root) if args.output else repo_root / "outputs/stability_20261020/classifier"
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite diagnostic output: {output}")
+    args.protocol = repo_path(args.protocol, root=repo_root)
     protocol = read_json(args.protocol)
     for key, expected in (("C_candidates", list(CANDIDATES)), ("seeds", list(SEEDS)),
                           ("budgets", list(BUDGETS)), ("datasets", list(DATASETS))):
@@ -348,7 +351,7 @@ def main(argv=None):
 
 def run_diagnostics(args, output, protocol):
     started = time.perf_counter()
-    input_paths = [args.protocol.resolve(), Path(__file__).resolve(),
+    input_paths = [repo_path(args.protocol), Path(__file__).resolve(),
                    Path(__file__).with_name("run_experiments.py").resolve(),
                    Path(__file__).with_name("replay_class_balanced.py").resolve()]
     save_json(output / "status.json", {"status": "running"})
@@ -408,7 +411,7 @@ def run_diagnostics(args, output, protocol):
                   "classifier_status", "coefficient_l2_norm", "training_pool_positive_prediction_fraction", "target_positive_fraction",
                   "weighted_target_positive_mass", "classifier_iterations", "repair_status")}
                   for row in all_anchors]).to_csv(output / "training_anchors.csv", index=False)
-    save_json(output / "input_sha256.json", {str(path.resolve()): sha256(path) for path in input_paths})
+    save_json(output / "input_sha256.json", {repo_relative(path, root=args.repo_root): sha256(path) for path in input_paths})
     if len(all_anchors) != 24 or len(all_selections) != 24:
         raise RuntimeError("Incomplete stability diagnostic grid")
     save_json(output / "status.json", {"status": "completed", "training_anchor_rows": len(all_anchors),

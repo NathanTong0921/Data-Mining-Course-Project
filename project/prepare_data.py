@@ -21,6 +21,7 @@ import tempfile
 import urllib.request
 import uuid
 import zlib
+from project.portable_paths import repo_path, repo_relative
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -203,7 +204,7 @@ def prepare_author(dataset: str, author_file: Path | None = None) -> dict:
     spec = AUTHOR_DATASETS[dataset]
     data_dir = ROOT / "data"
     cached = data_dir / "raw" / "rulecleaner_zenodo_15589178" / Path(spec["member"]).name
-    source = Path(author_file) if author_file is not None else cached
+    source = repo_path(author_file, root=ROOT) if author_file is not None else cached
     payload = source.read_bytes() if source.exists() else None
     if payload is None:
         if author_file is not None:
@@ -251,7 +252,7 @@ def prepare_author(dataset: str, author_file: Path | None = None) -> dict:
     if not cached.exists() or cached.read_bytes() != payload:
         atomic_write(cached, payload)
     backup = install_prepared(data_dir, dataset, prepared, manifest)
-    return {**manifest, "backup_created": str(backup) if backup else None}
+    return {**manifest, "backup_created": repo_relative(backup, root=ROOT) if backup else None}
 
 
 def prepare_sms(author_file: Path | None = None) -> dict:

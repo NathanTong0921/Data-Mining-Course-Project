@@ -22,6 +22,7 @@ from project.adapter import apply_rules, build_rules
 from project.budget_repair import repair_in_worker
 from project.classifier_stability import read_paid_prefix, select_c_from_paid_gold
 from project.query_selection import FrozenRuleSelector
+from project.portable_paths import repo_path
 from project.run_budget_v2 import (
     SOURCE_FILES as BASE_SOURCE_FILES, PROTOCOL_PATH as BASE_PROTOCOL_PATH,
     load_protocol as load_base_protocol, file_sha256, train_predict_balanced,
@@ -310,7 +311,7 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     normalize_request(args)
-    args.data, args.output = args.data.resolve(), args.output.resolve()
+    args.data, args.output = repo_path(args.data), repo_path(args.output)
     if args.output.exists() and any(args.output.iterdir()):
         raise FileExistsError("Use a new/empty output directory; prior artifacts and ledgers are preserved")
     selection, base = load_protocol()

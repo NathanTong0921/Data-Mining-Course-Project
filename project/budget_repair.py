@@ -22,6 +22,7 @@ import pandas as pd
 from project.adapter import (_UPSTREAM_LOCK, _clear_feedback, _matrix_requirement_summary,
                              _solve, apply_rules, build_rules, tree_node_count)
 from project.repair_worker import atomic_json, atomic_pickle, supervise, tree_fingerprint
+from project.portable_paths import repo_path, repo_relative
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,7 +128,7 @@ Every call starts from the original rule set, including cumulative budgets.
     originals = build_rules(dataset)
     for rule in originals:
         _clear_feedback(rule)
-    output = Path(output).resolve()
+    output = repo_path(output)
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Refusing to overwrite repair artifacts: {output}")
     output.mkdir(parents=True, exist_ok=True)
@@ -205,11 +206,11 @@ Every call starts from the original rule set, including cumulative budgets.
                 "source_sha256": {name: file_sha256(ROOT / "project" / name)
                                   for name in ("adapter.py", "budget_repair.py", "repair_worker.py")}}
     atomic_json(output / "manifest.json", manifest)
-    info["manifest"] = str(output / "manifest.json")
+    info["manifest"] = repo_relative(output / "manifest.json")
     info["artifact_sha256"] = manifest["artifact_sha256"]
     worker_dir = output / "worker"
     command = [sys.executable, "-X", "utf8", "-m", "project.repair_worker",
-               "--payload", str(payload_path), "--output", str(worker_dir)]
+               "--payload", repo_relative(payload_path), "--output", repo_relative(worker_dir)]
     env = os.environ.copy()
     env.update(PYTHONUTF8="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     repair_started = time.perf_counter()

@@ -73,7 +73,7 @@ class AuthorDataTests(unittest.TestCase):
             with patch.object(preparation, "ROOT", root), patch.dict(
                     preparation.AUTHOR_DATASETS, {"agnews": self.spec(payload)}):
                 result = preparation.prepare_author("agnews", source)
-                backup = Path(result["backup_created"])
+                backup = root / result["backup_created"]
                 self.assertEqual((backup / "agnews.csv").read_bytes(), old_data)
                 self.assertEqual((backup / "agnews_manifest.json").read_bytes(), old_manifest)
                 self.assertEqual(preparation.prepare_author("agnews")["backup_created"], None)

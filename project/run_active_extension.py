@@ -29,6 +29,7 @@ from project.query_selection import FrozenRuleSelector
 from project.run_experiments import (classification_metrics, environment_record,
     feature_frame, load_data, partition_indices, random_order, save_json)
 from project.run_snorkel_holdout import hard_labels
+from project.portable_paths import repo_path, repo_relative, verify_source_fingerprints
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = Path(__file__).with_name('active_extension_protocol.json')
@@ -52,6 +53,33 @@ def value_sha(value):
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def validate_resume_identity(output, recorded, current):
+    """Keep old evidence immutable; authorize only registered path-only edits."""
+    old_fields = {k: v for k, v in recorded.items() if k != 'source_sha256'}
+    new_fields = {k: v for k, v in current.items() if k != 'source_sha256'}
+    for fields in (old_fields, new_fields):
+        if 'data_file' in fields:
+            fields['data_file'] = repo_relative(fields['data_file'])
+    require(old_fields == new_fields, 'Resume input/config changed')
+    old_sources = recorded['source_sha256']
+    added = set(current['source_sha256']) - set(old_sources)
+    require(set(old_sources) <= set(current['source_sha256']) and added <= {'project/portable_paths.py'},
+            'Resume source dependency set changed')
+    verify_source_fingerprints(old_sources, root=ROOT)
+    migrated = {name: {'recorded_sha256': digest, 'current_sha256': current['source_sha256'][name]}
+                for name, digest in old_sources.items() if digest != current['source_sha256'][name]}
+    if migrated or added:
+        receipt = {'kind': 'registered_path_only_source_migration', 'source_changes': migrated,
+                   'added_path_dependencies': {name: current['source_sha256'][name] for name in sorted(added)},
+                   'original_identity_sha256': value_sha(recorded), 'current_identity_sha256': value_sha(current),
+                   'original_identity_preserved': True, 'model_protocol_changed': False}
+        path = output / 'source_migrations' / (value_sha(receipt) + '.json')
+        if path.exists():
+            require(read(path) == receipt, 'Source migration receipt changed')
+        else:
+            save_json(path, receipt)
 
 
 class Timer:
@@ -303,14 +331,14 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = base.validate_data_manifest(args.data, args.dataset)
     sources = sorted(set(base.SOURCE_FILES) | {'project/run_active_extension.py','project/active_extension_protocol.json',
-        'project/query_selection.py','project/run_snorkel_holdout.py'})
+        'project/query_selection.py','project/run_snorkel_holdout.py','project/portable_paths.py'})
     sources += [p.relative_to(ROOT).as_posix() for p in (ROOT/'rulecleaner_src').glob('*.py')]
     identity = {'dataset':args.dataset,'data_sha256':sha(args.data),'protocol_sha256':sha(PROTOCOL),
                 'source_sha256':{p:sha(ROOT/p) for p in sources}, 'budgets':args.budgets,'policies':args.policies}
     config_path = args.output/'config.json'
     if config_path.exists():
         require(args.resume, 'Existing run requires --resume')
-        require(read(config_path)['identity']==identity, 'Resume source/input/config changed')
+        validate_resume_identity(args.output, read(config_path)['identity'], identity)
     else:
         save_json(config_path, {'identity':identity,'protocol':protocol,'base_protocol':base_protocol,
             'data_manifest':manifest,'environment':environment_record(),'cpu_threads':1,'machine_exclusive':False})
@@ -492,7 +520,7 @@ def main(argv=None):
             'Use full grid, technical prefixes, or prespecified 50/150 cost replay; all acquisitions keep batch size 10')
     require(len(set(args.seeds))==len(args.seeds) and set(args.seeds)<=set(range(1,6)),'Unexpected query seeds')
     require(len(set(args.policies))==len(args.policies),'Repeated policy')
-    args.output,args.data=args.output.resolve(),args.data.resolve()
+    args.output,args.data=repo_path(args.output),repo_path(args.data)
     for name in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS'):
         os.environ[name]='1'
     import torch

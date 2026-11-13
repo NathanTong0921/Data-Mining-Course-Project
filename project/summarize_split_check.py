@@ -1,5 +1,6 @@
 """Score saved predictions from two grouped splits; pair methods only within a split."""
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 from collections import Counter
@@ -47,7 +48,7 @@ def validate_new(fresh, new_rep, old_sources, data, original_encoder):
     rows, split_info, frozen_inputs = [], {}, {}
     for d in rep.DATASETS:
         root, previous = fresh[d], old_sources[d]
-        require(Path(cfg["source_paths"][d]).resolve() == root, "MiniLM replay points to a different run")
+        require(repo_path(cfg["source_paths"][d]) == root, "MiniLM replay points to a different run")
         base_cfg, base_status = read_json(root / "config.json"), read_json(root / "status.json")
         before, split = (read_json(p / "split.json") for p in (previous, root))
         protocol = read_json(previous / "protocol_snapshot.json")
@@ -56,7 +57,7 @@ def validate_new(fresh, new_rep, old_sources, data, original_encoder):
         require(base_status["status"] == "completed" and base_status["result_rows"] == 37
                 and base_status["split_seed"] == NEW_SEED and len(base_status["repair_statuses"]) == 12
                 and protocol == read_json(root / "protocol_snapshot.json") == base_cfg["protocol"]
-                and Path(base_cfg["reference_path"]).resolve() == previous
+                and repo_path(base_cfg["reference_path"]) == previous
                 and before["split_seed"] == OLD_SEED and split["split_seed"] == NEW_SEED,
                 f"Wrong fresh or reference split in {d}")
         require(sha256(data[d]) == base_cfg["data_manifest"]["content"]["csv_sha256"]
@@ -109,7 +110,7 @@ def score_partition(indexed, source, feature_run, split_seed, d, data):
             path = source / folder / name
         else:
             path = feature_run / d / representation / folder / name
-            require((feature_run / row["prediction_file"]).resolve() == path and
+            require(artifact_path(row["prediction_file"], feature_run) == path and
                     row["prediction_sha256"] == sha256(path), f"Unexpected prediction file at {path}")
         if split_seed == NEW_SEED:
             # The three budgeted methods use exactly the same paid training IDs and C.
@@ -255,11 +256,11 @@ def main(argv=None):
     for name in ("original", "sms-input", "agnews-input", "minilm-input", "sms-data", "agnews-data", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args(argv)
-    original, mini, out = (path.resolve() for path in (args.original, args.minilm_input, args.output))
-    fresh = {d: getattr(args, d + "_input").resolve() for d in rep.DATASETS}
-    data = {d: getattr(args, d + "_data").resolve() for d in rep.DATASETS}
+    original, mini, out = (repo_path(path) for path in (args.original, args.minilm_input, args.output))
+    fresh = {d: repo_path(getattr(args, d + "_input")) for d in rep.DATASETS}
+    data = {d: repo_path(getattr(args, d + "_data")) for d in rep.DATASETS}
     old_cfg = read_json(original / "config.json")
-    old_sources = {d: Path(old_cfg["source_paths"][d]).resolve() for d in rep.DATASETS}
+    old_sources = {d: repo_path(old_cfg["source_paths"][d]) for d in rep.DATASETS}
     require(all(not out.is_relative_to(root) for root in (original, mini, *fresh.values(), *old_sources.values())),
             "Report cannot be written inside a source run")
     if out.exists():

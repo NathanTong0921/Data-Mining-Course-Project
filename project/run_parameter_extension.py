@@ -9,6 +9,7 @@ import argparse
 from contextlib import contextmanager
 import json
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path
 import platform
 import statistics
 import time
@@ -52,7 +53,7 @@ def verify_hashes(fingerprints):
 
 def prepare(spec, dataset, fingerprints):
     """Expose only text, frozen weak labels and paid-prefix labels to training."""
-    paths = {k: ROOT / v for k, v in spec['sources'][dataset].items()}
+    paths = {k: repo_path(v, root=ROOT) for k, v in spec['sources'][dataset].items()}
     source, data, reference = paths['budget'], paths['data'], paths['representation']
     checked = validate_run(source, [20, 50, 100, 150], [1, 2, 3])
     config = checked['config']
@@ -68,28 +69,28 @@ def prepare(spec, dataset, fingerprints):
     require(old.read_json(reference / 'status.json')['status'] == 'completed'
             and rep_config['new_label_queries'] == 0 and rep_config['rule_refits'] == 0
             and rep_config['label_model_refits'] == 0, 'Incomplete historical representation run')
-    require(Path(rep_config['source_paths'][dataset]).resolve() == source.resolve()
-            and Path(rep_config['data_paths'][dataset]).resolve() == data.resolve(),
+    require(repo_path(rep_config['source_paths'][dataset]) == source
+            and repo_path(rep_config['data_paths'][dataset]) == data,
             'Representation reference uses different source')
     verify_hashes(rep_config['input_sha256'])
-    fingerprints.update(rep_config['input_sha256'])
+    fingerprints.update(project_paths().normalize_fingerprints(rep_config['input_sha256']))
     for rel, digest in checked['input_sha256'].items():
-        fingerprints[str(source / rel)] = digest
-    for path in (data, Path(manifest['path']), reference / 'config.json', reference / 'status.json',
+        fingerprints[repo_relative(artifact_path(rel, source))] = digest
+    for path in (data, repo_path(manifest['path']), reference / 'config.json', reference / 'status.json',
                  reference / 'protocol_snapshot.json', reference / 'predictions_manifest.json'):
-        fingerprints[str(path)] = old.sha(path)
+        fingerprints[repo_relative(path)] = old.sha(path)
     require(rep_config['protocol'] == old.read_json(reference / 'protocol_snapshot.json'),
             'Representation protocol changed')
     original_path = source / 'train_baseline_labels.npz'
     original, shape = cache_labels(original_path, train.id.tolist(), with_ids=True)
-    fingerprints[str(original_path)] = old.sha(original_path)
+    fingerprints[repo_relative(original_path)] = old.sha(original_path)
     cells = {}
     for seed in spec['seeds']:
         base = source / f'seed_{seed}'
         order = old.read_json(base / 'query_order.json')['ids']
         validate_saved_query_prefix(order, train.id.tolist(), 150, seed)
         for name in ('query_order.json', 'query_ledger.jsonl'):
-            fingerprints[str(base / name)] = old.sha(base / name)
+            fingerprints[repo_relative(base / name)] = old.sha(base / name)
         for budget in spec['budgets']:
             folder = base / f'budget_{budget}'
             paid = read_paid_prefix(base / 'query_ledger.jsonl', budget, train.id.tolist(), expected_order=order[:budget])
@@ -98,7 +99,7 @@ def prepare(spec, dataset, fingerprints):
             require(selection['paid_ids'] == order[:budget], 'CV labels differ')
             cache = folder / 'train_repaired_labels.npz'
             repaired, _ = cache_labels(cache, train.id.tolist(), expected_shape=shape, with_ids=True)
-            fingerprints[str(cache)] = old.sha(cache)
+            fingerprints[repo_relative(cache)] = old.sha(cache)
             cells[(seed, budget)] = {'paid': paid, 'repaired': repaired, 'C': selection['selected_C'],
                 'repair_status': old.read_json(folder / 'repair.json')['repair']['status']}
     references = {}
@@ -107,14 +108,14 @@ def prepare(spec, dataset, fingerprints):
             continue
         key = (row['representation'], row['seed'], row['budget'], row['method'])
         require(key not in references, 'Duplicate reference predictions')
-        path = reference / row['prediction_file']
+        path = artifact_path(row['prediction_file'], reference)
         require(old.sha(path) == row['prediction_sha256'], 'Changed reference predictions')
         old.prediction_values(path, test.id.tolist())
         paid = [] if row['budget'] == 0 else old.read_json(
             source / f"seed_{row['seed']}/budget_{row['budget']}/paid_prefix.json")['entries']
         require(row['paid_ids_sha256'] == list_hash([e['id'] for e in paid])
                 and row['query_count'] == row['budget'], 'Reference paid IDs differ')
-        fingerprints[str(path)] = row['prediction_sha256']
+        fingerprints[repo_relative(path)] = row['prediction_sha256']
         references[key] = path
     return {'dataset': dataset, 'source': source, 'data_path': data, 'train': train, 'test': test,
             'split': split, 'config': config, 'original': original, 'cells': cells,
@@ -175,7 +176,7 @@ def fit_track(item, name, matrices, spec, output):
                    'method': method, 'source_selected_C': 1000 if cell is None else cell['C'],
                    'repair_status': None if cell is None else cell['repair_status'],
                    'paid_ids_sha256': list_hash([e['id'] for e in paid]),
-                   'prediction_file': path.relative_to(output).as_posix(), 'prediction_sha256': old.sha(path),
+                   'prediction_file': repo_relative(path), 'prediction_sha256': old.sha(path),
                    'new_label_queries': 0, 'saved_utc': old.utc()}
             save_json(path.with_name(path.name.replace('_test_predictions.csv', '_training.json')),
                       {**row, 'paid_ids': [e['id'] for e in paid]})
@@ -200,14 +201,14 @@ def verify_predictions(pending, prepared, spec, output):
     parity = []
     for row in pending:
         item = prepared[row['dataset']]
-        path = output / row['prediction_file']
+        path = artifact_path(row['prediction_file'], output)
         require(old.sha(path) == row['prediction_sha256'], 'Changed A3 prediction')
         values = old.prediction_values(path, item['test'].id.tolist())
         if row['C'] == row['source_selected_C']:
             reference = item['reference'][(row['representation'], row['seed'], row['budget'], row['method'])]
             expected = old.prediction_values(reference, item['test'].id.tolist())
             require(np.array_equal(values, expected), f'Selected-C parity failed: {row_key(row)}')
-            parity.append({'key': row_key(row), 'reference': str(reference), 'prediction_file': row['prediction_file']})
+            parity.append({'key': row_key(row), 'reference': repo_relative(reference), 'prediction_file': row['prediction_file']})
     require(len(parity) == len(spec['tracks']) * (1 + len(spec['seeds']) * len(spec['budgets']) * 3),
             'Missing selected-C parity checks')
     save_json(output / 'parity_verification.json', {'status': 'passed', 'checked_models': len(parity), 'checks': parity})
@@ -222,7 +223,7 @@ def evaluate(pending, prepared, spec, output):
     truth = {d: old.read_test_truth(item['data_path'], item['test'].id.tolist()) for d, item in prepared.items()}
     rows = []
     for row in pending:
-        pred = old.prediction_values(output / row['prediction_file'], prepared[row['dataset']]['test'].id.tolist())
+        pred = old.prediction_values(artifact_path(row['prediction_file'], output), prepared[row['dataset']]['test'].id.tolist())
         y = truth[row['dataset']]
         scores = classification_metrics(y, pred, row['dataset'])
         independent = binary_metrics(y, pred)
@@ -285,13 +286,13 @@ def main(argv=None):
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--report', type=Path)
     args = parser.parse_args(argv)
-    output = args.output.resolve()
+    output = repo_path(args.output)
     output.mkdir(parents=True, exist_ok=False)
     spec = protocol()
     started = time.perf_counter()
     save_json(output / 'status.json', {'status': 'running', 'started_utc': old.utc()})
     try:
-        inputs = {str(ROOT / rel): digest for rel, digest in spec['pinned_artifacts'].items()}
+        inputs = {repo_relative(ROOT / rel): digest for rel, digest in spec['pinned_artifacts'].items()}
         verify_hashes(inputs)
         save_json(output / 'protocol_snapshot.json', spec)
         prepared = {d: prepare(spec, d, inputs) for d in ('sms', 'agnews', 'imdb')}
@@ -300,8 +301,8 @@ def main(argv=None):
             'project/summarize_budget_v2.py', 'project/summarize_snorkel_holdout.py',
             'project/summarize_representation.py', 'project/summarize_split_check.py',
             'project/summarize_repair_sensitivity.py']
-        sources = {str(ROOT / rel): old.sha(ROOT / rel) for rel in sorted(set(dependency_names))}
-        sources[str(PROTOCOL)] = old.sha(PROTOCOL)
+        sources = {repo_relative(ROOT / rel): old.sha(ROOT / rel) for rel in sorted(set(dependency_names))}
+        sources[repo_relative(PROTOCOL)] = old.sha(PROTOCOL)
         encoder = old.read_json(representation.PROTOCOL)['encoder']
         timings, pending = [], []
         with threadpool_limits(limits=1):
@@ -349,7 +350,7 @@ def main(argv=None):
         save_json(output / 'verification.json', verification)
         if args.report:
             import shutil
-            report = args.report.resolve()
+            report = repo_path(args.report)
             report.mkdir(parents=True, exist_ok=False)
             for name in ('results.csv', 'paired_deltas.csv', 'summary_by_C.csv', 'C_sign_stability.csv',
                          'feature_timings.csv', 'classifier_timings.csv', 'verification.json', 'protocol_snapshot.json'):

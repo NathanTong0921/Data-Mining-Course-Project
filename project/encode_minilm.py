@@ -1,5 +1,6 @@
 """Export frozen, local MiniLM features in the saved v2 split order."""
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 import csv
@@ -34,7 +35,7 @@ ASSET_SHA256 = {
 
 def file_hash(path):
     digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
+    with repo_path(path).open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
@@ -128,6 +129,8 @@ def main(argv=None):
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--batch-size", type=int, default=64)
     args = parser.parse_args(argv)
+    for key in ("data", "split", "model", "output"):
+        setattr(args, key, repo_path(getattr(args, key)))
     if args.batch_size <= 0:
         parser.error("--batch-size must be positive")
     if args.output.exists():

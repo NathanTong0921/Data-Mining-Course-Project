@@ -139,11 +139,11 @@ class SensitivitySummaryTests(unittest.TestCase):
             figure.assert_called_once()
             self.assertEqual(len(tables["paired_deltas"]), 72)
             manifest = report.read_json(output / "manifest.json")
-            self.assertEqual(manifest["input_sha256"]["results.json"], input_hash)
+            self.assertEqual(manifest["input_sha256"][report.repo_relative(root / "results.json")], input_hash)
             self.assertEqual(manifest["new_label_queries"], 0)
             self.assertEqual(manifest["refits"], 0)
             for name, digest in manifest["output_sha256"].items():
-                self.assertEqual(report.sha256(output / name), digest)
+                self.assertEqual(report.sha256(name), digest)
             self.assertEqual(report.sha256(root / "results.json"), input_hash)
             with self.assertRaises(FileExistsError):
                 report.summarize(root, output)

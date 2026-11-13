@@ -12,6 +12,9 @@ import pandas as pd
 from project.encode_minilm import file_hash, list_hash
 from project.run_experiments import clean_text, feature_frame, grouped_split, random_order, save_json
 from project.classifier_stability import read_paid_prefix, source_targets
+from project.portable_paths import repo_path, repo_relative, artifact_path, verify_source_fingerprints
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def require(ok, message):
@@ -20,7 +23,7 @@ def require(ok, message):
 
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    return json.loads(repo_path(path, root=ROOT).read_text(encoding='utf-8-sig'))
 
 
 def metrics(truth, prediction):
@@ -38,17 +41,16 @@ def metrics(truth, prediction):
 
 
 def verify(folder):
+    folder = repo_path(folder, root=ROOT)
     config, split = read(folder/'config.json'), read(folder/'split.json')
     require(read(folder/'status.json')['status'] == 'completed', 'Incomplete run')
-    root = Path(__file__).resolve().parents[1]
-    for rel, digest in config['source_sha256'].items():
-        require(file_hash(root/rel) == digest, f'Changed implementation {rel}')
+    verify_source_fingerprints(config['source_sha256'], root=ROOT)
     for path, digest in read(folder/'input_fingerprints.json').items():
-        require(file_hash(path) == digest, f'Changed input {path}')
+        require(file_hash(repo_path(path, root=ROOT)) == digest, f'Changed input {path}')
     for marker in folder.rglob('complete.json'):
         for rel, digest in read(marker)['files'].items():
-            require(file_hash(marker.parent/rel) == digest, f'Changed checkpoint {marker.parent/rel}')
-    data_path = Path(config['data_path'])
+            require(file_hash(artifact_path(rel, marker.parent, root=ROOT)) == digest, f'Changed checkpoint {rel}')
+    data_path = repo_path(config['data_path'], root=ROOT)
     require(file_hash(data_path) == config['data_sha256'], 'Changed data')
     # Text-only reconstruction precedes loading evaluation labels.
     corpus = pd.read_csv(data_path, usecols=['id','text'], dtype=str)
@@ -76,7 +78,7 @@ def verify(folder):
             cell = folder/f'seed_{seed}/budget_{budget}'
             ledger = folder/f'seed_{seed}/query_ledger.jsonl'
             if (cell/'historical_source.json').exists():
-                ledger = Path(read(cell/'historical_source.json')['query_ledger'])
+                ledger = repo_path(read(cell/'historical_source.json')['query_ledger'], root=ROOT)
             paid = read_paid_prefix(ledger, budget, train.id.tolist(), expected_order=order[:budget])
             require(read(cell/'paid_prefix.json')['entries'] == paid, 'Paid receipt differs')
             paid_for_cell[(seed,budget)] = paid
@@ -100,7 +102,7 @@ def verify(folder):
         key = tuple(row[k] for k in ('seed','budget','representation','method'))
         require(key in expected and key not in seen, 'Unexpected/duplicate model')
         seen.add(key)
-        path = Path(row['prediction_file'])
+        path = repo_path(row['prediction_file'], root=ROOT)
         require(file_hash(path) == row['prediction_sha256'], 'Prediction hash mismatch')
         frame = pd.read_csv(path, dtype={'id': str})
         require(frame.id.tolist() == test.id.tolist(), 'Prediction test IDs mismatch')
@@ -108,7 +110,7 @@ def verify(folder):
         paid = [] if not row['budget'] else paid_for_cell[(row['seed'],row['budget'])]
         require(row['query_count'] == len(paid) and row['paid_ids_sha256'] == list_hash([r['id'] for r in paid]), 'Prediction paid IDs mismatch')
         if row.get('parity'):
-            old = Path(row['historical_prediction_file'])
+            old = repo_path(row['historical_prediction_file'], root=ROOT)
             require(file_hash(old) == row['historical_prediction_sha256'], 'Historical predictions changed')
             old_frame = pd.read_csv(old, dtype={'id': str})
             require(frame.equals(old_frame), 'Historical prediction parity changed')
@@ -174,7 +176,7 @@ def verify(folder):
                     and row[key+'_negative']==sum(v < -1e-12 for v in values), 'Sign count mismatch')
     return {'dataset': config['dataset'], 'split_seed':config['split_seed'], 'cells':len(paired),
             'models':len(results), 'historical_parities':sum(bool(r.get('parity')) for r in manifest),
-            'status':'passed', 'path':str(folder.resolve()), 'verified_model_metrics':len(scores),
+            'status':'passed', 'path':repo_relative(folder, root=ROOT), 'verified_model_metrics':len(scores),
             'verification_scope':'Source/input/checkpoint hashes, grouped split, paid prefixes, target weights, per-row predictions, metrics, paired differences, means and sample SD; no retraining.'}
 
 
@@ -183,8 +185,8 @@ def main(argv=None):
     parser.add_argument('--inputs', nargs='+', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
-    reports = [verify(folder.resolve()) for folder in args.inputs]
-    save_json(args.output, {'status':'passed', 'runs':reports,
+    reports = [verify(repo_path(folder, root=ROOT)) for folder in args.inputs]
+    save_json(repo_path(args.output, root=ROOT), {'status':'passed', 'runs':reports,
         'cells':sum(r['cells'] for r in reports), 'models':sum(r['models'] for r in reports),
         'verifier_sha256':file_hash(Path(__file__))})
     print(json.dumps({'status':'passed','runs':len(reports),'cells':sum(r['cells'] for r in reports),'models':sum(r['models'] for r in reports)}))

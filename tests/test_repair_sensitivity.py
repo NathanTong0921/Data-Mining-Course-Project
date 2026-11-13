@@ -3,6 +3,7 @@ import csv
 import copy
 import json
 from pathlib import Path
+from project.portable_paths import artifact_path
 import shutil
 import tempfile
 import unittest
@@ -99,7 +100,7 @@ class SensitivityTests(unittest.TestCase):
             self.assertEqual(row['additional_training_queries'], 0)
             self.assertEqual(row['n_gold'], row['budget'])
             self.assertAlmostEqual(row['total_training_weight'], 1)
-            self.assertTrue((output / row['prediction_file']).exists())
+            self.assertTrue((artifact_path(row['prediction_file'], output)).exists())
         seen_truth_calls = []
         original_truth = replay.read_test_truth
         def guarded_truth(*args):
@@ -123,7 +124,7 @@ class SensitivityTests(unittest.TestCase):
             if row['method'] != 'Weak':
                 folder = folder / f"seed_{row['seed']}" / f"budget_{row['budget']}"
             folder.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(output / row['prediction_file'], folder / Path(row['prediction_file']).name)
+            shutil.copyfile(artifact_path(row['prediction_file'], output), folder / Path(row['prediction_file']).name)
         checks = replay.verify_parity(pending, prepared, output)
         self.assertEqual(len(checks), 26)
         path = prepared['sms']['source'] / 'Weak_test_predictions.csv'

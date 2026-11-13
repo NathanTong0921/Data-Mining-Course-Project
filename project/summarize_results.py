@@ -5,6 +5,7 @@ sizes 20/50/100/150, and query seeds 1/2/3. Validation happens before any summar
 file is written. The two evaluation protocols are never pooled.
 """
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 import hashlib
@@ -457,7 +458,7 @@ def main(argv=None):
     seeds = sorted(set(args.expected_seeds))
     if len(budgets) < 2 or len(seeds) < 2 or min(budgets) < 1:
         parser.error("Need at least two positive budgets and two query seeds")
-    root = args.root.resolve()
+    root = repo_path(args.root)
     runs = validate_all(root, budgets, seeds)
     budget_table = budget_summary(runs, budgets)
     paper_table = paper_summary(runs, budgets)

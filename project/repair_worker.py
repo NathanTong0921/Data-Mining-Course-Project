@@ -18,6 +18,30 @@ import sys
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
+from project.portable_paths import repo_path, repo_relative
+
+
+def command_provenance(command):
+    """Persist known locator fields only, never a machine-specific executable.
+
+    Arbitrary subprocess code/arguments are hashed, not string-rewritten. Repair
+    commands have a known schema and can be represented by a portable template.
+    The template is evidence only; callers always build a fresh runtime command.
+    """
+    digest = hashlib.sha256(json.dumps(list(command), ensure_ascii=False).encode()).hexdigest()
+    result = {'executed_command_sha256': digest}
+    if '-m' in command and command[command.index('-m') + 1] == 'project.repair_worker':
+        template = list(command)
+        template[0] = 'python'
+        for flag in ('--payload', '--output'):
+            if flag in template:
+                position = template.index(flag) + 1
+                template[position] = repo_relative(template[position])
+        result.update(command_template=template, command_path_base='repository',
+                      command_note='Use the current Python interpreter and checkout; never execute historical command metadata.')
+    else:
+        result['command_note'] = 'Generic subprocess arguments retained only as a digest; no replay command is persisted.'
+    return result
 
 
 def atomic_json(path, value):
@@ -55,7 +79,7 @@ def supervise(command, output, *, startup_timeout=60.0, repair_timeout=600.0,
 The worker must not spawn descendants. A timeout kills and reaps the worker;
 result presence never overrides a timeout or nonzero process exit status.
 """
-    output = Path(output).resolve()
+    output = repo_path(output)
     output.mkdir(parents=True, exist_ok=True)
     for name in ("ready.json", "go.json", "result.json", "watchdog.json", "worker.log"):
         if (output / name).exists():
@@ -63,7 +87,7 @@ result presence never overrides a timeout or nonzero process exit status.
     started = time.perf_counter()
     stage_started = None
     info = {"status": "starting", "startup_limit_seconds": startup_timeout,
-            "repair_limit_seconds": repair_timeout, "command": list(command)}
+            "repair_limit_seconds": repair_timeout, **command_provenance(command)}
     with (output / "worker.log").open("w", encoding="utf-8") as log:
         process = subprocess.Popen(command, cwd=cwd, env=env, stdout=log,
                                    stderr=subprocess.STDOUT)
@@ -111,8 +135,8 @@ def run_tree_worker(payload_path, output, use_trace=False):
     import numpy as np
     from project.adapter import _repair_module, apply_rules, tree_node_count
 
-    output = Path(output).resolve()
-    with Path(payload_path).open("rb") as handle:
+    output = repo_path(output)
+    with repo_path(payload_path).open("rb") as handle:
         payload = pickle.load(handle)
     rules, frame, target = payload["rules"], payload["queried"], payload["target"]
     module = _repair_module()
@@ -197,6 +221,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--trace", action="store_true")
     args = parser.parse_args()
+    args.payload, args.output = repo_path(args.payload), repo_path(args.output)
     try:
         run_tree_worker(args.payload, args.output, args.trace)
     except BaseException as error:

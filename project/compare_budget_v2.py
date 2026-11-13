@@ -3,6 +3,7 @@
 python -m project.compare_budget_v2 --sms-input SMS_RUN --agnews-input AG_RUN --output NEW_DIR
 """
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative
 
 import argparse
 from collections import Counter
@@ -165,11 +166,11 @@ def write_summary(output, tables, runs):
 
 
 def compare(sms_path, agnews_path, output_path, budgets=single.DEFAULT_BUDGETS, seeds=single.DEFAULT_SEEDS):
-    output = Path(output_path).resolve()
+    output = repo_path(output_path)
     if output.exists():
         raise FileExistsError(f"Use a new output directory; refusing overwrite: {output}")
     for path in (sms_path, agnews_path):
-        single.require(not output.is_relative_to(Path(path).resolve()), "Output must be outside both immutable input runs")
+        single.require(not output.is_relative_to(repo_path(path)), "Output must be outside both immutable input runs")
     runs = validate_pair(sms_path, agnews_path, budgets, seeds)
     tables = aggregate_pair(runs)
     output.mkdir(parents=True, exist_ok=False)
@@ -189,7 +190,7 @@ def compare(sms_path, agnews_path, output_path, budgets=single.DEFAULT_BUDGETS, 
     write_summary(output, tables, runs)
     single.save_json(output / "manifest.json", {
         "status": "completed", "created_utc": datetime.now(timezone.utc).isoformat(),
-        "input_roots": {dataset: str(run["root"]) for dataset, run in runs.items()},
+        "input_roots": {dataset: repo_relative(run["root"]) for dataset, run in runs.items()},
         "protocol_version": single.VERSION, "expected_budgets": runs["sms"]["budgets"], "expected_seeds": runs["sms"]["seeds"],
         "input_sha256": {dataset: run["input_sha256"] for dataset, run in runs.items()},
         "recorded_experiment_source_sha256": {dataset: run["config"]["source_sha256"] for dataset, run in runs.items()},
@@ -209,7 +210,7 @@ def main(argv=None):
     parser.add_argument("--expected-seeds", type=int, nargs="+", default=list(single.DEFAULT_SEEDS))
     args = parser.parse_args(argv)
     compare(args.sms_input, args.agnews_input, args.output, args.expected_budgets, args.expected_seeds)
-    print(f"Validated separate SMS/AG News grids; comparison saved to {args.output.resolve()}")
+    print(f"Validated separate SMS/AG News grids; comparison saved to {repo_relative(args.output)}")
 
 
 if __name__ == "__main__":

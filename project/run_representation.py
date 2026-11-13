@@ -1,5 +1,6 @@
 """Compare two shared text representations on exactly the same v2 supervision."""
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, source_compatible
 
 import argparse
 from pathlib import Path
@@ -43,10 +44,10 @@ def load_vectors(folder, item, spec, fingerprints):
     """Refuse mismatched data, row orders, encoder assets or feature bytes."""
     manifest_path = folder / "manifest.json"
     manifest = replay.read_json(manifest_path)
-    fingerprints[str(manifest_path)] = replay.sha(manifest_path)
+    fingerprints[repo_relative(manifest_path)] = replay.sha(manifest_path)
     require(manifest["status"] == "completed" and manifest["new_label_queries"] == 0
             and manifest["fine_tuned"] is False and
-            manifest["exporter_sha256"] == replay.sha(PROTOCOL.with_name("encode_minilm.py")),
+            source_compatible(PROTOCOL.with_name("encode_minilm.py"), manifest["exporter_sha256"]),
             "Incomplete or incompatible frozen encoder export")
     for key in ("model_id", "revision", "max_length", "pooling", "dimension", "dtype"):
         require(manifest[key] == spec[key], f"Unexpected encoder {key}")
@@ -65,8 +66,8 @@ def load_vectors(folder, item, spec, fingerprints):
                 f"{name} vector rows differ from v2 IDs or cleaned texts")
         require(part["file"] == f"{name}.npy", "Unexpected feature file name")
         path = folder / part["file"]
-        fingerprints[str(path)] = replay.sha(path)
-        require(fingerprints[str(path)] == part["sha256"], "Embedding checksum mismatch")
+        fingerprints[repo_relative(path)] = replay.sha(path)
+        require(fingerprints[repo_relative(path)] == part["sha256"], "Embedding checksum mismatch")
         vectors = np.load(path, allow_pickle=False, mmap_mode="r")
         require(list(vectors.shape) == part["shape"] == [len(ids), spec["dimension"]]
                 and vectors.dtype == np.float32 and np.isfinite(vectors).all()
@@ -129,7 +130,7 @@ def main(argv=None):
         paths = {d: {n: getattr(args, f"{d}_{n}") for n in ("input", "data", "vectors")}
                  for d in ("sms", "agnews")}
     protocol = comparison_protocol(args.dataset)
-    output = args.output.resolve()
+    output = repo_path(args.output)
     output.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
     save_json(output / "status.json", {"status": "running", "started_utc": replay.utc()})
@@ -145,15 +146,18 @@ def main(argv=None):
                     for item in prepared.values()),
                 "Different v2 source implementations")
         inputs = {p: h for item in prepared.values() for p, h in item["input_sha256"].items()}
-        sources = dict(first["config"]["source_sha256"])
+        historical_sources = dict(first["config"]["source_sha256"])
+        require(all(source_compatible(p, h) for p, h in historical_sources.items()), "Unknown historical source change")
+        sources = {p: replay.sha(repo_path(p)) for p in historical_sources}
         for path in (PROTOCOL, Path(__file__), Path(replay.__file__), PROTOCOL.with_name("encode_minilm.py"),
                      PROTOCOL.with_name("summarize_budget_v2.py")):
             sources[path.relative_to(replay.ROOT).as_posix()] = replay.sha(path)
-        dense = {d: load_vectors(paths[d]["vectors"].resolve(), item,
+        dense = {d: load_vectors(repo_path(paths[d]["vectors"]), item,
                                  protocol["encoder"], inputs) for d, item in prepared.items()}
         save_json(output / "config.json", {"protocol": protocol, "source_sha256": sources, "input_sha256": inputs,
-                  "source_paths": {d: str(i["source"]) for d, i in prepared.items()},
-                  "data_paths": {d: str(i["data_path"]) for d, i in prepared.items()},
+                  "source_paths": {d: repo_relative(i["source"]) for d, i in prepared.items()},
+                  "data_paths": {d: repo_relative(i["data_path"]) for d, i in prepared.items()},
+                  "historical_source_sha256": historical_sources,
                   "arguments": vars(args), "environment": environment_record(), "new_label_queries": 0,
                   "rule_refits": 0, "label_model_refits": 0, "new_C_selections": 0})
         pending = []

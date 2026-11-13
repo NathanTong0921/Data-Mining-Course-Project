@@ -7,8 +7,11 @@ import pandas as pd
 from project.verify_robustness_extension import verify, require
 from project.run_experiments import save_json
 from project.encode_minilm import file_hash
-from project.retry_robustness_infrastructure import verify_controls, reason
+from project.retry_robustness_infrastructure import verify_controls, reason, portable_retry
 from project.run_robustness_extension import summarize
+from project.portable_paths import repo_path, repo_relative
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main(argv=None):
@@ -18,14 +21,15 @@ def main(argv=None):
     parser.add_argument('--retry-index', type=Path, help='Traceable overlay of prespecified handshake-I/O retries')
     args = parser.parse_args(argv)
     expected = [(d,s) for d in ('sms','agnews','imdb') for s in (20261012,20261104)]
-    root, output = args.input.resolve(), args.output.resolve()
+    root, output = repo_path(args.input, root=ROOT), repo_path(args.output, root=ROOT)
     audits, tables, pairs, means, hashes = [], [], [], [], {}
     retries = []
     if args.retry_index:
-        retry_record = json.loads(args.retry_index.read_text(encoding='utf-8'))
+        retry_path = repo_path(args.retry_index, root=ROOT)
+        retry_record = json.loads(retry_path.read_text(encoding='utf-8'))
         require(retry_record['status']=='completed', 'Unresolved infrastructure failures')
-        retries = retry_record['cells']
-        hashes[str(args.retry_index.resolve())] = file_hash(args.retry_index)
+        retries = [portable_retry(row) for row in retry_record['cells']]
+        hashes[repo_relative(retry_path, root=ROOT)] = file_hash(retry_path)
     overlays = []
     for dataset, split in expected:
         folder = root/f'{dataset}_{split}'
@@ -38,8 +42,8 @@ def main(argv=None):
         audits.append(audit)
         rows = json.loads((folder/'results.json').read_text())
         for retry in [r for r in retries if (r['dataset'],r['split_seed'])==(dataset,split)]:
-            require(Path(retry['original']).resolve()==folder and retry['accepted_retry'], 'Retry original mismatch')
-            attempt = Path(retry['accepted_retry'])
+            require(repo_path(retry['original'], root=ROOT)==folder and retry['accepted_retry'], 'Retry original mismatch')
+            attempt = repo_path(retry['accepted_retry'], root=ROOT)
             retry_audit = verify(attempt)
             require(retry_audit['cells']==1 and retry_audit['models']==8, 'Unexpected retry grid')
             require(reason(folder/f'seed_{retry["seed"]}/budget_{retry["budget"]}') is not None
@@ -56,13 +60,17 @@ def main(argv=None):
                     original_prediction_sha256=old['prediction_sha256'],original_repair_status=old['repair_status'])
             rows = [r for r in rows if (r['seed'],r['budget'])!=(retry['seed'],retry['budget'])] + replacement
             overlays.append({**retry,'controls':controls,'retry_independent_verification':retry_audit})
-            hashes[str(attempt/'results.json')] = file_hash(attempt/'results.json')
+            hashes[repo_relative(attempt/'results.json', root=ROOT)] = file_hash(attempt/'results.json')
+        for row in rows:
+            for field in ('prediction_file', 'historical_prediction_file', 'original_prediction_file'):
+                if row.get(field):
+                    row[field] = repo_relative(row[field], root=ROOT)
         effective_pairs,effective_means = summarize(rows)
         tables.append(pd.DataFrame(rows))
         pairs.append(pd.DataFrame(effective_pairs))
         means.append(pd.DataFrame(effective_means))
         for name in ('config.json','split.json','results.csv','paired_changes.csv','summary_by_budget.csv','verification.json','predictions_manifest.json'):
-            hashes[str(folder/name)] = file_hash(folder/name)
+            hashes[repo_relative(folder/name, root=ROOT)] = file_hash(folder/name)
     scores, paired, summary = (pd.concat(group,ignore_index=True) for group in (tables,pairs,means))
     require(len(scores)==846 and len(paired)==120 and len(summary)==24, 'Incorrect aggregate counts')
     output.mkdir(parents=True,exist_ok=True)
@@ -71,14 +79,14 @@ def main(argv=None):
     summary.to_csv(output/'summary_by_budget.csv',index=False)
     outcomes=[]
     for row in scores[(scores.representation=='snorkel')&(scores.method=='repaired')].to_dict(orient='records'):
-        cell=Path(row['prediction_file']).parent
+        cell=repo_path(row['prediction_file'], root=ROOT).parent
         diag=json.loads((cell/'repair.json').read_text())['repair']
         outcomes.append({k:row[k] for k in ('dataset','split_seed','seed','budget')} | {
             'status':diag['status'],'fallback_reason':diag.get('fallback_reason'),
             'target_match_rate':diag.get('target_match_rate'),'nodes_before':diag.get('nodes_before_total'),
             'nodes_after':diag.get('nodes_after_total'),'repair_total_seconds':diag.get('total_seconds'),
             'timing_origin':'historical_original_repair' if row.get('timing_origin')=='historical_replay' else row.get('timing_origin'),
-            'effective_cell_path':str(cell),'source_repair_sha256':file_hash(cell/'repair.json')})
+            'effective_cell_path':repo_relative(cell, root=ROOT),'source_repair_sha256':file_hash(cell/'repair.json')})
     outcome_frame=pd.DataFrame(outcomes)
     outcome_frame.to_csv(output/'repair_outcomes.csv',index=False)
     status_counts=outcome_frame.groupby(['dataset','split_seed','status'],dropna=False).size().reset_index(name='cells')
@@ -150,7 +158,7 @@ def main(argv=None):
             f'{len(overlays)} cells encountered explicit worker-handshake file-permission errors. The prespecified policy permits at most two same-input retries and accepts the first attempt without that I/O error, regardless of repair quality or test score. Timeouts and partial repair are not eligible for this retry. Original failed predictions remain intact and are linked in model_scores.csv; the table overlays the operationally valid rerun. All paid IDs, C, splits, original Snorkel and Direct/Weak+Gold predictions were verified unchanged.','',
             'Whole-attempt retry overhead, original error text and all attempt paths are recorded in independent_verification.json. These extra attempts do not introduce new annotation IDs or independent statistical replicates.','']
     (output/'RESULTS.md').write_text('\n'.join(lines),encoding='utf-8')
-    print(json.dumps({'status':'passed','cells':120,'models':846,'output':str(output)}))
+    print(json.dumps({'status':'passed','cells':120,'models':846,'output':repo_relative(output, root=ROOT)}))
 
 
 if __name__=='__main__':

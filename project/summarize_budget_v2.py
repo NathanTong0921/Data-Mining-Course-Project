@@ -4,6 +4,7 @@ Example: python -m project.summarize_budget_v2 --input outputs/RUN --output repo
 The default expected grid is budgets 20/50/100/150 and query seeds 1/2/3.
 """
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 from collections import Counter
@@ -56,7 +57,7 @@ def numeric_summary(values):
 class Inputs:
     """Hash the exact bytes consumed, avoiding dependence on mutable local source."""
     def __init__(self, root):
-        self.root = Path(root).resolve()
+        self.root = repo_path(root)
         self.hashes = {}
 
     def read(self, relative):
@@ -371,11 +372,11 @@ def save_json(path, payload):
 
 
 def summarize(input_path, output_path, budgets=DEFAULT_BUDGETS, seeds=DEFAULT_SEEDS):
-    output = Path(output_path).resolve()
+    output = repo_path(output_path)
     # Even an existing empty directory is refused: an explicit new destination is required.
     if output.exists():
         raise FileExistsError(f"Use a new output directory; refusing overwrite: {output}")
-    root = Path(input_path).resolve()
+    root = repo_path(input_path)
     require(not output.is_relative_to(root), "Summary output must be outside the immutable input run")
     run = validate_run(root, budgets, seeds)
     tables = aggregate(run)
@@ -394,7 +395,7 @@ def summarize(input_path, output_path, budgets=DEFAULT_BUDGETS, seeds=DEFAULT_SE
     write_summary(output, tables, run)
     save_json(output / "manifest.json", {
         "status": "completed", "created_utc": datetime.now(timezone.utc).isoformat(),
-        "input_root": str(root), "protocol_version": run["config"]["protocol_version"], "dataset": run["dataset"],
+        "input_root": repo_relative(root), "protocol_version": run["config"]["protocol_version"], "dataset": run["dataset"],
         "expected_budgets": run["budgets"], "expected_seeds": run["seeds"],
         "input_sha256": run["input_sha256"], "recorded_experiment_source_sha256": run["config"]["source_sha256"],
         "summary_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -412,7 +413,7 @@ def main(argv=None):
     parser.add_argument("--expected-seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
     args = parser.parse_args(argv)
     summarize(args.input, args.output, args.expected_budgets, args.expected_seeds)
-    print(f"Validated v2 grid; wrote summary, paired diagnostics and PNG/PDF curves to {args.output.resolve()}")
+    print(f"Validated v2 grid; wrote summary, paired diagnostics and PNG/PDF curves to {repo_relative(args.output)}")
 
 
 if __name__ == "__main__":

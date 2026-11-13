@@ -3,6 +3,7 @@
 This step takes no evaluation labels. Scoring is a separate operation after all fits.
 """
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, source_compatible
 
 import argparse
 import hashlib
@@ -70,7 +71,7 @@ def predict_cell(source, output, frames, hashes, dataset, split_seed, seed, budg
     method = "original" if is_original else "repaired"
     train, test = frames["train"], frames["test"]
     cache = source / relative_dir / ("train_baseline_labels.npz" if is_original else "train_repaired_labels.npz")
-    hashes[str(cache)] = file_hash(cache)
+    hashes[repo_relative(cache)] = file_hash(cache)
     with np.load(cache, allow_pickle=False) as saved:
         require(saved["ids"].tolist() == train.id.tolist(), "Cached training ID order differs")
         matrix = saved["lf_matrix"].astype(int)
@@ -110,15 +111,17 @@ def run(source, data, output):
             and config["runtime_overrides"] == resplit.SETTINGS, "Expected a completed full budget run")
     manifest = v2.validate_data_manifest(data, dataset)
     require(manifest["content"] == config["data_manifest"]["content"], "Different author data")
-    hashes = {str(data): manifest["content"]["csv_sha256"], manifest["path"]: manifest["sha256"]}
-    source_hashes = dict(config["source_sha256"])
+    hashes = {repo_relative(data): manifest["content"]["csv_sha256"], repo_relative(manifest["path"]): manifest["sha256"]}
+    historical_sources = dict(config["source_sha256"])
+    require(all(source_compatible(p, h) for p, h in historical_sources.items()), "Unknown historical source change")
+    source_hashes = {p: file_hash(repo_path(p)) for p in historical_sources}
     for path in (Path(__file__), Path(__file__).with_name("encode_minilm.py"),
                  Path(__file__).with_name("summarize_budget_v2.py"),
                  Path(__file__).with_name("run_split_budget.py")):
         key = path.relative_to(v2.ROOT).as_posix()
         source_hashes.setdefault(key, file_hash(path))
     for key, digest in source_hashes.items():
-        require(file_hash(v2.ROOT / key) == digest, f"Source code differs: {key}")
+        require(source_compatible(key, digest), f"Source code differs: {key}")
     frames = feature_partitions(data, source, split, config)
     train_ids = frames["train"].id.tolist()
     original = build_rules(dataset)
@@ -131,7 +134,7 @@ def run(source, data, output):
         order = files.read(seed_dir / "query_order.json")["ids"]
         validate_saved_query_prefix(order, train_ids, max(resplit.BUDGETS), seed)
         ledger = source / seed_dir / "query_ledger.jsonl"
-        hashes[str(ledger)] = file_hash(ledger)
+        hashes[repo_relative(ledger)] = file_hash(ledger)
         for budget in resplit.BUDGETS:
             cell = seed_dir / f"budget_{budget}"
             paid = read_paid_prefix(ledger, budget, train_ids, expected_order=order[:budget])
@@ -143,21 +146,21 @@ def run(source, data, output):
             require(files.read(artifacts / "initial_tree_fingerprint.json")["sha256"] == initial_hash,
                     "Original rules changed between cells")
             tree_path = source / artifacts / "effective_rules.pkl"
-            hashes[str(tree_path)] = file_hash(tree_path)
+            hashes[repo_relative(tree_path)] = file_hash(tree_path)
             with tree_path.open("rb") as handle:
                 rules = pickle.load(handle)
             require(tree_fingerprint(rules)["sha256"] == repair["effective_tree_sha256"],
                     "Saved rules differ from the main-experiment repair")
             rows.append(predict_cell(source, output, frames, hashes, dataset, split_seed, seed, budget,
                                      order[:budget], rules, repair["status"], epochs))
-    hashes.update({str(source / name): value for name, value in files.hashes.items()})
+    hashes.update({repo_relative(source / name): value for name, value in files.hashes.items()})
     for key, digest in hashes.items():
-        require(file_hash(key) == digest, f"Experiment input changed: {key}")
+        require(file_hash(repo_path(key)) == digest, f"Experiment input changed: {key}")
     for key, digest in source_hashes.items():
-        require(file_hash(v2.ROOT / key) == digest, f"Implementation changed: {key}")
+        require(source_compatible(key, digest), f"Implementation changed: {key}")
     save_json(output / "predictions_manifest.json", rows)
     save_json(output / "config.json", {"protocol_version": "2026-11-04-snorkel-holdout-v1",
-              "source_path": source, "data_path": data, "dataset": dataset, "split_seed": split_seed,
+              "source_path": repo_relative(source), "data_path": repo_relative(data), "dataset": dataset, "split_seed": split_seed,
               "label_model": protocol["label_model"], "source_sha256": source_hashes, "input_sha256": hashes,
               "new_label_queries": 0, "rule_refits": 0, "test_used_for_fitting": False,
               "train_id_sha256": list_hash(train_ids), "test_id_sha256": list_hash(frames["test"].id.tolist()),
@@ -170,7 +173,7 @@ def main(argv=None):
     for name in ("source", "data", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args(argv)
-    source, data, output = (p.resolve() for p in (args.source, args.data, args.output))
+    source, data, output = (repo_path(p) for p in (args.source, args.data, args.output))
     require(not output.is_relative_to(source), "Use a new directory outside the source run")
     output.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()

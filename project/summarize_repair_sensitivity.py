@@ -12,6 +12,7 @@ import json
 import math
 from numbers import Real
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path
 import shutil
 import statistics
 
@@ -33,11 +34,11 @@ def require(condition, message):
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(repo_path(path).read_text(encoding="utf-8"))
 
 
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(repo_path(path).read_bytes()).hexdigest()
 
 
 def row_key(row):
@@ -84,7 +85,7 @@ def validate_rows(rows):
 
 
 def validate_run(path):
-    root = Path(path).resolve()
+    root = repo_path(path)
     names = ("status.json", "config.json", "protocol_snapshot.json", "results.json")
     loaded = {name: read_json(root / name) for name in names}
     status, config, protocol = (loaded[name] for name in names[:3])
@@ -110,7 +111,7 @@ def validate_run(path):
     rows = loaded["results.json"]
     validate_rows(rows)
     return {"path": root, "rows": rows, "config": config, "protocol": protocol,
-            "input_sha256": {name: sha256(root / name) for name in names}}
+            "input_sha256": {repo_relative(root / name): sha256(root / name) for name in names}}
 
 
 def sign(value):
@@ -178,7 +179,7 @@ def aggregate(rows):
 
 
 def write_csv(path, rows):
-    with Path(path).open("w", encoding="utf-8", newline="") as handle:
+    with repo_path(path).open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
@@ -247,7 +248,7 @@ def write_summary(output, tables):
 
 
 def summarize(input_path, output_path):
-    source, output = Path(input_path).resolve(), Path(output_path).resolve()
+    source, output = repo_path(input_path), repo_path(output_path)
     if output.exists() and any(output.iterdir()):
         raise FileExistsError("Use a new/empty report directory; existing results are preserved")
     require(output != source and source not in output.parents,
@@ -267,14 +268,14 @@ def summarize(input_path, output_path):
     write_summary(output, tables)
     # Refuse to certify a report if its input files changed during generation.
     for name, digest in run["input_sha256"].items():
-        require(sha256(source / name) == digest, f"Source changed during summary: {name}")
+        require(sha256(name) == digest, f"Source changed during summary: {name}")
     manifest = {"status": "completed", "created_utc": datetime.now(timezone.utc).isoformat(),
-                "source_run": str(source), "protocol_version": VERSION,
+                "source_run": repo_relative(source), "protocol_version": VERSION,
                 "input_sha256": run["input_sha256"],
                 "recorded_experiment_source_sha256": run["config"]["source_sha256"],
                 "report_source_sha256": {"project/summarize_repair_sensitivity.py": sha256(__file__)},
                 "new_label_queries": 0, "refits": 0,
-                "output_sha256": {path.name: sha256(path) for path in sorted(output.iterdir()) if path.is_file()}}
+                "output_sha256": {repo_relative(path): sha256(path) for path in sorted(output.iterdir()) if path.is_file()}}
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return tables
 

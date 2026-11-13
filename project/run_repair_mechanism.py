@@ -6,6 +6,7 @@ declared weighting policy; none is a pure coverage effect or correction count.
 from __future__ import annotations
 
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path
 import hashlib
 import json
 import shutil
@@ -232,9 +233,9 @@ def fit_all(prepared, protocol, output):
                             'seed': seed, 'budget': budget, 'weighting': weighting, 'arm': arm, 'query_count': budget,
                             **training, 'repair_status': cell['repair_status'],
                             'source_C_selection_status': cell['source_C_selection_status'],
-                            'prediction_file': path.relative_to(output).as_posix(), 'prediction_sha256': common.sha(path),
+                            'prediction_file': repo_relative(path), 'prediction_sha256': common.sha(path),
                             'prediction_saved_utc': common.utc(),
-                            'targets_file': (model_dir / 'training_targets.npz').relative_to(output).as_posix(),
+                            'targets_file': repo_relative(model_dir / 'training_targets.npz'),
                             'targets_sha256': common.sha(model_dir / 'training_targets.npz')})
                 print(f'{dataset} seed={seed} B={budget}: fitted 8 arms/tracks with C={cell["source_selected_C"]}', flush=True)
     require(len(pending) == protocol['model_rows'], 'Incomplete mechanism model grid')
@@ -251,7 +252,7 @@ def verify_parity(pending, prepared, protocol, output):
         source_dir = item['source'] / f"seed_{row['seed']}" / f"budget_{row['budget']}"
         source_method = 'Weak_Gold' if row['arm'] == 'original' else 'Repair_Gold'
         old = common.prediction_values(source_dir / f'{source_method}_test_predictions.csv', item['split']['test_ids'])
-        new = common.prediction_values(output / row['prediction_file'], item['split']['test_ids'])
+        new = common.prediction_values(artifact_path(row['prediction_file'], output), item['split']['test_ids'])
         require(np.array_equal(old, new), f'V2 endpoint prediction mismatch: {row["prediction_file"]}')
         checks.append({key: row[key] for key in ('dataset', 'seed', 'budget', 'C', 'weighting', 'arm')})
     require(len(checks) == protocol['endpoint_parities'], 'Missing endpoint parity checks')
@@ -290,7 +291,7 @@ def main(argv=None):
     parser = common.parser()
     parser.description = __doc__
     args = parser.parse_args(argv)
-    output = args.output.resolve()
+    output = repo_path(args.output)
     if output.exists() and any(output.iterdir()):
         raise FileExistsError('Use a new/empty output directory; existing evidence is preserved')
     protocol = load_protocol()
@@ -306,7 +307,7 @@ def main(argv=None):
         sources = {relative: common.sha(ROOT / relative) for relative in prepared['sms']['config']['source_sha256']}
         for path in (Path(__file__), PROTOCOL_PATH, Path(common.__file__), ROOT / 'project/summarize_budget_v2.py'):
             sources[path.relative_to(ROOT).as_posix()] = common.sha(path)
-        save_json(output / 'config.json', {'protocol_version': VERSION, 'protocol': protocol, 'arguments': vars(args),
+        save_json(output / 'config.json', {'protocol_version': VERSION, 'protocol': protocol, 'arguments': {k: repo_relative(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
             'source_sha256': sources, 'input_sha256': paths, 'environment': environment_record(),
             'new_label_queries': 0, 'rule_refits': 0, 'label_model_refits': 0, 'new_C_selections': 0,
             'started_utc': common.utc()})

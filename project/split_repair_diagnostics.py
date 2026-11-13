@@ -1,5 +1,6 @@
 """Verify rule outputs on the paid feedback and report repair costs for both splits."""
 from __future__ import annotations
+from project.portable_paths import repo_path
 
 import argparse
 import csv
@@ -68,8 +69,8 @@ def main():
         parser.add_argument(f"--{dataset}-input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New CSV file")
     args = parser.parse_args()
-    current = {d: getattr(args, f"{d}_input").resolve() for d in ("sms", "agnews")}
-    original = {d: Path(read_json(root / "config.json")["reference_path"]) for d, root in current.items()}
+    current = {d: repo_path(getattr(args, f"{d}_input")) for d in ("sms", "agnews")}
+    original = {d: repo_path(read_json(root / "config.json")["reference_path"]) for d, root in current.items()}
     rows = collect_diagnostics({"original": original, "new": current})
     with args.output.open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))

@@ -179,9 +179,9 @@ class MechanismSummaryTests(unittest.TestCase):
             manifest = report.read_json(output / "manifest.json")
             self.assertEqual(manifest["new_label_queries"], 0)
             self.assertEqual(manifest["refits"], 0)
-            self.assertEqual(manifest["input_sha256"]["results.json"], digest)
+            self.assertEqual(manifest["input_sha256"][report.repo_relative(source / "results.json")], digest)
             for name, expected in manifest["output_sha256"].items():
-                self.assertEqual(report.sha256(output / name), expected)
+                self.assertEqual(report.sha256(name), expected)
             summary = (output / "SUMMARY.md").read_text(encoding="utf-8")
             self.assertIn("0 / 24 source cells", summary)
             self.assertIn("not known corrections", summary)

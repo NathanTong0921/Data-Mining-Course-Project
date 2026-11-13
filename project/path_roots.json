@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "purpose": "Recognize the origin of immutable historical artifacts and map their relative suffix into the current checkout. Never open the old root or search other directories.",
+  "legacy_roots": ["E:/data mining/Data-Mining-Course-Project"]
+}

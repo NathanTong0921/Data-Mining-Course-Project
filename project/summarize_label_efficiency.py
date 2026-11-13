@@ -3,6 +3,7 @@
 No fitting or label access. All areas use only the observed 20..150 interval.
 """
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 from collections import defaultdict
@@ -177,13 +178,14 @@ def main(argv=None):
     parser.add_argument('--timing-input', action='append', default=[], help='STUDY=timings.csv/json')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
+    args.output = repo_path(args.output)
     hashes = {}
     def collect(specs):
         combined = []
         for spec in specs:
             study, filename = spec.split('=', 1)
-            path = Path(filename).resolve()
-            hashes[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+            path = repo_path(filename)
+            hashes[repo_relative(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
             combined.extend({**row, 'study': study} for row in read_rows(path))
         return combined
     input_rows = collect(args.input)
@@ -226,7 +228,7 @@ def main(argv=None):
                     'runtime':'Wall time, not CPU time. Inclusive stages must not be summed with their children. Historic measurements and frozen-encoder cost are reported separately.',
                     'new_label_queries':0, 'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     for filename, digest in hashes.items():
-        if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != digest:
+        if hashlib.sha256(repo_path(filename).read_bytes()).hexdigest() != digest:
             raise ValueError('Input changed during summarization')
     (args.output/'verification.json').write_text(json.dumps(verification, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({k:v for k,v in verification.items() if k not in ('input_sha256',)}))

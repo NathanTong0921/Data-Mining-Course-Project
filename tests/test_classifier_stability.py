@@ -58,7 +58,8 @@ class ClassifierStabilityTests(unittest.TestCase):
     def test_paid_reader_never_parses_beyond_requested_prefix(self):
         lines = [json.dumps({"id": "a", "label": 0, "cumulative_unique_queries": 1}),
                  "THIS FUTURE LINE IS INVALID JSON"]
-        with patch.object(Path, "open", return_value=io.StringIO("\n".join(lines))):
+        with patch("project.classifier_stability.repo_path", side_effect=Path), \
+             patch.object(Path, "open", return_value=io.StringIO("\n".join(lines))):
             paid = read_paid_prefix(Path("synthetic.jsonl"), 1, ["a", "b"], ["a", "b"])
         self.assertEqual(paid, [{"id": "a", "position": 0, "label": 0}])
 
@@ -82,10 +83,12 @@ class ClassifierStabilityTests(unittest.TestCase):
         entries = [{"id": "a", "label": 0, "cumulative_unique_queries": 1},
                    {"id": "a", "label": 1, "cumulative_unique_queries": 2}]
         text = "\n".join(map(json.dumps, entries))
-        with patch.object(Path, "open", return_value=io.StringIO(text)):
+        with patch("project.classifier_stability.repo_path", side_effect=Path), \
+             patch.object(Path, "open", return_value=io.StringIO(text)):
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 read_paid_prefix(Path("synthetic.jsonl"), 2, ["a", "b"])
-        with patch.object(Path, "open", return_value=io.StringIO(text)):
+        with patch("project.classifier_stability.repo_path", side_effect=Path), \
+             patch.object(Path, "open", return_value=io.StringIO(text)):
             with self.assertRaisesRegex(ValueError, "query-order"):
                 read_paid_prefix(Path("synthetic.jsonl"), 1, ["a", "b"], ["b", "a"])
 

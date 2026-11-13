@@ -24,6 +24,7 @@ from project.classifier_stability import (
     fit_model, read_paid_prefix, select_c_from_paid_gold, source_targets,
 )
 from project.prepare_data import AUTHOR_DATASETS
+from project.portable_paths import repo_path, repo_relative
 from project.run_experiments import (
     QueryOracle, classification_metrics, environment_record, feature_frame,
     fit_weak_labels, load_data, partition_indices, random_order, rule_stats,
@@ -40,6 +41,7 @@ SOURCE_FILES = (
     "project/budget_repair.py", "project/adapter.py", "project/repair_worker.py",
     "project/classifier_stability.py", "project/replay_class_balanced.py",
     "project/run_experiments.py", "project/prepare_data.py",
+    "project/portable_paths.py",
 )
 
 
@@ -92,7 +94,7 @@ def validate_data_manifest(path: Path, dataset: str) -> dict:
             or manifest.get("raw_rows") != spec["rows"]
             or manifest.get("csv_sha256") != file_sha256(path)):
         raise ValueError("Input or manifest differs from the prepared author dataset")
-    return {"path": str(manifest_path.resolve()), "sha256": file_sha256(manifest_path),
+    return {"path": repo_relative(manifest_path), "sha256": file_sha256(manifest_path),
             "content": manifest}
 
 
@@ -338,7 +340,7 @@ def main(argv=None):
     if args.label_model_epochs < 1 or any(not np.isfinite(getattr(args, key)) or getattr(args, key) <= 0
                                          for key in ("solver_seconds", "startup_seconds", "repair_seconds")):
         raise ValueError("Epochs and time limits must be finite and positive")
-    args.data, args.output = args.data.resolve(), args.output.resolve()
+    args.data, args.output = repo_path(args.data), repo_path(args.output)
     if args.output.exists() and any(args.output.iterdir()):
         raise FileExistsError("Use a new/empty output directory; previous results and query ledgers are preserved")
     protocol = load_protocol(args.dataset)

@@ -1,5 +1,6 @@
 """Fit the frozen MiniLM comparison using supervision generated on the second split."""
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 import time
@@ -60,11 +61,11 @@ def load_current(dataset, folder, data_path, old_folder, inputs):
             "Unexpected dataset, query grid or training settings")
     manifest = validate_data_manifest(data_path, dataset)
     require(manifest["content"] == config["data_manifest"]["content"], "Changed author corpus")
-    inputs[str(data_path)] = manifest["content"]["csv_sha256"]
-    inputs[manifest["path"]] = manifest["sha256"]
+    inputs[repo_relative(data_path)] = manifest["content"]["csv_sha256"]
+    inputs[repo_relative(manifest["path"])] = manifest["sha256"]
     old_split_path = old_folder / "split.json"
-    inputs[str(old_split_path)] = replay.sha(old_split_path)
-    require(config["reference_sha256"]["split.json"] == inputs[str(old_split_path)],
+    inputs[repo_relative(old_split_path)] = replay.sha(old_split_path)
+    require(config["reference_sha256"]["split.json"] == inputs[repo_relative(old_split_path)],
             "Old split differs from the recorded reference")
     split = files.read("split.json")
     require(files.read("split_overlap.json") == split_run.split_overlap(replay.read_json(old_split_path), split),
@@ -72,7 +73,7 @@ def load_current(dataset, folder, data_path, old_folder, inputs):
     frames = feature_frames(data_path, folder / "split.json")
     train_ids = frames["train"].id.tolist()
     baseline_path = folder / "train_baseline_labels.npz"
-    inputs[str(baseline_path)] = replay.sha(baseline_path)
+    inputs[repo_relative(baseline_path)] = replay.sha(baseline_path)
     original, shape = cache_labels(baseline_path, train_ids, with_ids=True)
 
     cells = {}
@@ -81,7 +82,7 @@ def load_current(dataset, folder, data_path, old_folder, inputs):
         order = files.read(seed_dir / "query_order.json")["ids"]
         validate_saved_query_prefix(order, train_ids, max(split_run.BUDGETS), seed)
         ledger = folder / seed_dir / "query_ledger.jsonl"
-        inputs[str(ledger)] = replay.sha(ledger)
+        inputs[repo_relative(ledger)] = replay.sha(ledger)
         for budget in split_run.BUDGETS:
             cell_dir = seed_dir / f"budget_{budget}"
             paid = read_paid_prefix(ledger, budget, train_ids, expected_order=order[:budget])
@@ -96,11 +97,11 @@ def load_current(dataset, folder, data_path, old_folder, inputs):
                     and repair["seed"] == seed and repair["query_count"] == budget,
                     "Rule repair identity differs from the new cell")
             cache = folder / cell_dir / "train_repaired_labels.npz"
-            inputs[str(cache)] = replay.sha(cache)
+            inputs[repo_relative(cache)] = replay.sha(cache)
             repaired, _ = cache_labels(cache, train_ids, expected_shape=shape, with_ids=True)
             cells[(seed, budget)] = {"paid": paid, "repaired": repaired, "source_selected_C": c_selection["selected_C"],
                                      "repair_status": repair["status"]}
-    inputs.update({str(folder / p): h for p, h in files.hashes.items()})
+    inputs.update({repo_relative(folder / p): h for p, h in files.hashes.items()})
     return {**frames, "dataset": dataset, "split": split, "source": folder, "config": config,
             "data_path": data_path, "original": original, "cells": cells}
 
@@ -113,11 +114,11 @@ def main(argv=None):
     parser.add_argument("--vectors", type=Path, required=True, help="Root of the original frozen MiniLM exports")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
-    root = args.output.resolve()
-    sources = {d: getattr(args, f"{d}_input").resolve() for d in DATASETS}
-    old_sources = {d: getattr(args, f"old_{d}_input").resolve() for d in DATASETS}
-    data = {d: getattr(args, f"{d}_data").resolve() for d in DATASETS}
-    for source in (*sources.values(), *old_sources.values(), args.vectors.resolve()):
+    root = repo_path(args.output)
+    sources = {d: repo_path(getattr(args, f"{d}_input")) for d in DATASETS}
+    old_sources = {d: repo_path(getattr(args, f"old_{d}_input")) for d in DATASETS}
+    data = {d: repo_path(getattr(args, f"{d}_data")) for d in DATASETS}
+    for source in (*sources.values(), *old_sources.values(), repo_path(args.vectors)):
         require(not root.is_relative_to(source), "Use a separate output folder")
     root.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
@@ -137,12 +138,14 @@ def main(argv=None):
             prepared[d] = current
             old = feature_frames(data[d], old_sources[d] / "split.json")
             old_item = {**old, "source": old_sources[d], "data_path": data[d]}
-            original = rep.load_vectors(args.vectors.resolve() / d, old_item, encoder, inputs)
+            original = rep.load_vectors(repo_path(args.vectors) / d, old_item, encoder, inputs)
             matrices[d] = reindex_vectors(old, original, current)
             alignment[d] = {p: {"rows": len(current[p]), "ordered_ids_sha256": list_hash(current[p].id.tolist()),
                                 "ordered_texts_sha256": list_hash(current[p].text.tolist())} for p in ("train", "test")}
-        source_hashes = prepared["sms"]["config"]["source_sha256"].copy()
-        require(source_hashes == prepared["agnews"]["config"]["source_sha256"], "Mixed budget implementations")
+        historical_sources = prepared["sms"]["config"]["source_sha256"].copy()
+        require(historical_sources == prepared["agnews"]["config"]["source_sha256"], "Mixed budget implementations")
+        require(all(source_compatible(p, h) for p, h in historical_sources.items()), "Unknown historical source change")
+        source_hashes = {p: replay.sha(repo_path(p)) for p in historical_sources}
         for filename in ("run_split_representation.py", "run_representation.py", "encode_minilm.py",
                          "run_repair_sensitivity.py", "summarize_budget_v2.py", rep.PROTOCOL.name):
             rel = f"project/{filename}"
@@ -150,7 +153,7 @@ def main(argv=None):
         for rel, digest in source_hashes.items():
             require(replay.sha(replay.ROOT / rel) == digest, f"Source changed: {rel}")
         save_json(root / "config.json", {"protocol": protocol, "outer_split_seed": split_run.SPLIT_SEED,
-                  "source_paths": sources, "data_paths": data, "input_sha256": inputs, "source_sha256": source_hashes,
+                  "source_paths": {d: repo_relative(p) for d, p in sources.items()}, "data_paths": {d: repo_relative(p) for d, p in data.items()}, "input_sha256": inputs, "source_sha256": source_hashes,
                   "arguments": vars(args), "environment": environment_record(), "new_label_queries": 0,
                   "rule_refits": 0, "label_model_refits": 0, "new_C_selections": 0, "vector_alignment": alignment})
         for d in DATASETS:

@@ -3,6 +3,7 @@ import argparse
 import csv
 import math
 from pathlib import Path
+from project.portable_paths import repo_path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -72,4 +73,4 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, required=True, help="summary_by_budget.csv")
     parser.add_argument("--output", type=Path, required=True, help="New PNG destination")
     args = parser.parse_args()
-    draw(args.input, args.output)
+    draw(repo_path(args.input), repo_path(args.output))

@@ -29,6 +29,7 @@ from project.repair_worker import tree_fingerprint
 from project.run_experiments import QueryOracle, feature_frame, grouped_split, load_data, random_order, save_json, environment_record
 from project.run_snorkel_holdout import hard_labels
 from project.summarize_snorkel_holdout import binary_metrics
+from project.portable_paths import repo_path, repo_relative, artifact_path, source_compatible
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '2026-11-10-robustness-extension-v1'
@@ -50,13 +51,14 @@ def require(condition, message):
 
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    return json.loads(repo_path(path, root=ROOT).read_text(encoding='utf-8-sig'))
 
 
 def sources():
     paths = set(v2.SOURCE_FILES) | {'project/run_snorkel_holdout.py', 'project/encode_minilm.py',
         'project/summarize_snorkel_holdout.py', 'project/summarize_representation.py',
-        'project/budget_protocol_imdb.json', 'project/run_robustness_extension.py'}
+        'project/budget_protocol_imdb.json', 'project/run_robustness_extension.py',
+        'project/portable_paths.py', 'project/path_roots.json'}
     paths.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'rulecleaner_src').glob('*.py'))
     return {p: file_hash(ROOT / p) for p in sorted(paths)}
 
@@ -88,8 +90,8 @@ class Evidence:
         self.manifests = {}
 
     def check(self, path, expected=None):
-        path = Path(path).resolve()
-        key = str(path)
+        path = repo_path(path, root=ROOT)
+        key = repo_relative(path, root=ROOT)
         digest = file_hash(path)
         require(expected is None or digest == expected, f'Changed evidence: {path}')
         require(key not in self.hashes or self.hashes[key] == digest, f'Input changed during run: {path}')
@@ -101,14 +103,15 @@ class Evidence:
         return read(path)
 
     def manifest(self, base):
-        key = str(base)
+        base = repo_path(base, root=ROOT)
+        key = repo_relative(base, root=ROOT)
         if key not in self.manifests:
             config = self.json(base / 'config.json')
             require(self.json(base / 'status.json')['status'] == 'completed', 'Incomplete historical predictions')
             for path, digest in config['input_sha256'].items():
                 self.check(path, digest)
             rows = self.json(base / 'predictions_manifest.json')
-            self.manifests[key] = {str((base / row['prediction_file']).resolve()): row for row in rows}
+            self.manifests[key] = {repo_relative(artifact_path(row['prediction_file'], base, root=ROOT), root=ROOT): row for row in rows}
         return self.manifests[key]
 
 
@@ -126,11 +129,12 @@ def check_legacy(source, dataset, split, data_manifest, train, test, evidence):
     require(ids['train_ids'] == train.id.tolist() and ids['test_ids'] == test.id.tolist(), 'Historical partition differs')
     differences = []
     for path, expected in config['source_sha256'].items():
-        actual = file_hash(ROOT / path)
+        actual = file_hash(repo_path(path, root=ROOT))
         if actual != expected:
-            require(KNOWN_EXTENSIONS.get(path) == (expected, actual), f'Unrecognized historical source change: {path}')
-            differences.append({'path': path, 'historical_sha256': expected, 'current_sha256': actual})
-    return {'source': str(source), 'known_source_extensions': differences,
+            require(KNOWN_EXTENSIONS.get(path) == (expected, actual)
+                    or source_compatible(path, expected, actual, root=ROOT), f'Unrecognized historical source change: {path}')
+            differences.append({'path': repo_relative(path, root=ROOT), 'historical_sha256': expected, 'current_sha256': actual})
+    return {'source': repo_relative(source, root=ROOT), 'known_source_extensions': differences,
         'compatibility': 'Historical artifacts remain fingerprinted. Every replayed prediction and LF matrix must match; differences are not silently ignored.'}
 
 
@@ -148,7 +152,7 @@ def vectors(dataset, data_path, train, test, evidence):
         order = record['ids']
         require(list_hash(order) == record['ids_sha256'] and set(order) <= set(combined.index), 'Vector IDs differ')
         require(list_hash(combined.loc[order, 'text'].tolist()) == record['texts_sha256'], 'Vector cleaned texts differ')
-        path = base / record['file']
+        path = artifact_path(record['file'], base, root=ROOT)
         evidence.check(path, record['sha256'])
         array = np.load(path, allow_pickle=False)
         require(array.shape == (len(order), 384) and array.dtype == np.float32 and np.isfinite(array).all()
@@ -219,11 +223,11 @@ def save_prediction(folder, rep, method, ids, prediction, metadata, historical=N
     path = folder / name
     pd.DataFrame({'id': ids, 'prediction': prediction}).to_csv(path, index=False)
     row = {**metadata, 'representation': rep, 'method': method,
-        'prediction_file': str(path.resolve()), 'prediction_sha256': file_hash(path)}
+        'prediction_file': repo_relative(path, root=ROOT), 'prediction_sha256': file_hash(path)}
     if historical is not None:
         old_path, base = historical
         if base is not None:
-            recorded = evidence.manifest(base)[str(old_path.resolve())]
+            recorded = evidence.manifest(base)[repo_relative(old_path, root=ROOT)]
             evidence.check(old_path, recorded['prediction_sha256'])
             require(recorded['paid_ids_sha256'] == row['paid_ids_sha256'], 'Historical paid IDs differ')
         else:
@@ -231,14 +235,14 @@ def save_prediction(folder, rep, method, ids, prediction, metadata, historical=N
         old = pd.read_csv(old_path, dtype={'id': str})
         require(old.id.tolist() == ids and np.array_equal(old.prediction.to_numpy(), prediction),
             f'Historical prediction parity failed: {old_path}')
-        row.update(historical_prediction_file=str(old_path), historical_prediction_sha256=file_hash(old_path), parity=True)
+        row.update(historical_prediction_file=repo_relative(old_path, root=ROOT), historical_prediction_sha256=file_hash(old_path), parity=True)
     return row
 
 
 def seal(folder, rows, timing, extra=None):
     save_json(folder / 'predictions.json', rows)
     save_json(folder / 'timings.json', timing)
-    hashes = {p.relative_to(folder).as_posix(): file_hash(p) for p in folder.rglob('*')
+    hashes = {repo_relative(p, root=ROOT): file_hash(p) for p in folder.rglob('*')
               if p.is_file() and p.name != 'complete.json' and not p.name.endswith(('.log', '.tmp'))}
     save_json(folder / 'complete.json', {'status': 'completed', 'files': hashes, **(extra or {})})
 
@@ -248,26 +252,45 @@ def unseal(folder):
     if not marker.exists():
         return None
     for path, digest in read(marker)['files'].items():
-        require(file_hash(folder / path) == digest, f'Resumed artifact changed: {folder / path}')
-    return read(folder / 'predictions.json'), read(folder / 'timings.json')
+        require(file_hash(artifact_path(path, folder, root=ROOT)) == digest, f'Resumed artifact changed: {path}')
+    rows = read(folder / 'predictions.json')
+    for row in rows:
+        for key in ('prediction_file', 'historical_prediction_file'):
+            if row.get(key):
+                row[key] = repo_relative(row[key], root=ROOT)
+    return rows, read(folder / 'timings.json')
+
+
+def compatible_resume(recorded, current):
+    """Normalize only storage locators and explicitly audited source revisions."""
+    before, after = dict(recorded), dict(current)
+    before['data_path'] = repo_relative(before['data_path'], root=ROOT)
+    after['data_path'] = repo_relative(after['data_path'], root=ROOT)
+    old_sources, new_sources = before.pop('source_sha256'), after.pop('source_sha256')
+    require(before == after, 'Resume configuration/source changed')
+    for mapping in (old_sources, new_sources):
+        for path, digest in mapping.items():
+            require(source_compatible(path, digest, root=ROOT), f'Resume source changed: {path}')
+    return True
 
 
 def run(args):
-    dataset, split, output = args.dataset, args.split_seed, args.output.resolve()
-    data_path = (args.data or ROOT / 'data' / f'{dataset}.csv').resolve()
+    dataset, split, output = args.dataset, args.split_seed, repo_path(args.output, root=ROOT)
+    data_path = repo_path(args.data or f'data/{dataset}.csv', root=ROOT)
     manifest = v2.validate_data_manifest(data_path, dataset)
     protocol = v2.load_protocol(dataset)
     protocol['split']['seed'] = split
     current = sources()
     config = {'version': VERSION, 'dataset': dataset, 'split_seed': split, 'seeds': args.seeds,
         'budgets': args.budgets, 'protocol': protocol, 'source_sha256': current,
-        'data_path': str(data_path), 'data_sha256': file_hash(data_path),
+        'data_path': repo_relative(data_path, root=ROOT), 'data_sha256': file_hash(data_path),
         'representations': ['tfidf', 'minilm'], 'policy': 'random', 'numeric_threads': 1,
         'force_fresh': args.force_fresh, 'timing_mode': args.timing_mode,
         'development_evaluation': True, 'new_initial_rules': False,
         'C_policy': 'Paid Direct-only TF-IDF CV, common to all six LR fits; unchanged from original experiments.'}
     if (output / 'config.json').exists():
-        require(args.resume and read(output / 'config.json') == config, 'Resume configuration/source changed')
+        require(args.resume, 'Resume configuration/source changed')
+        compatible_resume(read(output / 'config.json'), config)
     else:
         require(not output.exists() or not any(output.iterdir()), 'Use a fresh output or --resume')
         output.mkdir(parents=True, exist_ok=True)
@@ -364,7 +387,7 @@ def run(args):
                     repaired_rules = pickle.load(f)
                 require(tree_fingerprint(repaired_rules)['sha256'] == diag['effective_tree_sha256'], 'Changed repaired trees')
                 cached_matrix, expected = load_cache(src / 'train_repaired_labels.npz', train.id.tolist(), evidence)
-                save_json(folder / 'historical_source.json', {'source': str(src), 'query_ledger': str(legacy / f'seed_{seed}/query_ledger.jsonl')})
+                save_json(folder / 'historical_source.json', {'source': repo_relative(src, root=ROOT), 'query_ledger': repo_relative(legacy / f'seed_{seed}/query_ledger.jsonl', root=ROOT)})
             else:
                 with timer.measure('selection_random_and_query_receipt'):
                     oracle.query(ids, purpose='A2_shared_CV_repair_and_all_classifiers', checkpoint=budget)
@@ -422,14 +445,14 @@ def run(args):
     require(len(pending) == expected_count, 'Incomplete A2 grid')
     require(sources() == current, 'Implementation changed during experiment')
     for path, digest in evidence.hashes.items():
-        require(file_hash(path) == digest, f'Historical evidence changed: {path}')
+        require(file_hash(repo_path(path, root=ROOT)) == digest, f'Historical evidence changed: {path}')
     save_json(output / 'predictions_manifest.json', pending)
     save_json(output / 'input_fingerprints.json', evidence.hashes)
     save_json(output / 'evaluation_boundary.json', {'all_requested_fits_saved': True, 'models': len(pending),
         'test_used_for_selection': False, 'truth_used_only_by_curator_scoring': True})
     rows = []
     for row in pending:
-        path = Path(row['prediction_file'])
+        path = repo_path(row['prediction_file'], root=ROOT)
         require(file_hash(path) == row['prediction_sha256'], 'Prediction file changed')
         frame = pd.read_csv(path, dtype={'id': str})
         require(frame.id.tolist() == test.id.tolist(), 'Prediction test IDs differ')

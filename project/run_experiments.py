@@ -27,6 +27,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, recall_score
 from sklearn.model_selection import GroupShuffleSplit
+from project.portable_paths import repo_path, repo_relative
 
 
 PROTOCOL_VERSION = "1.0"
@@ -56,7 +57,7 @@ def jsonable(value):
     if isinstance(value, float) and not np.isfinite(value):
         return None
     if isinstance(value, Path):
-        return str(value)
+        return repo_relative(value)
     return value
 
 
@@ -538,8 +539,8 @@ def main(argv=None):
     for name in ["lf_acc_thresh", "instance_acc_thresh", "min_non_abstain_thresh"]:
         if not 0 <= getattr(args, name) <= 1:
             raise ValueError(f"{name} must be in [0,1]")
-    args.data = args.data.resolve()
-    args.output = args.output.resolve()
+    args.data = repo_path(args.data)
+    args.output = repo_path(args.output)
     if args.output.exists() and any(args.output.iterdir()):
         raise FileExistsError("Use a new/empty output directory to preserve prior runs and query ledgers")
     args.output.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,6 @@
 """Re-score a completed single-dataset representation and Snorkel comparison."""
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path
 
 import argparse
 from pathlib import Path
@@ -17,7 +18,7 @@ def main(argv=None):
         parser.add_argument("--" + name, required=True, type=Path)
     args = parser.parse_args(argv)
     source, representation, snorkel, data, output = (
-        getattr(args, name).resolve()
+        repo_path(getattr(args, name))
         for name in ("source", "representation", "snorkel", "data", "output"))
     checked = validate_run(source, [20, 50, 100, 150], [1, 2, 3])
     dataset = checked["dataset"]
@@ -36,20 +37,20 @@ def main(argv=None):
             require(status["result_rows"] == 74
                     and config["protocol"] == replay.read_json(root / "protocol_snapshot.json"),
                     "Incomplete LR results or changed protocol")
-            fingerprints[str(root / "protocol_snapshot.json")] = replay.sha(root / "protocol_snapshot.json")
+            fingerprints[repo_relative(root / "protocol_snapshot.json")] = replay.sha(root / "protocol_snapshot.json")
         else:
             require(status["model_rows"] == 13 and config["test_id_sha256"] == list_hash(ids)
                     and config["test_used_for_fitting"] is False, "Changed Snorkel test boundary")
         source_path = (config["source_paths"][dataset] if kind == "lr" else config["source_path"])
         data_path = (config["data_paths"][dataset] if kind == "lr" else config["data_path"])
-        require(Path(source_path).resolve() == source and Path(data_path).resolve() == data,
+        require(repo_path(source_path) == source and repo_path(data_path) == data,
                 "Models came from different source runs or data")
         for path, digest in config["input_sha256"].items():
             require(replay.sha(path) == digest, f"Changed input {path}")
-            fingerprints[path] = digest
+            fingerprints[repo_relative(path)] = digest
         manifests[kind] = replay.read_json(root / "predictions_manifest.json")
         for name in ("config.json", "status.json", "predictions_manifest.json"):
-            fingerprints[str(root / name)] = replay.sha(root / name)
+            fingerprints[repo_relative(root / name)] = replay.sha(root / name)
     expected_cells = {(s, b) for s in (1, 2, 3) for b in (20, 50, 100, 150)}
     lr_expected = {(None, 0, "Weak", r) for r in ("tfidf", "minilm")}
     lr_expected |= {(s, b, m, r) for s, b in expected_cells
@@ -69,9 +70,9 @@ def main(argv=None):
                         "Unverified training replay or different sample counts")
             require(key not in seen, "Duplicate prediction cell")
             seen.add(key)
-            path = root / row["prediction_file"]
+            path = artifact_path(row["prediction_file"], root)
             require(replay.sha(path) == row["prediction_sha256"], "Prediction hash mismatch")
-            fingerprints[str(path)] = row["prediction_sha256"]
+            fingerprints[repo_relative(path)] = row["prediction_sha256"]
             predictions[(kind, *key)] = replay.prediction_values(path, ids)
             paid = []
             if row["budget"]:
@@ -84,7 +85,7 @@ def main(argv=None):
     truth = replay.read_test_truth(data, ids)
     metrics = {key: binary_metrics(truth, values) for key, values in predictions.items()}
     results_path = representation / "results.json"
-    fingerprints[str(results_path)] = replay.sha(results_path)
+    fingerprints[repo_relative(results_path)] = replay.sha(results_path)
     seen_results = set()
     for row in replay.read_json(results_path):
         key = ("lr", row["seed"], row["budget"], row["method"], row["representation"])
@@ -126,7 +127,7 @@ def main(argv=None):
         "status": "passed", "dataset": dataset, "test_rows": len(ids),
         "lr_predictions": len(lr_expected), "snorkel_predictions": len(sn_expected),
         "paid_prefixes": len(expected_cells), "new_label_queries": 0,
-        "source_path": source, "input_sha256": fingerprints,
+        "source_path": repo_relative(source), "input_sha256": fingerprints,
         "scorer_sha256": replay.sha(__file__)})
     print(f"Verified {len(predictions)} predictions and {len(paired)} matched comparisons.", flush=True)
 

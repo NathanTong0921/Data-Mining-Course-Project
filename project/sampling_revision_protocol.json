@@ -1,0 +1,20 @@
+{
+  "version": "2026-11-10-sampling-revision-v1",
+  "datasets": ["sms", "agnews"],
+  "split_seed": 20261012,
+  "budgets": [20, 50, 100, 150],
+  "seeds": [1, 2, 3, 4, 5],
+  "main_policies": ["random", "predicted_stratified", "direct_uncertainty"],
+  "oracle_policies": ["oracle_true_stratified", "oracle_paper_feedback"],
+  "cold_start": 20,
+  "batch_size": 10,
+  "features": {"representation": "tfidf", "ngram_range": [1, 2], "max_features": 20000, "min_df": 1, "lowercase": false, "sublinear_tf": true},
+  "predicted_stratified": "Frozen ORIGINAL training-pool Snorkel predictions define strata -1/0/1. Remove the shared random 20, order each stratum by the common seeded random permutation, then consume one member per stratum in round-robin order -1,0,1 until exhausted. Skip exhausted strata. Batches consume prefixes of this fixed sequence. No true labels or repaired predictions enter this policy.",
+  "direct_uncertainty": "Unchanged active-extension Direct-only entropy controller: current paid prefix, grouped paid-only CV C=100/1000/10000, deterministic random tie ranks, random continuation for a one-class paid prefix.",
+  "oracle_true_stratified": "Privileged control: inspect every training label; interleave true classes 0/1 in equally allocated round-robin order, transferring exhausted-stratum quota. Starts from B=0 without the main policies' random cold start. Selected feedback count is not the true inspection cost.",
+  "oracle_paper_feedback": "Privileged author-style control: original Snorkel predicts the training pool; exclude all-abstain rows, inspect all covered training labels, split correct/wrong, and sample B/2 from each with pandas.sample(random_state=seed). Draws have nested sets, but each checkpoint orders all correct feedback before all wrong feedback to match the author. Requires enough examples in both strata; no quota redistribution. This is NOT random 25 followed by 25 errors and NOT a matched annotation-budget method.",
+  "information_boundary": "Main selectors receive training features, original predictions and already paid feedback only. Privileged selectors alone receive training truth. Test truth never enters acquisition, CV, repair, or training; all requested predictions precede scoring.",
+  "fixed": "Same original rules, repair parameters, 600-second limits, 500-epoch CPU Snorkel, source/class-balanced LR; paid-only CV selects one C shared by the three LR routes per cell. Snorkel has no C. Retain partial and failed repairs.",
+  "paths": "Source/input fingerprint and output-root paths are POSIX repository-relative; prediction_file is explicitly run-root-relative for compatibility. Frozen raw worker JSON/log paths are diagnostic provenance, preserved byte-for-byte and hashed, not required to resolve artifacts. A separate portable outer record uses a command template plus original-command hash.",
+  "interpretation": "Development evaluation. Main policies have matched paid budgets; oracle controls are separate feedback-size analyses with explicit full training-label inspection counts. No claim of an oracle performance upper bound. Initial rule creation and encoder pretraining are outside the measured budget."
+}

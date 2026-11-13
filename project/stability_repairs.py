@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path
 import pickle
 import sys
 import time
@@ -31,15 +32,16 @@ CASES = [("sms", "budget", 1), ("sms", "budget", 3),
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(repo_path(path).read_text(encoding="utf-8"))
 
 
 def sha_file(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(repo_path(path).read_bytes()).hexdigest()
 
 
 def load_features_only(path, expected_sha):
     """Never parse the source CSV's gold label column, including test labels."""
+    path = repo_path(path)
     if sha_file(path) != expected_sha:
         raise ValueError(f"Source CSV SHA mismatch: {path}")
     raw = pd.read_csv(path, dtype={"id": str, "text": str},
@@ -90,10 +92,10 @@ def recover_case(root, dataset, mode, seed):
         raise ValueError("Historical labels must be binary")
     return pool[["id", "cid", "text"]].copy(), queried[["id", "cid", "text", "label"]].copy(), \
         read_json(old_path)["repair"], config, {
-            "config": str((source / "config.json").relative_to(root)),
+            "config": (source / "config.json").relative_to(root).as_posix(),
             "config_sha256": sha_file(source / "config.json"),
-            "labels": str(label_origin.relative_to(root)), "labels_sha256": sha_file(label_origin),
-            "old_diagnostic": str(old_path.relative_to(root)), "old_diagnostic_sha256": sha_file(old_path)}
+            "labels": label_origin.relative_to(root).as_posix(), "labels_sha256": sha_file(label_origin),
+            "old_diagnostic": old_path.relative_to(root).as_posix(), "old_diagnostic_sha256": sha_file(old_path)}
 
 
 def run_case(root, output, dataset, mode, seed, repair_protocol):
@@ -152,7 +154,7 @@ def run_case(root, output, dataset, mode, seed, repair_protocol):
         run_dir = destination / ("trace" if traced else "no_trace")
         run_dir.mkdir()
         command = [sys.executable, "-X", "utf8", "-m", "project.repair_worker",
-                   "--payload", str(payload_path), "--output", str(run_dir)]
+                   "--payload", repo_relative(payload_path, root=root), "--output", repo_relative(run_dir, root=root)]
         if traced:
             command.append("--trace")
         env = os.environ.copy()
@@ -201,8 +203,8 @@ def main():
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path, default=Path("outputs/stability_20261020/repairs"))
     args = parser.parse_args()
-    root = args.repo_root.resolve()
-    output = args.output.resolve() if args.output.is_absolute() else root / args.output
+    root = repo_path(args.repo_root)
+    output = repo_path(args.output, root=root)
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Refusing to overwrite existing results: {output}")
     protocol_path = root / "project" / "stability_protocol_20261020.json"
@@ -216,7 +218,7 @@ def main():
     (output / "protocol_snapshot.json").write_bytes(protocol_path.read_bytes())
     atomic_json(output / "source_snapshot.json", {
         "protocol_sha256": sha_file(protocol_path), "python": sys.version,
-        "files": {str(path.relative_to(root)): sha_file(path) for path in [
+        "files": {path.relative_to(root).as_posix(): sha_file(path) for path in [
             root / "project" / "stability_repairs.py", root / "project" / "repair_worker.py",
             root / "project" / "adapter.py", root / "project" / "run_experiments.py",
             root / "rulecleaner_src" / "LFRepair.py", root / "rulecleaner_src" / "lf_solver.py",

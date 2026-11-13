@@ -11,6 +11,7 @@ import hashlib
 import json
 import time
 from pathlib import Path
+from project.portable_paths import project_paths, repo_path, repo_relative, artifact_path
 
 import numpy as np
 import pandas as pd
@@ -127,6 +128,7 @@ def fit_downstream(x_train, x_test, weak, gold, method, *, balance=True):
 
 
 def cache_labels(path, train_ids, expected_shape=None, *, with_ids=False):
+    path = repo_path(path)
     with np.load(path, allow_pickle=False) as content:
         weak = np.asarray(content["weak_labels"], dtype=int)
         matrix = np.asarray(content["lf_matrix"], dtype=int)
@@ -156,7 +158,7 @@ def prepare_inputs(root, protocol):
         }
         if any(config.get("downstream", {}).get(key) != value for key, value in expected_downstream.items()):
             raise ValueError(f"Source downstream settings differ from the fixed replay configuration: {dataset}")
-        data_path = Path(config["arguments"]["data"])
+        data_path = repo_path(config["arguments"]["data"])
         data, info = load_data(data_path)
         if info["source_sha256"] != config["data"]["source_sha256"]:
             raise ValueError(f"Raw data snapshot has changed: {data_path}")
@@ -238,7 +240,7 @@ def main(argv=None):
     parser.add_argument("--root", type=Path, default=Path("outputs"))
     parser.add_argument("--output", type=Path, default=Path("outputs/diagnostic_balanced"))
     args = parser.parse_args(argv)
-    root, output = args.root.resolve(), args.output.resolve()
+    root, output = repo_path(args.root), repo_path(args.output)
     if output.exists():
         raise FileExistsError(f"Exploratory replay requires a new output directory; refusing to overwrite {output}")
     protocol = read_json(PROTOCOL_PATH)
@@ -246,7 +248,7 @@ def main(argv=None):
             or protocol.get("datasets") != list(DATASETS) or protocol.get("new_training_label_queries") != 0):
         raise ValueError("The frozen exploratory protocol differs from this implementation")
     prepared, input_paths, source_configs = prepare_inputs(root, protocol)
-    input_hashes = {str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in input_paths}
+    input_hashes = {repo_relative(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in input_paths}
     budgets, seeds = protocol["budgets"], protocol["seeds"]
     output.mkdir(parents=True, exist_ok=False)
     config = {
@@ -322,7 +324,7 @@ def main(argv=None):
         manifest = {"analysis_type": config["analysis_type"], "input_sha256": input_hashes,
                     "protocol": protocol, "protocol_sha256": config["frozen_protocol_sha256"],
                     "new_training_label_queries": 0,
-                    "code_sha256": {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in
+                    "code_sha256": {repo_relative(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in
                                     [Path(__file__).resolve(), Path(__file__).with_name("run_experiments.py"),
                                      Path(__file__).with_name("summarize_results.py")]}}
         save_json(output / "manifest.json", manifest)

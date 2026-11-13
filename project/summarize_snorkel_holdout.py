@@ -1,5 +1,6 @@
 """Score four completed Snorkel exports and compare with the matched LR predictions."""
 from __future__ import annotations
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 
 import argparse
 from collections import Counter
@@ -88,7 +89,7 @@ def verify_exports(roots):
                 and cfg["new_label_queries"] == cfg["rule_refits"] == 0, "Incomplete or modified protocol")
         key = cfg["split_seed"], cfg["dataset"]
         require(key not in exports, "Duplicate dataset/split export")
-        source, data = Path(cfg["source_path"]).resolve(), Path(cfg["data_path"]).resolve()
+        source, data = repo_path(cfg["source_path"]), repo_path(cfg["data_path"])
         split = read_json(source / "split.json")
         source_cfg = read_json(source / "config.json")
         require(split["split_seed"] == key[0] and source_cfg["arguments"]["dataset"] == key[1]
@@ -114,7 +115,7 @@ def verify_exports(roots):
                 method, path = "repaired", folder / "repaired_test_predictions.csv"
             require((row["train_rows"], row["test_rows"]) == (len(split["train_ids"]), len(split["test_ids"]))
                     and row["method"] == method and row["paid_ids_sha256"] == list_hash([e["id"] for e in paid])
-                    and len(paid) == b and Path(row["prediction_file"]) == path
+                    and len(paid) == b and artifact_path(row["prediction_file"], root) == root / path
                     and row["prediction_sha256"] == sha256(root / path), "Export path, checksum or paid IDs differ")
             cells[cell] = row
         require(set(cells) == expected_cells, "Incomplete export grid")
@@ -129,8 +130,8 @@ def validate_lr_sources(exports, original_lr, new_lr):
     old_sources = {d: exports[SPLITS[0], d]["source"] for d in rep.DATASETS}
     new_sources = {d: exports[SPLITS[1], d]["source"] for d in rep.DATASETS}
     for d in rep.DATASETS:
-        require(old_sources[d] == Path(old_cfg["source_paths"][d]).resolve()
-                and data[d] == Path(old_cfg["data_paths"][d]).resolve() == exports[SPLITS[1], d]["data"],
+        require(old_sources[d] == repo_path(old_cfg["source_paths"][d])
+                and data[d] == repo_path(old_cfg["data_paths"][d]) == exports[SPLITS[1], d]["data"],
                 "LR and Snorkel corpora or reference runs differ")
     old = rep.validate(original_lr)
     new, _, _ = split_check.validate_new(new_sources, new_lr, old_sources, data, old_cfg["protocol"]["encoder"])
@@ -147,7 +148,7 @@ def score_run(export, lr_rows, rep_path):
     d, split_seed = base["dataset"], base["split_seed"]
     ids = export["split"]["test_ids"]
     truth = rep.heldout_labels(export["data"], ids)
-    original = rep.predictions(export["root"] / base["prediction_file"], ids)
+    original = rep.predictions(artifact_path(base["prediction_file"], export["root"]), ids)
     base_score = binary_metrics(truth, original)
     identity = {"split_seed": split_seed, "dataset": d}
     scored = [{**identity, "seed": None, "budget": 0, "method": "original",
@@ -156,7 +157,7 @@ def score_run(export, lr_rows, rep_path):
     for seed in rep.SEEDS:
         for budget in rep.BUDGETS:
             entry = cells[seed, budget]
-            repaired = rep.predictions(export["root"] / entry["prediction_file"], ids)
+            repaired = rep.predictions(artifact_path(entry["prediction_file"], export["root"]), ids)
             after = binary_metrics(truth, repaired)
             key = {**identity, "seed": seed, "budget": budget}
             scored.append({**key, "method": "repaired", "repair_status": entry["repair_status"], **after})
@@ -236,10 +237,10 @@ def main(argv=None):
     parser.add_argument("--new-lr", type=Path, default=Path("outputs/split_representation_20261104"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
-    original_lr, new_lr, output = [p.resolve() for p in (args.original_lr, args.new_lr, args.output)]
+    original_lr, new_lr, output = [repo_path(p) for p in (args.original_lr, args.new_lr, args.output)]
     if output.exists():
         raise FileExistsError(f"Choose a new destination: {output}")
-    roots = [p.resolve() for p in args.runs]
+    roots = [repo_path(p) for p in args.runs]
     exports = verify_exports(roots)
     require(all(not output.is_relative_to(p) for p in [*roots, original_lr, new_lr,
                 *(e["source"] for e in exports.values())]), "Report cannot be inside an immutable run")

@@ -1,4 +1,5 @@
 """Independently verify the complete A1 grid and package compact evidence."""
+from project.portable_paths import repo_path, repo_relative, artifact_path, project_paths, source_compatible
 from pathlib import Path
 import argparse
 import json
@@ -10,9 +11,10 @@ from project import run_active_extension as active
 
 
 def summarize(sources, output):
+    output = repo_path(output)
     all_rows, pairs, acquisition, fingerprints, legacy_parities = [], [], [], {}, []
     for dataset, root in sources.items():
-        root=root.resolve()
+        root=repo_path(root)
         status=active.read(root/'status.json')
         active.require(status['status']=='completed' and status['seeds']==[1,2,3,4,5]
             and status['budgets']==[20,50,100,150] and status['policies']==list(active.POLICIES),
@@ -32,24 +34,24 @@ def summarize(sources, output):
             and r['query_count']==r['budget'] for r in rows),'Representation or budget metadata differs')
         for name in ('config.json','protocol_snapshot.json','split.json','status.json','results.json',
                      'predictions_manifest.json','paired_changes.csv','timings.json','verification.json'):
-            fingerprints[str(root/name)]=active.sha(root/name)
+            fingerprints[repo_relative(root/name)]=active.sha(root/name)
         indexed={(r['policy'],r['seed'],r['budget'],r['method']):r for r in rows if r['budget']}
         legacy=active.ROOT/'outputs'/f'{dataset}_budget_v2_random_s123_20261102'
         if legacy.exists():
             for seed in (1,2,3):
                 for budget in active.BUDGETS:
                     for method in active.METHODS:
-                        current=root/indexed[('random',seed,budget,method)]['prediction_file']
+                        current=artifact_path(indexed[('random',seed,budget,method)]['prediction_file'], root)
                         previous=legacy/f'seed_{seed}'/f'budget_{budget}'/(method.replace('+','_')+'_test_predictions.csv')
                         active.require(pd.read_csv(current).equals(pd.read_csv(previous)),
                             'Random-reference predictions differ from legacy v2')
-                        fingerprints[str(previous)]=active.sha(previous)
+                        fingerprints[repo_relative(previous)]=active.sha(previous)
                         legacy_parities.append({'dataset':dataset,'seed':seed,'budget':budget,'method':method,
                                                 'prediction_parity':True})
         for row in rows:
-            path=root/row['prediction_file']
-            fingerprints[str(path)]=active.sha(path)
-            active.require(fingerprints[str(path)]==row['prediction_sha256'],'Prediction fingerprint changed')
+            path=artifact_path(row['prediction_file'], root)
+            fingerprints[repo_relative(path)]=active.sha(path)
+            active.require(fingerprints[repo_relative(path)]==row['prediction_sha256'],'Prediction fingerprint changed')
         table=pd.DataFrame(rows)
         columns=['dataset','split_seed','policy','seed','budget','representation','method','query_count','C',
                  'macro_f1','accuracy','recall_class_0','recall_class_1','repair_status','paid_ids_sha256','prediction_sha256']
@@ -59,7 +61,7 @@ def summarize(sources, output):
             for seed in range(1,6):
                 seed_dir=root/f'policy_{policy}'/f'seed_{seed}'
                 ledger=seed_dir/'query_ledger.jsonl'
-                fingerprints[str(ledger)]=active.sha(ledger)
+                fingerprints[repo_relative(ledger)]=active.sha(ledger)
                 entries=[json.loads(line) for line in ledger.read_text(encoding='utf-8').splitlines()]
                 active.require(all(entry['label']==truth_map[entry['id']] and entry['cumulative_unique_queries']==i+1
                     for i,entry in enumerate(entries)),'Paid ledger labels/counts differ from dataset truth')
@@ -72,8 +74,8 @@ def summarize(sources, output):
                     active.require(record['saved_before_query'] and record['paid_ids_before']==seen,'Acquisition order changed')
                     seen+=record['selected_ids']
                     active.require(receipt['query_count']==len(seen),'Acquisition budget differs')
-                    fingerprints[str(path)]=active.sha(path)
-                    fingerprints[str(receipt_path)]=active.sha(receipt_path)
+                    fingerprints[repo_relative(path)]=active.sha(path)
+                    fingerprints[repo_relative(receipt_path)]=active.sha(receipt_path)
                     selected=record['selected_diagnostic']
                     acquisition.append({'dataset':dataset,'policy':policy,'seed':seed,
                         'paid_before':len(record['paid_ids_before']),'paid_after':len(seen),
@@ -113,7 +115,7 @@ def summarize(sources, output):
                     'Saved mean/SD/count differs from raw predictions')
         for seed in range(1,6):
             for method in ('repaired',*active.METHODS):
-                same_start=[pd.read_csv(root/indexed[(policy,seed,20,method)]['prediction_file']).prediction.to_numpy()
+                same_start=[pd.read_csv(artifact_path(indexed[(policy,seed,20,method)]['prediction_file'], root)).prediction.to_numpy()
                             for policy in active.POLICIES]
                 active.require(all(np.array_equal(same_start[0],p) for p in same_start[1:]),
                     'Same cold-start labels produced unequal policy predictions')
