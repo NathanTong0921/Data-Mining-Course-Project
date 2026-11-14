@@ -1,5 +1,7 @@
 # 安装与统一预算实验
 
+运行 A2 或 A3 前请先[恢复历史输入](NEXT_STEPS.md#恢复-a2-和-a3-的历史输入)。两个入口共用已归档的历史缓存和 MiniLM 向量。
+
 以下命令在本仓库根目录运行，需要 **Git、Python 3.12 和下载依赖的网络连接**。本指南创建新环境，不需要复制其他电脑的 `.venv`。实验适配层直接读取 CSV，不需要配置 PostgreSQL。
 
 第一次运行使用 `project.run_budget_v2` 的 SMS 小实验，检查环境、数据和预算接口。当前 A1–A4 扩展入口、缓存要求及重跑顺序见 [NEXT_STEPS](NEXT_STEPS.md)，结果见 [当前证据](../reports/evidence_extension_20261110/README.md)。原 `project.run_experiments` 保留第一版及论文反馈检查入口。

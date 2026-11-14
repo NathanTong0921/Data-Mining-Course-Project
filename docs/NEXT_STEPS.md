@@ -1,5 +1,28 @@
 # 当前重跑入口与历史命令
 
+## 恢复 A2 和 A3 的历史输入
+
+在仓库根目录激活项目的 Python 3.12 环境。已准备好三个数据集的组员可以直接执行恢复命令。首次准备数据的方法见 [数据说明](../data/README.md)。
+
+```bash
+python -m project.restore_replay_inputs
+```
+
+该命令通过 Git 从本仓库下载 [A2/A3 历史输入标签](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/a2-a3-replay-inputs-v1)，从固定提交逐项校验 SHA-256，将 1,111 个文件恢复到 `outputs/` 下的原相对路径。包内包含历史配置、查询记录、弱标签、规则、参考预测及 MiniLM 向量。现有文件内容一致时复用，遇到同名但内容不同的文件会报告路径并停止。可在新的代码克隆目录重试。运行恢复命令需要 Git、私有仓库读取权限，以及约 1 GiB 的可用磁盘空间。
+
+恢复后，可用以下命令在新的输出目录运行完整 A3，并用独立验证器检查预测和指标。
+
+```bash
+python -m project.run_parameter_extension --output outputs/a3_local --report reports/a3_local
+python -m project.verify_parameter_extension --input outputs/a3_local --report reports/a3_local --read-only
+```
+
+A2 使用同一套输入。先验证一个 SMS 历史用例可运行下列命令，完整范围使用本页 A2 网格命令。A2 和 A3 的新运行均应选择未使用的输出目录。
+
+```bash
+python -m project.run_robustness_extension --dataset sms --split-seed 20261012 --seeds 1 --budgets 20 --output outputs/a2_local_sms_s1_b20
+```
+
 更新于 2026-11-10。A1–A4 的当前范围和核验见 [总索引](../reports/evidence_extension_20261110/README.md)，三项核心结果见 [主表](../reports/MAIN_RESULTS.md)。B1–B4 暂未新增执行。
 
 ## 当前入口
