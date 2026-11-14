@@ -1,0 +1,101 @@
+{
+  "n_gold": 50,
+  "n_weak": 32222,
+  "weight_gold": 0.5,
+  "weight_weak": 0.5,
+  "source_class_counts_and_weights": {
+    "gold": {
+      "class_0": 33,
+      "class_1": 17,
+      "present_classes": 2,
+      "weight_total": 0.5,
+      "class_0_weight": 0.25,
+      "class_1_weight": 0.25
+    },
+    "weak": {
+      "class_0": 15756,
+      "class_1": 16466,
+      "present_classes": 2,
+      "weight_total": 0.5,
+      "class_0_weight": 0.25,
+      "class_1_weight": 0.24999999999999997
+    }
+  },
+  "classifier_status": "fitted",
+  "classifier_iterations": 3,
+  "coefficient_l2_norm": 3.3466683579147345,
+  "intercept": [
+    -0.07882952007698286
+  ],
+  "C": 100.0,
+  "class_balanced_within_source": true,
+  "total_training_weight": 0.9999999999999999,
+  "convergence_warnings": [],
+  "train_prediction_positive_rate": 0.24448889444513897,
+  "train_prediction_abstain_rate": 0.0,
+  "queried_gold_training_recall": {
+    "0": {
+      "count": 33,
+      "training_recall": 1.0
+    },
+    "1": {
+      "count": 17,
+      "training_recall": 1.0
+    }
+  },
+  "additional_training_queries": 0,
+  "classifier_seconds": 0.1281340999994427,
+  "paid_ids": [
+    "author_agnews_23153",
+    "author_agnews_56902",
+    "author_agnews_1603",
+    "author_agnews_46570",
+    "author_agnews_1629",
+    "author_agnews_24783",
+    "author_agnews_6999",
+    "author_agnews_54959",
+    "author_agnews_50642",
+    "author_agnews_55309",
+    "author_agnews_11723",
+    "author_agnews_20628",
+    "author_agnews_39679",
+    "author_agnews_32328",
+    "author_agnews_34275",
+    "author_agnews_12084",
+    "author_agnews_44032",
+    "author_agnews_28116",
+    "author_agnews_56650",
+    "author_agnews_114",
+    "author_agnews_27114",
+    "author_agnews_25214",
+    "author_agnews_26568",
+    "author_agnews_9012",
+    "author_agnews_55217",
+    "author_agnews_21139",
+    "author_agnews_59417",
+    "author_agnews_42730",
+    "author_agnews_5815",
+    "author_agnews_52505",
+    "author_agnews_2984",
+    "author_agnews_2156",
+    "author_agnews_28068",
+    "author_agnews_23457",
+    "author_agnews_43732",
+    "author_agnews_27661",
+    "author_agnews_45440",
+    "author_agnews_22820",
+    "author_agnews_37882",
+    "author_agnews_39505",
+    "author_agnews_42483",
+    "author_agnews_17081",
+    "author_agnews_1460",
+    "author_agnews_11116",
+    "author_agnews_9046",
+    "author_agnews_11412",
+    "author_agnews_26216",
+    "author_agnews_37545",
+    "author_agnews_36728",
+    "author_agnews_6229"
+  ],
+  "C_selection_status": "selected"
+}

@@ -1,0 +1,71 @@
+{
+  "n_gold": 20,
+  "n_weak": 32242,
+  "weight_gold": 0.5000000000000001,
+  "weight_weak": 0.5,
+  "source_class_counts_and_weights": {
+    "gold": {
+      "class_0": 16,
+      "class_1": 4,
+      "present_classes": 2,
+      "weight_total": 0.5000000000000001,
+      "class_0_weight": 0.25000000000000006,
+      "class_1_weight": 0.25000000000000006
+    },
+    "weak": {
+      "class_0": 15767,
+      "class_1": 16475,
+      "present_classes": 2,
+      "weight_total": 0.5,
+      "class_0_weight": 0.25000000000000006,
+      "class_1_weight": 0.25000000000000006
+    }
+  },
+  "classifier_status": "fitted",
+  "classifier_iterations": 4,
+  "coefficient_l2_norm": 3.781059823133386,
+  "intercept": [
+    -0.1978992593609944
+  ],
+  "C": 100.0,
+  "class_balanced_within_source": true,
+  "total_training_weight": 1.0000000000000002,
+  "convergence_warnings": [],
+  "train_prediction_positive_rate": 0.06773763387090052,
+  "train_prediction_abstain_rate": 0.0,
+  "queried_gold_training_recall": {
+    "0": {
+      "count": 16,
+      "training_recall": 1.0
+    },
+    "1": {
+      "count": 4,
+      "training_recall": 1.0
+    }
+  },
+  "additional_training_queries": 0,
+  "classifier_seconds": 0.1452162999776192,
+  "paid_ids": [
+    "author_agnews_23153",
+    "author_agnews_56902",
+    "author_agnews_1603",
+    "author_agnews_46570",
+    "author_agnews_1629",
+    "author_agnews_24783",
+    "author_agnews_6999",
+    "author_agnews_54959",
+    "author_agnews_50642",
+    "author_agnews_55309",
+    "author_agnews_11723",
+    "author_agnews_20628",
+    "author_agnews_39679",
+    "author_agnews_32328",
+    "author_agnews_34275",
+    "author_agnews_12084",
+    "author_agnews_44032",
+    "author_agnews_28116",
+    "author_agnews_56650",
+    "author_agnews_114"
+  ],
+  "C_selection_status": "selected"
+}

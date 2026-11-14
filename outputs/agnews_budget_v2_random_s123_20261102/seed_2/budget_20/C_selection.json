@@ -1,0 +1,336 @@
+{
+  "selection_reference": "Direct-only, class-balanced, paid-gold grouped CV",
+  "paid_count": 20,
+  "paid_ids": [
+    "author_agnews_23153",
+    "author_agnews_56902",
+    "author_agnews_1603",
+    "author_agnews_46570",
+    "author_agnews_1629",
+    "author_agnews_24783",
+    "author_agnews_6999",
+    "author_agnews_54959",
+    "author_agnews_50642",
+    "author_agnews_55309",
+    "author_agnews_11723",
+    "author_agnews_20628",
+    "author_agnews_39679",
+    "author_agnews_32328",
+    "author_agnews_34275",
+    "author_agnews_12084",
+    "author_agnews_44032",
+    "author_agnews_28116",
+    "author_agnews_56650",
+    "author_agnews_114"
+  ],
+  "new_label_queries": 0,
+  "selected_C": 100.0,
+  "candidate_C": [
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "fallback_C": 1000.0,
+  "fold_construction": {
+    "reason": null,
+    "n_splits": 3,
+    "class_group_counts": {
+      "0": 16,
+      "1": 4
+    },
+    "attempts": [
+      {
+        "n_splits": 3,
+        "invalid_reasons": [],
+        "warnings": []
+      }
+    ]
+  },
+  "status": "selected",
+  "fallback_reason": null,
+  "candidate_results": [
+    {
+      "C": 100.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 4,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 4,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 2,
+          "n_train": 14,
+          "n_validation": 6,
+          "training_weight_sum": 0.9999999999999998,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.4,
+          "classifier_iterations": 5,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.44102564102564107
+    },
+    {
+      "C": 1000.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 5,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 5,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 2,
+          "n_train": 14,
+          "n_validation": 6,
+          "training_weight_sum": 0.9999999999999998,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.4,
+          "classifier_iterations": 6,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.44102564102564107
+    },
+    {
+      "C": 10000.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 7,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 7,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 2,
+          "n_train": 14,
+          "n_validation": 6,
+          "training_weight_sum": 0.9999999999999998,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.4,
+          "classifier_iterations": 7,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.44102564102564107
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train_paid_ids": [
+        "author_agnews_23153",
+        "author_agnews_56902",
+        "author_agnews_1603",
+        "author_agnews_24783",
+        "author_agnews_6999",
+        "author_agnews_54959",
+        "author_agnews_50642",
+        "author_agnews_11723",
+        "author_agnews_20628",
+        "author_agnews_34275",
+        "author_agnews_44032",
+        "author_agnews_56650",
+        "author_agnews_114"
+      ],
+      "validation_paid_ids": [
+        "author_agnews_46570",
+        "author_agnews_1629",
+        "author_agnews_55309",
+        "author_agnews_39679",
+        "author_agnews_32328",
+        "author_agnews_12084",
+        "author_agnews_28116"
+      ],
+      "train_group_hashes": [
+        "20bbc6a990afef1da2bfa692ace17bccc476986bfb18e3dc3f705338905356f6",
+        "280465d1c3283fec8b66f678fb79d35c871a8344a1b3e6ec0b19e0b298a5fbf7",
+        "2fd88aba6dc12f608a13e85180b03a336af0b1e65decce26c673b399a22c7b0c",
+        "464df4e850bb8226071da67d89bdbda54b8a430b76535c00ca0cb0eb3eb87120",
+        "4fde7dcaf89b6afa6049097ddf5b2b3553076a5d5a9e5f365b261e262d34479f",
+        "5cd6b666679d469d244b0b562aedff523490987474fa9f341fcdeac22e1f3644",
+        "825f58f438aedd73ca1ef688304b94f63f48544e226f5a02bf72d7030bc59246",
+        "82627879a402ce190702a912f5af558bfd947601daa0cb4c0e04acac82037731",
+        "90cd96658dd83e4b0fdb8d8a3948308e2f331ee776f484aa42043756d6bc9b4d",
+        "d867eb313faef38bdbab6d068ef6bc525e9d86ac39f018e67fd43207be46d9db",
+        "e2d4b91021b7a3e284bda327cffac640715e0f236996d000d551965840ffcc28",
+        "eb4f59d2ee8ae81fe0d274d31494223e7b4b695d4291f33d0a44cb803cf7a805",
+        "f3d32dcba5c59b6c3bfa3b68f7955cd78639fa6b3a1dcf3e5278a1e1854aa9cc"
+      ],
+      "validation_group_hashes": [
+        "10825eff546ad9c436111bfcc4bc1d8fede9c45700fc44e679be7461261f7f1a",
+        "2860f6042e74b84730d2abb887ccc861e4506854f0927ca7b634ab691145f097",
+        "4aef7604a4f9217156adba41238f578d2b920fd59db7b3f596907c3c02f744b7",
+        "6e2130561e69dcb31dc507d2f35111a3dc12cca736da61cd9402404a7eff52e8",
+        "d4bd5782ff2f3ae7d48b685a3905775db646a59e0c9c9b6fa0b8038ec72643b1",
+        "de72396b94511028d503018f1833fe2b27c423e4da8138845782027b1178cc87",
+        "ef27b3796e74206b4e89bb22a1551f94b5f5169d4af542e9a88f41888ad31f59"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_paid_ids": [
+        "author_agnews_46570",
+        "author_agnews_1629",
+        "author_agnews_24783",
+        "author_agnews_50642",
+        "author_agnews_55309",
+        "author_agnews_20628",
+        "author_agnews_39679",
+        "author_agnews_32328",
+        "author_agnews_34275",
+        "author_agnews_12084",
+        "author_agnews_28116",
+        "author_agnews_56650",
+        "author_agnews_114"
+      ],
+      "validation_paid_ids": [
+        "author_agnews_23153",
+        "author_agnews_56902",
+        "author_agnews_1603",
+        "author_agnews_6999",
+        "author_agnews_54959",
+        "author_agnews_11723",
+        "author_agnews_44032"
+      ],
+      "train_group_hashes": [
+        "10825eff546ad9c436111bfcc4bc1d8fede9c45700fc44e679be7461261f7f1a",
+        "280465d1c3283fec8b66f678fb79d35c871a8344a1b3e6ec0b19e0b298a5fbf7",
+        "2860f6042e74b84730d2abb887ccc861e4506854f0927ca7b634ab691145f097",
+        "464df4e850bb8226071da67d89bdbda54b8a430b76535c00ca0cb0eb3eb87120",
+        "4aef7604a4f9217156adba41238f578d2b920fd59db7b3f596907c3c02f744b7",
+        "5cd6b666679d469d244b0b562aedff523490987474fa9f341fcdeac22e1f3644",
+        "6e2130561e69dcb31dc507d2f35111a3dc12cca736da61cd9402404a7eff52e8",
+        "82627879a402ce190702a912f5af558bfd947601daa0cb4c0e04acac82037731",
+        "d4bd5782ff2f3ae7d48b685a3905775db646a59e0c9c9b6fa0b8038ec72643b1",
+        "d867eb313faef38bdbab6d068ef6bc525e9d86ac39f018e67fd43207be46d9db",
+        "de72396b94511028d503018f1833fe2b27c423e4da8138845782027b1178cc87",
+        "eb4f59d2ee8ae81fe0d274d31494223e7b4b695d4291f33d0a44cb803cf7a805",
+        "ef27b3796e74206b4e89bb22a1551f94b5f5169d4af542e9a88f41888ad31f59"
+      ],
+      "validation_group_hashes": [
+        "20bbc6a990afef1da2bfa692ace17bccc476986bfb18e3dc3f705338905356f6",
+        "2fd88aba6dc12f608a13e85180b03a336af0b1e65decce26c673b399a22c7b0c",
+        "4fde7dcaf89b6afa6049097ddf5b2b3553076a5d5a9e5f365b261e262d34479f",
+        "825f58f438aedd73ca1ef688304b94f63f48544e226f5a02bf72d7030bc59246",
+        "90cd96658dd83e4b0fdb8d8a3948308e2f331ee776f484aa42043756d6bc9b4d",
+        "e2d4b91021b7a3e284bda327cffac640715e0f236996d000d551965840ffcc28",
+        "f3d32dcba5c59b6c3bfa3b68f7955cd78639fa6b3a1dcf3e5278a1e1854aa9cc"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_paid_ids": [
+        "author_agnews_23153",
+        "author_agnews_56902",
+        "author_agnews_1603",
+        "author_agnews_46570",
+        "author_agnews_1629",
+        "author_agnews_6999",
+        "author_agnews_54959",
+        "author_agnews_55309",
+        "author_agnews_11723",
+        "author_agnews_39679",
+        "author_agnews_32328",
+        "author_agnews_12084",
+        "author_agnews_44032",
+        "author_agnews_28116"
+      ],
+      "validation_paid_ids": [
+        "author_agnews_24783",
+        "author_agnews_50642",
+        "author_agnews_20628",
+        "author_agnews_34275",
+        "author_agnews_56650",
+        "author_agnews_114"
+      ],
+      "train_group_hashes": [
+        "10825eff546ad9c436111bfcc4bc1d8fede9c45700fc44e679be7461261f7f1a",
+        "20bbc6a990afef1da2bfa692ace17bccc476986bfb18e3dc3f705338905356f6",
+        "2860f6042e74b84730d2abb887ccc861e4506854f0927ca7b634ab691145f097",
+        "2fd88aba6dc12f608a13e85180b03a336af0b1e65decce26c673b399a22c7b0c",
+        "4aef7604a4f9217156adba41238f578d2b920fd59db7b3f596907c3c02f744b7",
+        "4fde7dcaf89b6afa6049097ddf5b2b3553076a5d5a9e5f365b261e262d34479f",
+        "6e2130561e69dcb31dc507d2f35111a3dc12cca736da61cd9402404a7eff52e8",
+        "825f58f438aedd73ca1ef688304b94f63f48544e226f5a02bf72d7030bc59246",
+        "90cd96658dd83e4b0fdb8d8a3948308e2f331ee776f484aa42043756d6bc9b4d",
+        "d4bd5782ff2f3ae7d48b685a3905775db646a59e0c9c9b6fa0b8038ec72643b1",
+        "de72396b94511028d503018f1833fe2b27c423e4da8138845782027b1178cc87",
+        "e2d4b91021b7a3e284bda327cffac640715e0f236996d000d551965840ffcc28",
+        "ef27b3796e74206b4e89bb22a1551f94b5f5169d4af542e9a88f41888ad31f59",
+        "f3d32dcba5c59b6c3bfa3b68f7955cd78639fa6b3a1dcf3e5278a1e1854aa9cc"
+      ],
+      "validation_group_hashes": [
+        "280465d1c3283fec8b66f678fb79d35c871a8344a1b3e6ec0b19e0b298a5fbf7",
+        "464df4e850bb8226071da67d89bdbda54b8a430b76535c00ca0cb0eb3eb87120",
+        "5cd6b666679d469d244b0b562aedff523490987474fa9f341fcdeac22e1f3644",
+        "82627879a402ce190702a912f5af558bfd947601daa0cb4c0e04acac82037731",
+        "d867eb313faef38bdbab6d068ef6bc525e9d86ac39f018e67fd43207be46d9db",
+        "eb4f59d2ee8ae81fe0d274d31494223e7b4b695d4291f33d0a44cb803cf7a805"
+      ]
+    }
+  ],
+  "shared_use": "Reuse selected C for Direct, Weak+Gold and Repair+Gold in this cell; not each method's optimum",
+  "feature_scope": "TF-IDF fitted on full outer training texts, not separately on paid CV folds; no test texts"
+}

@@ -1,0 +1,17 @@
+{
+  "all_requested_fits_completed": true,
+  "requested_budgets": [
+    20,
+    50,
+    100,
+    150
+  ],
+  "requested_seeds": [
+    1,
+    2,
+    3
+  ],
+  "fitted_method_count": 37,
+  "evaluated_after_all_fits": true,
+  "test_labels_used_for_selection_or_tuning": false
+}

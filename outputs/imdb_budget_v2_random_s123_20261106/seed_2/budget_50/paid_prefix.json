@@ -1,0 +1,255 @@
+{
+  "query_count": 50,
+  "entries": [
+    {
+      "id": "author_imdb_348",
+      "position": 21646,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_45780",
+      "position": 19405,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_38506",
+      "position": 13583,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_44374",
+      "position": 17855,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_2582",
+      "position": 23377,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_734",
+      "position": 21942,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_12557",
+      "position": 30108,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_34807",
+      "position": 28633,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_8298",
+      "position": 27681,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_23479",
+      "position": 38517,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_44953",
+      "position": 18735,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_7273",
+      "position": 26898,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_77",
+      "position": 21434,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_21243",
+      "position": 36706,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_1759",
+      "position": 22728,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_20170",
+      "position": 35845,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_4824",
+      "position": 25119,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_19100",
+      "position": 34988,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_30466",
+      "position": 7232,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_11396",
+      "position": 117,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_20423",
+      "position": 36049,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_12851",
+      "position": 30315,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_9946",
+      "position": 28869,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_30445",
+      "position": 7211,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_31028",
+      "position": 7684,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_21074",
+      "position": 36573,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_18979",
+      "position": 34864,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_19544",
+      "position": 35372,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_28435",
+      "position": 5588,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_15887",
+      "position": 2158,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_47597",
+      "position": 21039,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_27464",
+      "position": 4806,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_7132",
+      "position": 1267,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_27117",
+      "position": 4513,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_967",
+      "position": 22120,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_44451",
+      "position": 18320,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_30252",
+      "position": 6842,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_2059",
+      "position": 22956,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_40313",
+      "position": 15010,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_27048",
+      "position": 4462,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_25223",
+      "position": 1686,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_10152",
+      "position": 29016,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_3767",
+      "position": 24302,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_16027",
+      "position": 32639,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_31133",
+      "position": 7778,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_25313",
+      "position": 3304,
+      "label": 0
+    },
+    {
+      "id": "author_imdb_13464",
+      "position": 30765,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_9550",
+      "position": 28598,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_12738",
+      "position": 30234,
+      "label": 1
+    },
+    {
+      "id": "author_imdb_39347",
+      "position": 14243,
+      "label": 0
+    }
+  ]
+}

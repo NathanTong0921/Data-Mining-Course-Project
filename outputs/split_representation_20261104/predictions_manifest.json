@@ -1,0 +1,4368 @@
+[
+  {
+    "n_gold": 0,
+    "n_weak": 3689,
+    "weight_gold": 0.0,
+    "weight_weak": 0.9999999999999998,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      },
+      "weak": {
+        "class_0": 3526,
+        "class_1": 163,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.4999999999999999,
+        "class_1_weight": 0.4999999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 6,
+    "coefficient_l2_norm": 12.577265219146103,
+    "intercept": [
+      -1.3524070036957399
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.14026739179696351,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 0,
+        "training_recall": null
+      },
+      "1": {
+        "count": 0,
+        "training_recall": null
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.16117979999398813,
+    "dataset": "sms",
+    "seed": null,
+    "budget": 0,
+    "method": "Weak",
+    "representation": "minilm",
+    "query_count": 0,
+    "source_selected_C": 1000,
+    "paid_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/Weak_test_predictions.csv",
+    "prediction_sha256": "3923b4c79053994aaf74ae9dab829f038b317c75bd232b17600d3b23e2076a20"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 18,
+        "class_1": 2,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 4.956568463272308,
+    "intercept": [
+      -1.2674507883658648
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.07863131656469521,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 18,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 2,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.010355299978982657,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "032e86badd9806d2df4b0ee862539f2f7c7997cc1d5b8614952855957f6d28bd",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "ceabb9139b2fafc371ea0a5e8d00553fc22eef21aa0f69e28056f10af0d19be9"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 3670,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 18,
+        "class_1": 2,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3508,
+        "class_1": 162,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.8117392563638908,
+    "intercept": [
+      -0.7280790040362293
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.15703602991162474,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 18,
+        "training_recall": 0.9444444444444444
+      },
+      "1": {
+        "count": 2,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.12049479997949675,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "032e86badd9806d2df4b0ee862539f2f7c7997cc1d5b8614952855957f6d28bd",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "1e80a038547180ea3670f0a15dfb6290a581814f52ab067abd8c4cf5f6f8720e"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 4393,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 18,
+        "class_1": 2,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3585,
+        "class_1": 808,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.2499999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 4.143207217543636,
+    "intercept": [
+      -0.7338683207621056
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.20983457965103106,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 18,
+        "training_recall": 0.9444444444444444
+      },
+      "1": {
+        "count": 2,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.14845550002064556,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "032e86badd9806d2df4b0ee862539f2f7c7997cc1d5b8614952855957f6d28bd",
+    "repair_status": "repaired",
+    "prediction_file": "sms/minilm/seed_1/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "75ad3ff9b09e04b384ed04cdc403f519eeb679e202f9c34fa742daea02d7fd8e"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 44,
+        "class_1": 6,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999999,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.49999999999999994
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 5.043050934632676,
+    "intercept": [
+      -1.0125691169911744
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.11352821210061183,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 44,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 6,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.009977900015655905,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "ce7a679982d1247317ee19de237860d14c6550b4fc64f2afaab67321a431a750",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "d0e6a7a87b155950e78b092066971864456360f79ecd633fe396d0a4ac0ac7a6"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 3643,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 44,
+        "class_1": 6,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 3485,
+        "class_1": 158,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.4191172405779158,
+    "intercept": [
+      -0.5250996653289477
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.1697258101065035,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 44,
+        "training_recall": 0.9545454545454546
+      },
+      "1": {
+        "count": 6,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.10613579995697364,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "ce7a679982d1247317ee19de237860d14c6550b4fc64f2afaab67321a431a750",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "fc29fc259434b1c17276dd2cd34a4b61684ff051c5b280c6a062b9a2ec2f787d"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 4363,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 44,
+        "class_1": 6,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 3473,
+        "class_1": 890,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.048623154611385,
+    "intercept": [
+      -0.6279483201601994
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.19465216406072966,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 44,
+        "training_recall": 0.9318181818181818
+      },
+      "1": {
+        "count": 6,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.11172929999884218,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "ce7a679982d1247317ee19de237860d14c6550b4fc64f2afaab67321a431a750",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_1/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "7382fb3fa069e57fb19f308c09693da48f016b19cb56acfd6992f736632de6b6"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 86,
+        "class_1": 14,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999998,
+        "class_0_weight": 0.4999999999999999,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.933246162930745,
+    "intercept": [
+      -0.8369342636975039
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.16496714253342398,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 86,
+        "training_recall": 0.9767441860465116
+      },
+      "1": {
+        "count": 14,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.010040199966169894,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "7028784e5bfceaf1514e27e5962c96d4a75a959fc1a37c4bd2253a57882ead56",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "2ed39a673a753bdd1af7eeee5906c959c1219d5a60e39c9bea0fbfb1568cd996"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 3604,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 86,
+        "class_1": 14,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 3447,
+        "class_1": 157,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.213133485653294,
+    "intercept": [
+      -0.45423018721447217
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.2252435984590981,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 86,
+        "training_recall": 0.9418604651162791
+      },
+      "1": {
+        "count": 14,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.08737760002259165,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "7028784e5bfceaf1514e27e5962c96d4a75a959fc1a37c4bd2253a57882ead56",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "9584e2d7fda8714490d6cf42c4d1b88349949fe21193cb329da7d2aa0bddd2a4"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 4313,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 86,
+        "class_1": 14,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 3400,
+        "class_1": 913,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.2499999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.08763213510526,
+    "intercept": [
+      -0.5612736769568779
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.21323362791751643,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 86,
+        "training_recall": 0.9186046511627907
+      },
+      "1": {
+        "count": 14,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.09834359999513254,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "7028784e5bfceaf1514e27e5962c96d4a75a959fc1a37c4bd2253a57882ead56",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_1/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "5eb2bc8eb1a65d561f6a93af8d591a74fa2337daeaa854bf929e48c1d901a444"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 129,
+        "class_1": 21,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000004,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5000000000000002
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.813036295967833,
+    "intercept": [
+      -0.7635712333950236
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.16881939723544073,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 129,
+        "training_recall": 0.937984496124031
+      },
+      "1": {
+        "count": 21,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.014050600002519786,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "8e9f957da51a11323323303adb1bf30e178d13c104bcac12a833fe3b8104cc53",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "bd3db61d55c32216e8878549620eb149d77786ac0b3aae62d75f161e43965977"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 3562,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 129,
+        "class_1": 21,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.2500000000000001
+      },
+      "weak": {
+        "class_0": 3408,
+        "class_1": 154,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.019244962759823,
+    "intercept": [
+      -0.41024213374162183
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.23612055291185136,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 129,
+        "training_recall": 0.8682170542635659
+      },
+      "1": {
+        "count": 21,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1493074999889359,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "8e9f957da51a11323323303adb1bf30e178d13c104bcac12a833fe3b8104cc53",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_1/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "cfb59110e9fe45d2d6ba7ee9c49ec5a90ce9f92d2836d81c0736f8f87914bd3e"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 4263,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 129,
+        "class_1": 21,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.2500000000000001
+      },
+      "weak": {
+        "class_0": 2998,
+        "class_1": 1265,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.6488188213943453,
+    "intercept": [
+      -0.4113360704346845
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.22660321776569228,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 129,
+        "training_recall": 0.8837209302325582
+      },
+      "1": {
+        "count": 21,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.22233319998485968,
+    "dataset": "sms",
+    "seed": 1,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "8e9f957da51a11323323303adb1bf30e178d13c104bcac12a833fe3b8104cc53",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_1/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "89b8aab007856953255955644ddb66ff9a374bb7beb6349115fa676e433efa12"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 19,
+        "class_1": 1,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 7,
+    "coefficient_l2_norm": 8.27130092634469,
+    "intercept": [
+      -2.9435420082152755
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.0031724450487196918,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 19,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 1,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.012441399972885847,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "239c506ab9ec53826c0bf8a4cfdf41d05c57d60aeaae1781477543d37dca82ca",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "d873ad90705659a1c654293a3fc19ae38c4a04b3c439a41b366ce7b073929bf2"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 3671,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.4999999999999999,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 19,
+        "class_1": 1,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3508,
+        "class_1": 163,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 6,
+    "coefficient_l2_norm": 12.17312010143633,
+    "intercept": [
+      -1.3023765907256644
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.11647405393156583,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 19,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 1,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.25328890001401305,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "239c506ab9ec53826c0bf8a4cfdf41d05c57d60aeaae1781477543d37dca82ca",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "83ec6373279404f427f6b548f24356a41001f91f4380ed8802514338535f9b22"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 4393,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 19,
+        "class_1": 1,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 4248,
+        "class_1": 145,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999983,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 7,
+    "coefficient_l2_norm": 11.740985562190863,
+    "intercept": [
+      -1.0085849656512642
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.07953772943575799,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 19,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 1,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.28263149998383597,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "239c506ab9ec53826c0bf8a4cfdf41d05c57d60aeaae1781477543d37dca82ca",
+    "repair_status": "repaired",
+    "prediction_file": "sms/minilm/seed_2/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "5c4be24c65a15d599d0b6955cd5b95c9576722d64e0619ff808d1051b2db0a8f"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 46,
+        "class_1": 4,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.49999999999999994,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 4.967823782649299,
+    "intercept": [
+      -1.0743599569074627
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.05211874008610922,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 46,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 4,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.010866899974644184,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "28fcc83ab6fbf47ab5474aa78d9e0271802244f1cd3536a23f6c00f1871b3126",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "cf7074acf4728b66db0c0f50ea2a5e59a17c39468d936cfbf853bd9846afa219"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 3648,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 46,
+        "class_1": 4,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 3485,
+        "class_1": 163,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.7117274573199213,
+    "intercept": [
+      -0.4682215827048153
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.13120326308633581,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 46,
+        "training_recall": 0.9782608695652174
+      },
+      "1": {
+        "count": 4,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.10384300001896918,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "28fcc83ab6fbf47ab5474aa78d9e0271802244f1cd3536a23f6c00f1871b3126",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "035fb57bdd80ef2fc81f3f3e74743401bff99348e0f2be6379255f4a5f93d1f1"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 4363,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 46,
+        "class_1": 4,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 4020,
+        "class_1": 343,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.859276253078169,
+    "intercept": [
+      -0.5397328411739265
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.10763652843870383,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 46,
+        "training_recall": 0.9782608695652174
+      },
+      "1": {
+        "count": 4,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.13109500001883134,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "28fcc83ab6fbf47ab5474aa78d9e0271802244f1cd3536a23f6c00f1871b3126",
+    "repair_status": "repaired",
+    "prediction_file": "sms/minilm/seed_2/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "204534158cada2fad8056a5b96711e73aa7c9561426b27bdaf6cb8c612d53a71"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 88,
+        "class_1": 12,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999999,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.049787688970995,
+    "intercept": [
+      -0.758410962477852
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.10378427373668705,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 88,
+        "training_recall": 0.9886363636363636
+      },
+      "1": {
+        "count": 12,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.013671099964994937,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03729fc8df6a6f13a65909eb044266c916d4049d40a0a0813b02efaec2b40707",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "9a738e4cb405cf1acd4c2a9aa50919fb0887ef6c4929330a6475a5ee226da7ef"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 3608,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.4999999999999999,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 88,
+        "class_1": 12,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 3448,
+        "class_1": 160,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.455073242761234,
+    "intercept": [
+      -0.3471612279532733
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.18558803535010196,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 88,
+        "training_recall": 0.9318181818181818
+      },
+      "1": {
+        "count": 12,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.11079800000879914,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03729fc8df6a6f13a65909eb044266c916d4049d40a0a0813b02efaec2b40707",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "c60f314c81f4e371bd801a361f62b8f8550aad42066e113d727f2a37cc05ce91"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 4313,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 88,
+        "class_1": 12,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 3696,
+        "class_1": 617,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.099070336662827,
+    "intercept": [
+      -0.44018767147060456
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.16904600045320645,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 88,
+        "training_recall": 0.9545454545454546
+      },
+      "1": {
+        "count": 12,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.14812630001688376,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03729fc8df6a6f13a65909eb044266c916d4049d40a0a0813b02efaec2b40707",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_2/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "d67fb874d99f6ef25a1c558f358a154116a90942d5645821d8045adb83674887"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 130,
+        "class_1": 20,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.9115881141879445,
+    "intercept": [
+      -0.6860360521794717
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.14865171085429413,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 130,
+        "training_recall": 0.9615384615384616
+      },
+      "1": {
+        "count": 20,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.011340700031723827,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "78de96c363df95b323909b7883846da5cc0cb3790b20cffd0eef1710efbbb7fa",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "08c67bc997cc1c0ff9f90ecfedc1e529c93dbeb6ec18d63d157f5a3ff6b969b9"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 3565,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 130,
+        "class_1": 20,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3406,
+        "class_1": 159,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.271884000051898,
+    "intercept": [
+      -0.34089316520576174
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.2229775662814412,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 130,
+        "training_recall": 0.9
+      },
+      "1": {
+        "count": 20,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1440498000010848,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "78de96c363df95b323909b7883846da5cc0cb3790b20cffd0eef1710efbbb7fa",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_2/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "ddca8c32c478853007cb32f6278d1a7beeb1f3563d58906836e3a613dcaa484e"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 4263,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 130,
+        "class_1": 20,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3118,
+        "class_1": 1145,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.8300029335384242,
+    "intercept": [
+      -0.3970007022905731
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.2198051212327215,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 130,
+        "training_recall": 0.9153846153846154
+      },
+      "1": {
+        "count": 20,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2199116999981925,
+    "dataset": "sms",
+    "seed": 2,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "78de96c363df95b323909b7883846da5cc0cb3790b20cffd0eef1710efbbb7fa",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_2/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "fd72eb1e9bbc218026d7b31a11437b8fcf83f414fc45d211f053232892a8f8d3"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 16,
+        "class_1": 4,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.072060485984955,
+    "intercept": [
+      -0.9648988541580161
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.11398141853614321,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 16,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 4,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.01747680001426488,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "370b4611835ba5325b3cac3542c191caf3fe1ebb93baf4b62bff0430f408eae4",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "4b5fc0f92108036c7b7c8a11116c5aa5938c3ee9935647c2e8cd5c332065f6ca"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 3671,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.4999999999999999,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 16,
+        "class_1": 4,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3508,
+        "class_1": 163,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999997,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.782708706957447,
+    "intercept": [
+      -0.46823866800113884
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999996,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.18649444822116473,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 16,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 4,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.20741149998502806,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "370b4611835ba5325b3cac3542c191caf3fe1ebb93baf4b62bff0430f408eae4",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "ee099d92a52a6a7d068e9bebe48e9b92d9d51329fc0196fdf6ad7a032bfea1ad"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 4393,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 16,
+        "class_1": 4,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3621,
+        "class_1": 772,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.2499999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.292438018298921,
+    "intercept": [
+      -0.6535023310470784
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.1880806707455246,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 16,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 4,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.16653450002195314,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "370b4611835ba5325b3cac3542c191caf3fe1ebb93baf4b62bff0430f408eae4",
+    "repair_status": "repaired",
+    "prediction_file": "sms/minilm/seed_3/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "cb99b6a528e88f0b7b87762aa5a462af588adf4c654465063bfd5f598912d402"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 43,
+        "class_1": 7,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999998,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.017412118830759,
+    "intercept": [
+      -0.9011075747187567
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.10944935418082936,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 43,
+        "training_recall": 0.9767441860465116
+      },
+      "1": {
+        "count": 7,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.01961779996054247,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "b602a4fafb202cab651aced43b6f08f4b1fde1d7bec4fe6d3203bee59cb72237",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "f0222ff35327c209133578c47162a31097494e59f30e1513187c0bc7fe882c09"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 3646,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 43,
+        "class_1": 7,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 3485,
+        "class_1": 161,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.4127778188568976,
+    "intercept": [
+      -0.41243941468166667
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.18558803535010196,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 43,
+        "training_recall": 0.9302325581395349
+      },
+      "1": {
+        "count": 7,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1708307999651879,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "b602a4fafb202cab651aced43b6f08f4b1fde1d7bec4fe6d3203bee59cb72237",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "6637d8957cb873e4669a707810b7a2dbdc2b10a830e55aaa292d9a955972af52"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 4363,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 43,
+        "class_1": 7,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 3308,
+        "class_1": 1055,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.867030002297589,
+    "intercept": [
+      -0.4749068197133464
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.19759800589168366,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 43,
+        "training_recall": 0.8604651162790697
+      },
+      "1": {
+        "count": 7,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.22760739998193458,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "b602a4fafb202cab651aced43b6f08f4b1fde1d7bec4fe6d3203bee59cb72237",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_3/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "5322f520fe8648ecc08c2db2f2d5dd5879a8a36e8a3cacdacff5f33e54366c32"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 85,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999994,
+        "class_0_weight": 0.49999999999999983,
+        "class_1_weight": 0.49999999999999994
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.895206722753583,
+    "intercept": [
+      -0.9586793482891621
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999994,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.1321096759573986,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 85,
+        "training_recall": 0.9529411764705882
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.01899880002019927,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "dd9f54b159d8f0941653189f82f4d8dbf1081dcdc1d10ffaf72b2c08e39cd546",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "590753224b22d9debade76786e30ad0adec3692be725b3e7cdad7b225f08bd02"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 3603,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 85,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999997,
+        "class_0_weight": 0.24999999999999992,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 3442,
+        "class_1": 161,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000003,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000017
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.3046840395770243,
+    "intercept": [
+      -0.4891035054317003
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.20394289598912305,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 85,
+        "training_recall": 0.9294117647058824
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2074057999998331,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "dd9f54b159d8f0941653189f82f4d8dbf1081dcdc1d10ffaf72b2c08e39cd546",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "ec95bc5e8b346c55e6eb00424972dd189d64a44d9fbd736b10a95cf188d0c48f"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 4313,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 85,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999997,
+        "class_0_weight": 0.24999999999999992,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 3325,
+        "class_1": 988,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.7893486180341625,
+    "intercept": [
+      -0.5225302591426432
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.20598232494901428,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 85,
+        "training_recall": 0.8941176470588236
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1269427000079304,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "dd9f54b159d8f0941653189f82f4d8dbf1081dcdc1d10ffaf72b2c08e39cd546",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_3/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "5a9d454a120628846006e7ec79e01eb1fcf95a9b7d4c97dbb5dd7f45731d8a63"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 126,
+        "class_1": 24,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.49999999999999994,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.835795068150854,
+    "intercept": [
+      -0.9202792006643283
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.15137094946748245,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 126,
+        "training_recall": 0.9523809523809523
+      },
+      "1": {
+        "count": 24,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.014145299966912717,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "a3566cc02aa99170dcb172adef40c9c0679c918b0e7829ba543c9166fee0cb1b",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "9a298347a0e6b21227bb91f5269f537144dd735af09f9bba304c970128c8154a"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 3559,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 126,
+        "class_1": 24,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3400,
+        "class_1": 159,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.1574735295639353,
+    "intercept": [
+      -0.4924815906951203
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.22365737593473828,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 126,
+        "training_recall": 0.9126984126984127
+      },
+      "1": {
+        "count": 24,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.11019719997420907,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "a3566cc02aa99170dcb172adef40c9c0679c918b0e7829ba543c9166fee0cb1b",
+    "repair_status": null,
+    "prediction_file": "sms/minilm/seed_3/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "087845b1322229d283bce8371ed93b1d5e6d9b43c0c9f58a8d37ff9f3296ef9e"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 4263,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 126,
+        "class_1": 24,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 3457,
+        "class_1": 806,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.9713031309905036,
+    "intercept": [
+      -0.5808187478778524
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.20031724450487198,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 126,
+        "training_recall": 0.9206349206349206
+      },
+      "1": {
+        "count": 24,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.18538699997588992,
+    "dataset": "sms",
+    "seed": 3,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "a3566cc02aa99170dcb172adef40c9c0679c918b0e7829ba543c9166fee0cb1b",
+    "repair_status": "partial_target_realization",
+    "prediction_file": "sms/minilm/seed_3/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "73fb701d4329ac96d36c634230ef2ab71ccf646d8701c24a3249beab62cf8d88"
+  },
+  {
+    "n_gold": 0,
+    "n_weak": 32219,
+    "weight_gold": 0.0,
+    "weight_weak": 0.9999999999999997,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      },
+      "weak": {
+        "class_0": 15796,
+        "class_1": 16423,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999996,
+        "class_0_weight": 0.4999999999999997,
+        "class_1_weight": 0.49999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 9.929239516326936,
+    "intercept": [
+      -0.2906895693220791
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999996,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.477167618015916,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 0,
+        "training_recall": null
+      },
+      "1": {
+        "count": 0,
+        "training_recall": null
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.7905809999792837,
+    "dataset": "agnews",
+    "seed": null,
+    "budget": 0,
+    "method": "Weak",
+    "representation": "minilm",
+    "query_count": 0,
+    "source_selected_C": 1000,
+    "paid_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/Weak_test_predictions.csv",
+    "prediction_sha256": "5eda68743b180ba63b71a8b814585f71d80e7bdb088fe6a8a6a2f032fd8b18ef"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.175928090309596,
+    "intercept": [
+      -0.12249715342232255
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4779592516978459,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.10874580004019663,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "5b2bff7ca9f20ae494d48e95e1c5497312b91addcff7cc4981d2631219012dc7",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "68b65e68cdcdcccd7982b0f658fe2316277ee4cca0e3a001fdf5d83f6946860f"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 32205,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15789,
+        "class_1": 16416,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.3199293573519695,
+    "intercept": [
+      -0.10642105043005158
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.48533394441898253,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.9269162000273354,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "5b2bff7ca9f20ae494d48e95e1c5497312b91addcff7cc4981d2631219012dc7",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "71124641adc0c3fa8fd80511fe27ba143b5b9b94b6c30c0cdee00e6c1a3d5e1e"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 47982,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 32053,
+        "class_1": 15929,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.6229064041180825,
+    "intercept": [
+      -0.19493459065461902
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4568142994041915,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.2600474000209942,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "5b2bff7ca9f20ae494d48e95e1c5497312b91addcff7cc4981d2631219012dc7",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_1/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "203d286fbb4f4da84fbb0af3cb241d5dda03fe550e4294faf75e44c7f742ac6d"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.4999999999999999,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 13.938159316661451,
+    "intercept": [
+      0.5464655544435049
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.565455606016416,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.17685770004754886,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "fc548f510e8e78b18fe94607827106a603a96a86fe452f53d462486691e3d283",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "9a05bb64d5c2db100117079fa23c9faf25d1a993a27851861166cddb318102c2"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 32185,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 15775,
+        "class_1": 16410,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000003,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.25000000000000017
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 12.037762460240423,
+    "intercept": [
+      0.0009992097736465082
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4986667222199075,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.037102300033439,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "fc548f510e8e78b18fe94607827106a603a96a86fe452f53d462486691e3d283",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "0b6cda09d67fcf6e8bbfce43afea9bff376ddce51f3785f18f681167a5b284fd"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 47952,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 20843,
+        "class_1": 27109,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 10.199801557806383,
+    "intercept": [
+      0.3896654161621396
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999996,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5456022665722261,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.7379808999830857,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "fc548f510e8e78b18fe94607827106a603a96a86fe452f53d462486691e3d283",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_1/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "5b9dc814897523bad2d0f1a9648c452881b7aebe40f40b0a26e684c60f3e2eaf"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 60,
+        "class_1": 40,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999998,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.49999999999999994
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.458759839850887,
+    "intercept": [
+      -0.10235745416768784
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.47856339319195035,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 60,
+        "training_recall": 0.9166666666666666
+      },
+      "1": {
+        "count": 40,
+        "training_recall": 0.975
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.12560149998171255,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "56fb9f6655c9352b91222b557f36c1c38c18b3095fd09f5a83d0a98c0636299e",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "2a82e00bb16f07fe57881caef8b4cc73311f71ffb828d48d945e0e10f778b593"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 32152,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 60,
+        "class_1": 40,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 15760,
+        "class_1": 16392,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.0073251340278055,
+    "intercept": [
+      -0.11459450395332244
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4725636431815341,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 60,
+        "training_recall": 0.8833333333333333
+      },
+      "1": {
+        "count": 40,
+        "training_recall": 0.9
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.1071172999800183,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "56fb9f6655c9352b91222b557f36c1c38c18b3095fd09f5a83d0a98c0636299e",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "1c02f78b37ea961eebab8168d04993f71e8baa657f4e60d959740d8fdbc0b314"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 47902,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 60,
+        "class_1": 40,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 24829,
+        "class_1": 23073,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.3398151409612775,
+    "intercept": [
+      -0.15775014779892085
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.47141785758926713,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 60,
+        "training_recall": 0.8666666666666667
+      },
+      "1": {
+        "count": 40,
+        "training_recall": 0.925
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.7642450000275858,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "56fb9f6655c9352b91222b557f36c1c38c18b3095fd09f5a83d0a98c0636299e",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_1/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "22833bbee31c93786eb1b209b8c0652787db855c661b9f082ae9620452bea3ff"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 93,
+        "class_1": 57,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 14.550094513707018,
+    "intercept": [
+      -0.30172565093696224
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4700220824132328,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 93,
+        "training_recall": 0.989247311827957
+      },
+      "1": {
+        "count": 57,
+        "training_recall": 0.9824561403508771
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.19975460000569,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "3c4b8be8d06fb705257e8cfc9ba9b2cfe4fa69bc499eb49804be99c38fa298f8",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "93290d63d6787d2ded387f097ac2f2acb0c64196aab54e220319a391b5caaa98"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 32112,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 93,
+        "class_1": 57,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15734,
+        "class_1": 16378,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 11.606874313474433,
+    "intercept": [
+      -0.3012617342954917
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4710428732136161,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 93,
+        "training_recall": 0.9354838709677419
+      },
+      "1": {
+        "count": 57,
+        "training_recall": 0.9824561403508771
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.198239699995611,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "3c4b8be8d06fb705257e8cfc9ba9b2cfe4fa69bc499eb49804be99c38fa298f8",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_1/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "5a0d465057ae0ab5317df8654d7a29a15e304de8db67acf18b72be5ba069378d"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 47852,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.4999999999999998,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 93,
+        "class_1": 57,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 24753,
+        "class_1": 23099,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999967,
+        "class_0_weight": 0.2499999999999999,
+        "class_1_weight": 0.24999999999999983
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 9.656798889323968,
+    "intercept": [
+      -0.4269982002874853
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4697512603641515,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 93,
+        "training_recall": 0.9354838709677419
+      },
+      "1": {
+        "count": 57,
+        "training_recall": 0.9824561403508771
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.5908991000032984,
+    "dataset": "agnews",
+    "seed": 1,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "3c4b8be8d06fb705257e8cfc9ba9b2cfe4fa69bc499eb49804be99c38fa298f8",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_1/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "099c718493b0d45f86afa38b3ec7f90dafc6a0729e58b377c528cdffdbf19a49"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 9,
+        "class_1": 11,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 5.195894656685944,
+    "intercept": [
+      0.1344948845238509
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.6660139160868297,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 9,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 11,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.17060599999967963,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "d6d4b8eeb0c545351326534d3f3d7d334a959141468f7b74f2a80a43620910e2",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "665508cab7eec51400f4838b2024e5ff49c397fdc7103535f1763e7d52a94a63"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 32205,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 9,
+        "class_1": 11,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15792,
+        "class_1": 16413,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.284954696133999,
+    "intercept": [
+      -0.08624554355172583
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5195616849297946,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 9,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 11,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.805524300027173,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "d6d4b8eeb0c545351326534d3f3d7d334a959141468f7b74f2a80a43620910e2",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "8edcc523c8e25928dc39089ee2c12ae58a1b55aeff8471b87d56505b3694dba1"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 47982,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 9,
+        "class_1": 11,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 22018,
+        "class_1": 25964,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.6261309319295383,
+    "intercept": [
+      0.04128988749937832
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5832881963251532,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 9,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 11,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.478970299998764,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "d6d4b8eeb0c545351326534d3f3d7d334a959141468f7b74f2a80a43620910e2",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_2/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "27f58a56120f099617b4bf8b2d7153f8783c7bb851560f15b3b7101d5d1c1702"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 26,
+        "class_1": 24,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.900776396528858,
+    "intercept": [
+      -0.2123349354576655
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4578559226698888,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 26,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 24,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.10569759999634698,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "e352c0a98826e42ac7da1f75c6186a68206ce65fac9fde74ed9f63775256fc01",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "456c926e54a10f5f0bb5048cf30a17864fc23069dfa39035e1dde9e967a2ec0a"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 32183,
+    "weight_gold": 0.5,
+    "weight_weak": 0.49999999999999983,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 26,
+        "class_1": 24,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15780,
+        "class_1": 16403,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.2499999999999999,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.151462686093124,
+    "intercept": [
+      -0.1847348829159778
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.46281404941460774,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 26,
+        "training_recall": 0.9615384615384616
+      },
+      "1": {
+        "count": 24,
+        "training_recall": 0.9166666666666666
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.6275506999809295,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "e352c0a98826e42ac7da1f75c6186a68206ce65fac9fde74ed9f63775256fc01",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "02b9b9202b4c528503814592a0dfb9cb11813706098b6d082628e0c0a0d9efb6"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 47952,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 26,
+        "class_1": 24,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 28695,
+        "class_1": 19257,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.545493039666701,
+    "intercept": [
+      -0.2179230178126906
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.444835631848673,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 26,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 24,
+        "training_recall": 0.9583333333333334
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.9051497000036761,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "e352c0a98826e42ac7da1f75c6186a68206ce65fac9fde74ed9f63775256fc01",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_2/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "5586fa3fdbbe6e61d2fb829897fe98d00473526a42a93fba38fed1361f1776f7"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999997,
+        "class_0_weight": 0.49999999999999994,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.512065424194632,
+    "intercept": [
+      -0.18140696223827027
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999997,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4555643514853548,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 0.9791666666666666
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 0.8846153846153846
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1051310999901034,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "73aa4897a0755afb303675c5d0c60acd3b5e0c953d65d88e40b6505e57bfd356",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "fc766c32fd9efc03e0df23a6940b37dad47e3b45a5b2bed38f0fc90301a4be47"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 32143,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15765,
+        "class_1": 16378,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.9663511967005953,
+    "intercept": [
+      -0.16827514129891338
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4563559851672847,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 0.9375
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 0.8461538461538461
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.9206059999996796,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "73aa4897a0755afb303675c5d0c60acd3b5e0c953d65d88e40b6505e57bfd356",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "f4c59c308b09b1f8d42e4fd84b664d263a23bf1620d6a80f1f6a0c5f7035117d"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 47902,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 23880,
+        "class_1": 24022,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.4354583765867654,
+    "intercept": [
+      -0.19847269698986003
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.44729386275571853,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 0.9375
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 0.8653846153846154
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.8343042000196874,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "73aa4897a0755afb303675c5d0c60acd3b5e0c953d65d88e40b6505e57bfd356",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_2/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "80fd00877baa4553c227ec95b95d21aeb3ad358be1f144f98c4f01b75e17e33f"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 75,
+        "class_1": 75,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000004,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 14.309093787672014,
+    "intercept": [
+      -0.49712655202706035
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.468022165743094,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 75,
+        "training_recall": 0.9866666666666667
+      },
+      "1": {
+        "count": 75,
+        "training_recall": 0.9733333333333334
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1632559999707155,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "f5846053a8c597c1701a447dfccc73e7f5be3ad011a8af8cd7b051be18c46d5d",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "bac00f40e0fe6e328a50d064fa539eeb241a2ead0c1e3c0ea1e08bccf2195043"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 32107,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 75,
+        "class_1": 75,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15746,
+        "class_1": 16361,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 11.268338873641031,
+    "intercept": [
+      -0.437704303221704
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.47143869005458106,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 75,
+        "training_recall": 0.96
+      },
+      "1": {
+        "count": 75,
+        "training_recall": 0.92
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.3570451000123285,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "f5846053a8c597c1701a447dfccc73e7f5be3ad011a8af8cd7b051be18c46d5d",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_2/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "45d868233e7153b0389bc32307649f8c882b5838e574772ba42a3913d64c1597"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 47852,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.4999999999999998,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 75,
+        "class_1": 75,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 24679,
+        "class_1": 23173,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.2499999999999998
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 10.273615833612876,
+    "intercept": [
+      -0.43140238100202155
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.46252239490021246,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 75,
+        "training_recall": 0.9866666666666667
+      },
+      "1": {
+        "count": 75,
+        "training_recall": 0.9333333333333333
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 3.4638384000281803,
+    "dataset": "agnews",
+    "seed": 2,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "f5846053a8c597c1701a447dfccc73e7f5be3ad011a8af8cd7b051be18c46d5d",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_2/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "cd9fa1b5f76535366bfa479c3fbe1cadc86ce3b832bb1c3b7b029c785dd5e859"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 10,
+        "class_1": 10,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 5.170160853851949,
+    "intercept": [
+      -0.07475943796459944
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4898545893921087,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 10,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 10,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.14192199998069555,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "1cf9ca737d6116b4f594404df9f7bcac46034f3d76023ef6fed99bd4ab5ec77a",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "8412da7b4f81f0bd97f2240d0adfd546a122e8330e481b86dce5d2d000266698"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 32200,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 10,
+        "class_1": 10,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15787,
+        "class_1": 16413,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.315250320735122,
+    "intercept": [
+      -0.11931212005502087
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4722719886671389,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 10,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 10,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.1807076999684796,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "1cf9ca737d6116b4f594404df9f7bcac46034f3d76023ef6fed99bd4ab5ec77a",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "79540c24b3e9d24e278fe555d6fc4b54cf440998889cf1513b2967ac6f21c54f"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 47982,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 10,
+        "class_1": 10,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 17251,
+        "class_1": 30731,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.381371585354796,
+    "intercept": [
+      0.04192977630104046
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5305820590808716,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 10,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 10,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.2039771000272594,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "1cf9ca737d6116b4f594404df9f7bcac46034f3d76023ef6fed99bd4ab5ec77a",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_3/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "2ab34ae6efdbc0475928d235e66e39da861d24103daca8ca2aaacda17cb13317"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 23,
+        "class_1": 27,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.4999999999999999,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.815350708470353,
+    "intercept": [
+      0.016356030286518296
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5183117370109579,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 23,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 27,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1168325999751687,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "6fea620283bc68b8997bf7ba374d53de9e945f88f97f5ac431dfa6a9271f70e1",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "746ad5d1d42c17ba4eb8a79699a925e7b8a3d3ae67be03c47817fea2cb318905"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 32183,
+    "weight_gold": 0.5,
+    "weight_weak": 0.49999999999999983,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 23,
+        "class_1": 27,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 15781,
+        "class_1": 16402,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.24999999999999992
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.1395387949551585,
+    "intercept": [
+      -0.05543970243343677
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4912920294987709,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 23,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 27,
+        "training_recall": 0.9259259259259259
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.0876349000027403,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "6fea620283bc68b8997bf7ba374d53de9e945f88f97f5ac431dfa6a9271f70e1",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "9c23799c2fe6b91af66ba15bc84b10c3c62bdbf6e1a3044de9ed6440bffbc6d2"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 47952,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 23,
+        "class_1": 27,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 19115,
+        "class_1": 28837,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.2499999999999999,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.987259427703848,
+    "intercept": [
+      -0.0231309089233912
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5135619349193784,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 23,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 27,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.6221000000368804,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "6fea620283bc68b8997bf7ba374d53de9e945f88f97f5ac431dfa6a9271f70e1",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_3/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "a954a2b8e1ea5a9ab08f69761dad3baee1695101499e84c30eb742540570116b"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 47,
+        "class_1": 53,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999997,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.49999999999999994
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.4007156380179016,
+    "intercept": [
+      0.0322409043737486
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999997,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5211449522936544,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 47,
+        "training_recall": 0.9574468085106383
+      },
+      "1": {
+        "count": 53,
+        "training_recall": 0.9056603773584906
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1759759999695234,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "bcc74de88ed6e1ecbfaca8732bd9ffee670acc227420039b8e45f639f333d8d1",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "8e88e6681438a31fa0d5cea279dd5fa2f441e7641cb4875a5c54acdd11d88ee1"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 32147,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 47,
+        "class_1": 53,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 15769,
+        "class_1": 16378,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.950448829683815,
+    "intercept": [
+      -0.0474883396184
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4929586267238865,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 47,
+        "training_recall": 0.8723404255319149
+      },
+      "1": {
+        "count": 53,
+        "training_recall": 0.8679245283018868
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 1.3403146999771707,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "bcc74de88ed6e1ecbfaca8732bd9ffee670acc227420039b8e45f639f333d8d1",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "849222860706ad4a41cc7efa560d6b81430a0d820334e5ab3809d6dffdf0fd02"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 47902,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 47,
+        "class_1": 53,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 23650,
+        "class_1": 24252,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.1836372879132977,
+    "intercept": [
+      0.0298819474737111
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5203116536810967,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 47,
+        "training_recall": 0.8723404255319149
+      },
+      "1": {
+        "count": 53,
+        "training_recall": 0.9056603773584906
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 2.019627700035926,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "bcc74de88ed6e1ecbfaca8732bd9ffee670acc227420039b8e45f639f333d8d1",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_3/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "9b9641754e0cda58e7c99d7df980b98074c02ca9c4351461ef0824f821ac2123"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 73,
+        "class_1": 77,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000004,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 6,
+    "coefficient_l2_norm": 33.799904035294375,
+    "intercept": [
+      -0.30397700926421445
+    ],
+    "C": 10000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.49941669097120955,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 73,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 77,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.11397519998718053,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 10000.0,
+    "paid_ids_sha256": "e98f1bdc62b91db5dee2728ca3bd889746658ac3043e14858d7cc258664beb8e",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "8ee34b29fc86a01a142cacade7c5fbc223d2691fe7473b0dd48d3f57756b44af"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 32115,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999983,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 73,
+        "class_1": 77,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15757,
+        "class_1": 16358,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999992,
+        "class_1_weight": 0.24999999999999997
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 6,
+    "coefficient_l2_norm": 25.703257916608287,
+    "intercept": [
+      -0.5012440213246226
+    ],
+    "C": 10000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4868755468522145,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 73,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 77,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 3.323348800011445,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 10000.0,
+    "paid_ids_sha256": "e98f1bdc62b91db5dee2728ca3bd889746658ac3043e14858d7cc258664beb8e",
+    "repair_status": null,
+    "prediction_file": "agnews/minilm/seed_3/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "9107cb5ab9348e966fdc754c0f352527bffff90a65289ed1d1fccceffb0626dd"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 47852,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.4999999999999998,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 73,
+        "class_1": 77,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 23672,
+        "class_1": 24180,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999999,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 6,
+    "coefficient_l2_norm": 22.91131773163456,
+    "intercept": [
+      -0.3880879546463062
+    ],
+    "C": 10000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4855006041414941,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 73,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 77,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 4.667489800020121,
+    "dataset": "agnews",
+    "seed": 3,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 10000.0,
+    "paid_ids_sha256": "e98f1bdc62b91db5dee2728ca3bd889746658ac3043e14858d7cc258664beb8e",
+    "repair_status": "repaired",
+    "prediction_file": "agnews/minilm/seed_3/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "6e2ec497c935c185b011f82a0c10bde5b2eece3cd54d8fbc3f0c72aa969097bb"
+  }
+]

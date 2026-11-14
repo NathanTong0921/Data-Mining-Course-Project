@@ -1,0 +1,71 @@
+{
+  "n_gold": 20,
+  "n_weak": 3670,
+  "weight_gold": 0.5000000000000001,
+  "weight_weak": 0.5000000000000001,
+  "source_class_counts_and_weights": {
+    "gold": {
+      "class_0": 19,
+      "class_1": 1,
+      "present_classes": 2,
+      "weight_total": 0.5,
+      "class_0_weight": 0.25000000000000006,
+      "class_1_weight": 0.25000000000000006
+    },
+    "weak": {
+      "class_0": 3559,
+      "class_1": 111,
+      "present_classes": 2,
+      "weight_total": 0.5,
+      "class_0_weight": 0.24999999999999997,
+      "class_1_weight": 0.2500000000000001
+    }
+  },
+  "classifier_status": "fitted",
+  "classifier_iterations": 7,
+  "coefficient_l2_norm": 12.70641505734537,
+  "intercept": [
+    -1.4709834760647726
+  ],
+  "C": 1000.0,
+  "class_balanced_within_source": true,
+  "total_training_weight": 0.9999999999999998,
+  "convergence_warnings": [],
+  "train_prediction_positive_rate": 0.037582069277790356,
+  "train_prediction_abstain_rate": 0.0,
+  "queried_gold_training_recall": {
+    "0": {
+      "count": 19,
+      "training_recall": 0.9473684210526315
+    },
+    "1": {
+      "count": 1,
+      "training_recall": 1.0
+    }
+  },
+  "additional_training_queries": 0,
+  "classifier_seconds": 0.027179300028365105,
+  "paid_ids": [
+    "author_sms_7480",
+    "author_sms_8146",
+    "author_sms_5757",
+    "author_sms_6196",
+    "author_sms_9184",
+    "author_sms_6447",
+    "author_sms_10442",
+    "author_sms_7833",
+    "author_sms_7739",
+    "author_sms_8938",
+    "author_sms_8401",
+    "author_sms_6632",
+    "author_sms_9728",
+    "author_sms_10091",
+    "author_sms_6988",
+    "author_sms_9219",
+    "author_sms_8058",
+    "author_sms_5914",
+    "author_sms_8851",
+    "author_sms_8072"
+  ],
+  "C_selection_status": "fallback"
+}

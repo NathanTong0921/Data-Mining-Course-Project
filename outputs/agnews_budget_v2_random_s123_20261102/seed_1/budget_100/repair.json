@@ -1,0 +1,488 @@
+{
+  "repair": {
+    "status": "repaired",
+    "dataset": "agnews",
+    "seed": 1,
+    "query_count": 100,
+    "queried_ids": [
+      "author_agnews_22167",
+      "author_agnews_9122",
+      "author_agnews_1802",
+      "author_agnews_45456",
+      "author_agnews_34958",
+      "author_agnews_22417",
+      "author_agnews_25668",
+      "author_agnews_22340",
+      "author_agnews_52397",
+      "author_agnews_41044",
+      "author_agnews_59578",
+      "author_agnews_57872",
+      "author_agnews_45129",
+      "author_agnews_47303",
+      "author_agnews_38170",
+      "author_agnews_39910",
+      "author_agnews_20861",
+      "author_agnews_6518",
+      "author_agnews_50066",
+      "author_agnews_435",
+      "author_agnews_45332",
+      "author_agnews_34421",
+      "author_agnews_31791",
+      "author_agnews_21874",
+      "author_agnews_17169",
+      "author_agnews_54442",
+      "author_agnews_10975",
+      "author_agnews_31299",
+      "author_agnews_29731",
+      "author_agnews_5652",
+      "author_agnews_37313",
+      "author_agnews_22796",
+      "author_agnews_34255",
+      "author_agnews_20352",
+      "author_agnews_29329",
+      "author_agnews_51537",
+      "author_agnews_35629",
+      "author_agnews_4024",
+      "author_agnews_6938",
+      "author_agnews_57953",
+      "author_agnews_17921",
+      "author_agnews_54525",
+      "author_agnews_53820",
+      "author_agnews_13626",
+      "author_agnews_55674",
+      "author_agnews_8050",
+      "author_agnews_22207",
+      "author_agnews_49929",
+      "author_agnews_52587",
+      "author_agnews_34970",
+      "author_agnews_3047",
+      "author_agnews_55752",
+      "author_agnews_10911",
+      "author_agnews_8410",
+      "author_agnews_44230",
+      "author_agnews_43480",
+      "author_agnews_23971",
+      "author_agnews_32868",
+      "author_agnews_36571",
+      "author_agnews_25574",
+      "author_agnews_18929",
+      "author_agnews_27528",
+      "author_agnews_27347",
+      "author_agnews_25084",
+      "author_agnews_23376",
+      "author_agnews_29623",
+      "author_agnews_37755",
+      "author_agnews_17",
+      "author_agnews_51217",
+      "author_agnews_31676",
+      "author_agnews_26480",
+      "author_agnews_14734",
+      "author_agnews_8371",
+      "author_agnews_28822",
+      "author_agnews_8156",
+      "author_agnews_50559",
+      "author_agnews_39810",
+      "author_agnews_23609",
+      "author_agnews_24655",
+      "author_agnews_6706",
+      "author_agnews_1010",
+      "author_agnews_40291",
+      "author_agnews_55434",
+      "author_agnews_247",
+      "author_agnews_54560",
+      "author_agnews_11284",
+      "author_agnews_39537",
+      "author_agnews_54581",
+      "author_agnews_54219",
+      "author_agnews_20372",
+      "author_agnews_52393",
+      "author_agnews_37476",
+      "author_agnews_18282",
+      "author_agnews_54742",
+      "author_agnews_13130",
+      "author_agnews_55228",
+      "author_agnews_53092",
+      "author_agnews_49",
+      "author_agnews_40406",
+      "author_agnews_20530"
+    ],
+    "rule_count": 9,
+    "parameters": {
+      "lf_acc_thresh": 0.7,
+      "instance_acc_thresh": 0.8,
+      "min_non_abstain_thresh": 0.8,
+      "instance_acc_on_valid": false,
+      "use_non_abstain": false
+    },
+    "solver_profile": "author",
+    "solver_seconds": 600.0,
+    "worker_startup_seconds": 60.0,
+    "repair_time_limit_seconds": 600.0,
+    "repair_strategy": "upstream_information_gain_gini",
+    "execution": "Separate untraced tree process; independently validated CBC target",
+    "nodes_before": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "nodes_before_total": 27,
+    "nodes_after": [
+      51,
+      53,
+      49,
+      57,
+      57,
+      55,
+      61,
+      59,
+      57
+    ],
+    "nodes_after_total": 499,
+    "target_match_rate": 1.0,
+    "target_mismatch_count": 0,
+    "requested_flip_realization_rate": 1.0,
+    "actual_output_flips": 722,
+    "modification_examples": [
+      {
+        "rule_index": 0,
+        "before": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(space,microsoft,announced,software,users,windows))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=0)",
+        "after": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(space,microsoft,announced,software,users,windows))\n    PredicateNode(id=4, pred=keyword_predicate-word-(day), added=True)\n        PredicateNode(id=10, pred=keyword_predicate-word-(make), added=True)\n            PredicateNode(id=16, pred=keyword_predicate-word-(growth), added=True)\n                PredicateNode(id=22, pred=keyword_predicate-word-(say), added=True)\n                    PredicateNode(id=28, pred=keyword_predicate-word-(broke), added=True)\n                        PredicateNode(id=37, pred=keyword_predicate-word-(big), added=True)\n                            PredicateNode(id=43, pred=keyword_predicate-word-(stein), added=True)\n                                PredicateNode(id=52, pred=keyword_predicate-word-(trade), added=True)\n                                    PredicateNode(id=58, pred=keyword_predicate-word-(pill), added=True)\n                                        PredicateNode(id=67, pred=keyword_predicate-word-(phone), added=True)\n                                            PredicateNode(id=70, pred=keyword_predicate-word-(converted), added=True)\n                                                PredicateNode(id=73, pred=keyword_predicate-word-(dash), added=True)\n                                                    LabelNode(id=74, label=0, added=True)\n                                                    LabelNode(id=75, label=1, added=True)\n                                                LabelNode(id=72, label=1, added=True)\n                                            LabelNode(id=69, label=1, added=True)\n                                        LabelNode(id=60, label=1, added=True)\n                                    PredicateNode(id=61, pred=keyword_predicate-word-(aftermath), added=True)\n                                        LabelNode(id=62, label=1, added=True)\n                                        LabelNode(id=63, label=-1, added=True)\n                                LabelNode(id=45, label=1, added=True)\n                            PredicateNode(id=46, pred=keyword_predicate-word-(fit), added=True)\n                                LabelNode(id=47, label=1, added=True)\n                                LabelNode(id=48, label=-1, added=True)\n                        LabelNode(id=30, label=1, added=True)\n                    LabelNode(id=24, label=1, added=True)\n                LabelNode(id=18, label=1, added=True)\n            LabelNode(id=12, label=1, added=True)\n        PredicateNode(id=13, pred=keyword_predicate-word-(memory), added=True)\n            PredicateNode(id=19, pred=keyword_predicate-word-(help), added=True)\n                PredicateNode(id=25, pred=keyword_predicate-word-(days), added=True)\n                    PredicateNode(id=31, pred=keyword_predicate-word-(capacity), added=True)\n                        PredicateNode(id=40, pred=keyword_predicate-word-(outline), added=True)\n                            PredicateNode(id=49, pred=keyword_predicate-word-(may), added=True)\n                                PredicateNode(id=55, pred=keyword_predicate-word-(despite), added=True)\n                                    PredicateNode(id=64, pred=keyword_predicate-word-(court), added=True)\n                                        LabelNode(id=65, label=1, added=True)\n                                        LabelNode(id=66, label=-1, added=True)\n                                    LabelNode(id=57, label=-1, added=True)\n                                LabelNode(id=51, label=-1, added=True)\n                            LabelNode(id=42, label=0, added=True)\n                        LabelNode(id=33, label=0, added=True)\n                    PredicateNode(id=34, pred=keyword_predicate-word-(one), added=True)\n                        LabelNode(id=35, label=0, added=True)\n                        LabelNode(id=36, label=-1, added=True)\n                LabelNode(id=21, label=0, added=True)\n            LabelNode(id=15, label=0, added=True)\n    PredicateNode(id=7, pred=keyword_predicate-word-(acquire), added=True)\n        LabelNode(id=8, label=0, added=True)\n        LabelNode(id=9, label=1, added=True)",
+        "actual_nodes_before": 3,
+        "actual_nodes_after": 51,
+        "query_rows_changed": 84,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(space,microsoft,announced,software,users,windows)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": -1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(space,microsoft,announced,software,users,windows)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(day)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(make)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(growth)",
+              "matched": true,
+              "branch": "right"
+            }
+          ],
+          "output": 1
+        },
+        "queried_example": {
+          "id": "author_agnews_22167",
+          "text": "philippines to weather high oil prices, volatile peso, but not  lt;b gt;... lt; b gt;. manila : economic growth prospects in the philippines this year remain on track despite rising oil prices and a volatile peso as long as the government fixes its fiscal woes, president gloria arroyo has said.",
+          "gold_label": 1,
+          "before_rule_output": -1,
+          "after_rule_output": 1
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      },
+      {
+        "rule_index": 1,
+        "before": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(oil))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=1)",
+        "after": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(oil))\n    PredicateNode(id=4, pred=keyword_predicate-word-(day), added=True)\n        PredicateNode(id=7, pred=keyword_predicate-word-(make), added=True)\n            PredicateNode(id=13, pred=keyword_predicate-word-(broke), added=True)\n                PredicateNode(id=22, pred=keyword_predicate-word-(biggest), added=True)\n                    PredicateNode(id=31, pred=keyword_predicate-word-(country), added=True)\n                        PredicateNode(id=37, pred=keyword_predicate-word-(trade), added=True)\n                            PredicateNode(id=46, pred=keyword_predicate-word-(say), added=True)\n                                PredicateNode(id=52, pred=keyword_predicate-word-(back), added=True)\n                                    PredicateNode(id=61, pred=keyword_predicate-word-(long), added=True)\n                                        PredicateNode(id=67, pred=keyword_predicate-word-(pill), added=True)\n                                            PredicateNode(id=73, pred=keyword_predicate-word-(converted), added=True)\n                                                PredicateNode(id=76, pred=keyword_predicate-word-(diversity), added=True)\n                                                    LabelNode(id=77, label=0, added=True)\n                                                    LabelNode(id=78, label=1, added=True)\n                                                LabelNode(id=75, label=1, added=True)\n                                            LabelNode(id=69, label=1, added=True)\n                                        PredicateNode(id=70, pred=keyword_predicate-word-(digital), added=True)\n                                            LabelNode(id=71, label=-1, added=True)\n                                            LabelNode(id=72, label=0, added=True)\n                                    PredicateNode(id=64, pred=keyword_predicate-word-(phone), added=True)\n                                        LabelNode(id=65, label=1, added=True)\n                                        LabelNode(id=66, label=-1, added=True)\n                                PredicateNode(id=55, pred=keyword_predicate-word-(summary), added=True)\n                                    LabelNode(id=56, label=1, added=True)\n                                    LabelNode(id=57, label=0, added=True)\n                            LabelNode(id=39, label=1, added=True)\n                        LabelNode(id=33, label=1, added=True)\n                    LabelNode(id=24, label=1, added=True)\n                LabelNode(id=15, label=1, added=True)\n            LabelNode(id=9, label=1, added=True)\n        PredicateNode(id=10, pred=keyword_predicate-word-(hit), added=True)\n            PredicateNode(id=16, pred=keyword_predicate-word-(computer), added=True)\n                PredicateNode(id=25, pred=keyword_predicate-word-(protect), added=True)\n                    PredicateNode(id=34, pred=keyword_predicate-word-(security), added=True)\n                        PredicateNode(id=40, pred=keyword_predicate-word-(capacity), added=True)\n                            PredicateNode(id=49, pred=keyword_predicate-word-(gear), added=True)\n                                PredicateNode(id=58, pred=keyword_predicate-word-(lower), added=True)\n                                    LabelNode(id=59, label=1, added=True)\n                                    LabelNode(id=60, label=0, added=True)\n                                LabelNode(id=51, label=0, added=True)\n                            LabelNode(id=42, label=-1, added=True)\n                        PredicateNode(id=43, pred=keyword_predicate-word-(new), added=True)\n                            LabelNode(id=44, label=0, added=True)\n                            LabelNode(id=45, label=-1, added=True)\n                    LabelNode(id=27, label=0, added=True)\n                LabelNode(id=18, label=0, added=True)\n            PredicateNode(id=19, pred=keyword_predicate-word-(high), added=True)\n                PredicateNode(id=28, pred=keyword_predicate-word-(steel), added=True)\n                    LabelNode(id=29, label=0, added=True)\n                    LabelNode(id=30, label=-1, added=True)\n                LabelNode(id=21, label=-1, added=True)\n    LabelNode(id=3, label=1)",
+        "actual_nodes_before": 3,
+        "actual_nodes_after": 53,
+        "query_rows_changed": 84,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(oil)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": -1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(oil)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(day)",
+              "matched": true,
+              "branch": "right"
+            },
+            {
+              "predicate": "keyword_predicate-word-(hit)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(computer)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(protect)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(security)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(capacity)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(gear)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(lower)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": 1
+        },
+        "queried_example": {
+          "id": "author_agnews_9122",
+          "text": "august unemployment dips to 5.4 percent. washington   the us job market brightened in august as employers added 144,000 workers to their payrolls and hiring totals for the two prior months were revised up, the labor department  search  reported on friday.",
+          "gold_label": 1,
+          "before_rule_output": -1,
+          "after_rule_output": 1
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      }
+    ],
+    "worker": {
+      "status": "completed",
+      "startup_limit_seconds": 60,
+      "repair_limit_seconds": 600,
+      "command": [
+        "E:\\data mining\\RuleCleanerKDD25\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "project.repair_worker",
+        "--payload",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\repair_execution\\payload.pkl",
+        "--output",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\repair_execution\\worker"
+      ],
+      "pid": 175252,
+      "startup_seconds": 3.308435400016606,
+      "returncode": 0,
+      "process_reaped": true,
+      "total_seconds": 58.3121607999783,
+      "stage_wall_seconds": 54.99343599996064
+    },
+    "query_requirements_before": {
+      "all_requirements_met": false,
+      "failing_lf_accuracy_count": 9,
+      "failing_instance_accuracy_count": 100,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.07,
+        0.08,
+        0.06,
+        0.02,
+        0.09,
+        0.1,
+        0.2,
+        0.06,
+        0.1
+      ],
+      "mean_non_abstain_fraction": 0.11444444444444445
+    },
+    "query_requirements_after": {
+      "all_requirements_met": true,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 0,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.91,
+        0.92,
+        0.94,
+        0.9,
+        0.84,
+        0.89,
+        0.89,
+        0.84,
+        0.87
+      ],
+      "mean_non_abstain_fraction": 0.9044444444444445
+    },
+    "solver": {
+      "valid": true,
+      "proven_optimal": true,
+      "time_limit_seconds": 600,
+      "solver_profile": "author",
+      "added_seed_thread_options": false,
+      "lf_columns": [
+        "lf_1",
+        "lf_2",
+        "lf_3",
+        "lf_4",
+        "lf_5",
+        "lf_6",
+        "lf_7",
+        "lf_8",
+        "lf_9"
+      ],
+      "seconds": 1.5092400999856181,
+      "status_code": 1,
+      "status": "Optimal",
+      "solution_status_code": 1,
+      "solution_status": "Optimal Solution Found",
+      "validation": {
+        "valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "variables_checked": 8100,
+        "constraints_checked": 7309,
+        "tolerance": 1e-05
+      },
+      "objective_flips": 722.0,
+      "total_seconds": 1.9454060000134632,
+      "time_limit_reached": false,
+      "log_tail": "MixedIntegerRounding2 was tried 7 times and created 117 cuts of which 0 were active after adding rounds of cuts (0.007 seconds)\nFlowCover was tried 7 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.010 seconds)\nTwoMirCuts was tried 7 times and created 4058 cuts of which 0 were active after adding rounds of cuts (0.110 seconds)\nZeroHalf was tried 7 times and created 624 cuts of which 0 were active after adding rounds of cuts (0.150 seconds)\n\nResult - Optimal solution found\n\nObjective value:                722.00000000\nEnumerated nodes:               0\nTotal iterations:               1589\nTime (CPU seconds):             1.21\nTime (Wallclock seconds):       1.21\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       1.26   (Wallclock seconds):       1.26\n"
+    },
+    "requested_output_flips": 722,
+    "query_requirements_solver_target": {
+      "all_requirements_met": true,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 0,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.91,
+        0.92,
+        0.94,
+        0.9,
+        0.84,
+        0.89,
+        0.89,
+        0.84,
+        0.87
+      ],
+      "mean_non_abstain_fraction": 0.9044444444444445
+    },
+    "manifest": "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102\\seed_1\\budget_100\\repair_execution\\manifest.json",
+    "artifact_sha256": {
+      "target.npy": "d26905ec73a434c9d85ba22656e8c37b0f714a9fb9fcc5d7aac92213c427e8a4",
+      "before.npy": "2c1afa88e29c79623e40da0de41b0016184211552c80f3a05dc582b316e87c6e",
+      "queried_feedback.csv": "6f05c0b1543def8835c9f3a5da13b73effb6561004099448c644e4f5f53c2f6d",
+      "initial_rules.pkl": "6bd10085b37d91dc99528bc1bfb2aae4d6eb68185c7056627bf6fe22d9c6e800",
+      "payload.pkl": "041a1379c91db09c4b74c7eeaa07083344be7f3f56a9750ee2a23fe048e6ba30"
+    },
+    "repair_seconds": 58.31442120001884,
+    "tree_seconds": 54.2211519999546,
+    "worker_result": {
+      "status": "repaired",
+      "trace": false,
+      "trace_events": 0,
+      "internal_time_limit": null,
+      "tree_seconds": 54.2211519999546,
+      "per_rule_timing": [
+        {
+          "rule_index": 0,
+          "fix_violations_seconds": 4.416824000014458
+        },
+        {
+          "rule_index": 1,
+          "fix_violations_seconds": 4.725935399997979
+        },
+        {
+          "rule_index": 2,
+          "fix_violations_seconds": 4.674126099969726
+        },
+        {
+          "rule_index": 3,
+          "fix_violations_seconds": 10.19995390000986
+        },
+        {
+          "rule_index": 4,
+          "fix_violations_seconds": 4.592874099966139
+        },
+        {
+          "rule_index": 5,
+          "fix_violations_seconds": 6.204682099982165
+        },
+        {
+          "rule_index": 6,
+          "fix_violations_seconds": 4.584044499963056
+        },
+        {
+          "rule_index": 7,
+          "fix_violations_seconds": 6.276261200022418
+        },
+        {
+          "rule_index": 8,
+          "fix_violations_seconds": 8.458303800027352
+        }
+      ],
+      "target_match_rate": 1.0,
+      "target_mismatch_count": 0,
+      "requested_flip_realization_rate": 1.0,
+      "actual_output_flips": 722,
+      "nodes_after": [
+        51,
+        53,
+        49,
+        57,
+        57,
+        55,
+        61,
+        59,
+        57
+      ],
+      "nodes_after_total": 499,
+      "tree_sha256": "3404f0108581581bad59cd27f0eea8611506f4af9a84fe4573f59fd51a27632e",
+      "query_outputs_sha256": "78a6a309ab6e1850ee9bbd8a0ed69c959c1f386652e20d4c8886825495558478"
+    },
+    "effective_tree_sha256": "3404f0108581581bad59cd27f0eea8611506f4af9a84fe4573f59fd51a27632e",
+    "total_seconds": 60.679125100024976
+  },
+  "before_rule_stats": {
+    "n_rows": 47994,
+    "n_rules": 9,
+    "coverage": 0.6720840105013126,
+    "conflict_rate": 0.10840938450639663,
+    "conflict_rate_on_covered": 0.1613033234126984,
+    "mean_firing_rules": 1.0566320790098762
+  },
+  "after_rule_stats": {
+    "n_rows": 47994,
+    "n_rules": 9,
+    "coverage": 1.0,
+    "conflict_rate": 0.8110597157978081,
+    "conflict_rate_on_covered": 0.8110597157978081,
+    "mean_firing_rules": 8.669146143267909
+  },
+  "lf_output_change_rate": 0.8492149481648169,
+  "weak_label_change_rate": 0.5601741884402217,
+  "label_model_status": "fitted",
+  "label_model_seconds": 0.6511716000386514
+}

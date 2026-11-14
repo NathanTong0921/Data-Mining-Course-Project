@@ -1,0 +1,458 @@
+{
+  "repair": {
+    "status": "repaired",
+    "dataset": "agnews",
+    "seed": 1,
+    "query_count": 50,
+    "queried_ids": [
+      "author_agnews_8614",
+      "author_agnews_48801",
+      "author_agnews_40914",
+      "author_agnews_52404",
+      "author_agnews_40711",
+      "author_agnews_43118",
+      "author_agnews_23928",
+      "author_agnews_49654",
+      "author_agnews_33962",
+      "author_agnews_32803",
+      "author_agnews_11278",
+      "author_agnews_52743",
+      "author_agnews_14741",
+      "author_agnews_4623",
+      "author_agnews_49323",
+      "author_agnews_15783",
+      "author_agnews_33839",
+      "author_agnews_3999",
+      "author_agnews_16457",
+      "author_agnews_58741",
+      "author_agnews_22295",
+      "author_agnews_18215",
+      "author_agnews_19884",
+      "author_agnews_13880",
+      "author_agnews_19363",
+      "author_agnews_24640",
+      "author_agnews_16147",
+      "author_agnews_2271",
+      "author_agnews_5350",
+      "author_agnews_2365",
+      "author_agnews_8382",
+      "author_agnews_36093",
+      "author_agnews_39579",
+      "author_agnews_23729",
+      "author_agnews_8684",
+      "author_agnews_31511",
+      "author_agnews_30384",
+      "author_agnews_29277",
+      "author_agnews_32950",
+      "author_agnews_33998",
+      "author_agnews_37234",
+      "author_agnews_16174",
+      "author_agnews_45625",
+      "author_agnews_41448",
+      "author_agnews_18734",
+      "author_agnews_29313",
+      "author_agnews_12917",
+      "author_agnews_19509",
+      "author_agnews_28600",
+      "author_agnews_26561"
+    ],
+    "rule_count": 9,
+    "parameters": {
+      "lf_acc_thresh": 0.7,
+      "instance_acc_thresh": 0.8,
+      "min_non_abstain_thresh": 0.8,
+      "instance_acc_on_valid": false,
+      "use_non_abstain": false
+    },
+    "solver_profile": "author",
+    "solver_seconds": 600.0,
+    "worker_startup_seconds": 60.0,
+    "repair_time_limit_seconds": 600.0,
+    "repair_strategy": "upstream_information_gain_gini",
+    "execution": "Separate untraced tree process; independently validated CBC target",
+    "nodes_before": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "nodes_before_total": 27,
+    "nodes_after": [
+      29,
+      35,
+      37,
+      35,
+      25,
+      31,
+      33,
+      35,
+      29
+    ],
+    "nodes_after_total": 289,
+    "target_match_rate": 1.0,
+    "target_mismatch_count": 0,
+    "requested_flip_realization_rate": 1.0,
+    "actual_output_flips": 358,
+    "modification_examples": [
+      {
+        "rule_index": 0,
+        "before": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(space,microsoft,announced,software,users,windows))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=0)",
+        "after": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(space,microsoft,announced,software,users,windows))\n    PredicateNode(id=4, pred=keyword_predicate-word-(take), added=True)\n        PredicateNode(id=7, pred=keyword_predicate-word-(wireless), added=True)\n            PredicateNode(id=13, pred=keyword_predicate-word-(big), added=True)\n                PredicateNode(id=16, pred=keyword_predicate-word-(face), added=True)\n                    PredicateNode(id=19, pred=keyword_predicate-word-(video), added=True)\n                        PredicateNode(id=22, pred=keyword_predicate-word-(one), added=True)\n                            PredicateNode(id=28, pred=keyword_predicate-word-(san), added=True)\n                                PredicateNode(id=34, pred=keyword_predicate-word-(upcoming), added=True)\n                                    PredicateNode(id=40, pred=keyword_predicate-word-(movie), added=True)\n                                        LabelNode(id=41, label=1, added=True)\n                                        LabelNode(id=42, label=0, added=True)\n                                    LabelNode(id=36, label=0, added=True)\n                                LabelNode(id=30, label=0, added=True)\n                            PredicateNode(id=31, pred=keyword_predicate-word-(phone), added=True)\n                                LabelNode(id=32, label=0, added=True)\n                                PredicateNode(id=37, pred=keyword_predicate-word-(lotto), added=True)\n                                    LabelNode(id=38, label=1, added=True)\n                                    LabelNode(id=39, label=0, added=True)\n                        PredicateNode(id=25, pred=keyword_predicate-word-(madden), added=True)\n                            LabelNode(id=26, label=0, added=True)\n                            LabelNode(id=27, label=-1, added=True)\n                    LabelNode(id=18, label=0, added=True)\n                LabelNode(id=15, label=0, added=True)\n            LabelNode(id=9, label=0, added=True)\n        PredicateNode(id=10, pred=keyword_predicate-word-(possible), added=True)\n            LabelNode(id=11, label=-1, added=True)\n            LabelNode(id=12, label=0, added=True)\n    LabelNode(id=3, label=0)",
+        "actual_nodes_before": 3,
+        "actual_nodes_after": 29,
+        "query_rows_changed": 35,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(space,microsoft,announced,software,users,windows)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": -1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(space,microsoft,announced,software,users,windows)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(take)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(wireless)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(big)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(face)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(video)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(one)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(san)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(upcoming)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(movie)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": 1
+        },
+        "queried_example": {
+          "id": "author_agnews_8614",
+          "text": "charter names two interim cfos. charter communications inc.  chtr.o: quote, profile, research  on thursday named two executives as interim co chief financial officers to fill an opening created when its former ",
+          "gold_label": 1,
+          "before_rule_output": -1,
+          "after_rule_output": 1
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      },
+      {
+        "rule_index": 1,
+        "before": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(oil))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=1)",
+        "after": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(oil))\n    PredicateNode(id=4, pred=keyword_predicate-word-(group), added=True)\n        PredicateNode(id=7, pred=keyword_predicate-word-(micro), added=True)\n            PredicateNode(id=10, pred=keyword_predicate-word-(high), added=True)\n                PredicateNode(id=16, pred=keyword_predicate-word-(consumer), added=True)\n                    PredicateNode(id=22, pred=keyword_predicate-word-(two), added=True)\n                        PredicateNode(id=25, pred=keyword_predicate-word-(record), added=True)\n                            PredicateNode(id=31, pred=keyword_predicate-word-(make), added=True)\n                                PredicateNode(id=34, pred=keyword_predicate-word-(new), added=True)\n                                    PredicateNode(id=37, pred=keyword_predicate-word-(instant), added=True)\n                                        PredicateNode(id=43, pred=keyword_predicate-word-(navy), added=True)\n                                            PredicateNode(id=49, pred=keyword_predicate-word-(sharply), added=True)\n                                                LabelNode(id=50, label=0, added=True)\n                                                LabelNode(id=51, label=1, added=True)\n                                            LabelNode(id=45, label=1, added=True)\n                                        LabelNode(id=39, label=-1, added=True)\n                                    PredicateNode(id=40, pred=keyword_predicate-word-(use), added=True)\n                                        PredicateNode(id=46, pred=keyword_predicate-word-(madden), added=True)\n                                            LabelNode(id=47, label=-1, added=True)\n                                            LabelNode(id=48, label=1, added=True)\n                                        LabelNode(id=42, label=0, added=True)\n                                LabelNode(id=33, label=1, added=True)\n                            LabelNode(id=27, label=1, added=True)\n                        PredicateNode(id=28, pred=keyword_predicate-word-(hospital), added=True)\n                            LabelNode(id=29, label=1, added=True)\n                            LabelNode(id=30, label=0, added=True)\n                    LabelNode(id=18, label=1, added=True)\n                LabelNode(id=12, label=1, added=True)\n            PredicateNode(id=13, pred=keyword_predicate-word-(phone), added=True)\n                PredicateNode(id=19, pred=keyword_predicate-word-(behemoth), added=True)\n                    LabelNode(id=20, label=0, added=True)\n                    LabelNode(id=21, label=-1, added=True)\n                LabelNode(id=15, label=-1, added=True)\n        LabelNode(id=6, label=1, added=True)\n    LabelNode(id=3, label=1)",
+        "actual_nodes_before": 3,
+        "actual_nodes_after": 35,
+        "query_rows_changed": 43,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(oil)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": -1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(oil)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(group)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(micro)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(high)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(consumer)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(two)",
+              "matched": true,
+              "branch": "right"
+            },
+            {
+              "predicate": "keyword_predicate-word-(hospital)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": 1
+        },
+        "queried_example": {
+          "id": "author_agnews_8614",
+          "text": "charter names two interim cfos. charter communications inc.  chtr.o: quote, profile, research  on thursday named two executives as interim co chief financial officers to fill an opening created when its former ",
+          "gold_label": 1,
+          "before_rule_output": -1,
+          "after_rule_output": 1
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      }
+    ],
+    "worker": {
+      "status": "completed",
+      "startup_limit_seconds": 60,
+      "repair_limit_seconds": 600,
+      "command": [
+        "E:\\data mining\\RuleCleanerKDD25\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "project.repair_worker",
+        "--payload",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_split_20261104\\seed_1\\budget_50\\repair_execution\\payload.pkl",
+        "--output",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_split_20261104\\seed_1\\budget_50\\repair_execution\\worker"
+      ],
+      "pid": 172888,
+      "startup_seconds": 7.195692699984647,
+      "returncode": 0,
+      "process_reaped": true,
+      "total_seconds": 19.30411839997396,
+      "stage_wall_seconds": 12.101361599983647
+    },
+    "query_requirements_before": {
+      "all_requirements_met": false,
+      "failing_lf_accuracy_count": 9,
+      "failing_instance_accuracy_count": 50,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.2,
+        0.02,
+        0.04,
+        0.02,
+        0.22,
+        0.06,
+        0.12,
+        0.1,
+        0.06
+      ],
+      "mean_non_abstain_fraction": 0.11777777777777777
+    },
+    "query_requirements_after": {
+      "all_requirements_met": true,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 0,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.9,
+        0.88,
+        0.9,
+        0.88,
+        0.88,
+        0.94,
+        0.9,
+        0.84,
+        0.88
+      ],
+      "mean_non_abstain_fraction": 0.9022222222222223
+    },
+    "solver": {
+      "valid": true,
+      "proven_optimal": true,
+      "time_limit_seconds": 600,
+      "solver_profile": "author",
+      "added_seed_thread_options": false,
+      "lf_columns": [
+        "lf_1",
+        "lf_2",
+        "lf_3",
+        "lf_4",
+        "lf_5",
+        "lf_6",
+        "lf_7",
+        "lf_8",
+        "lf_9"
+      ],
+      "seconds": 0.6862789999577217,
+      "status_code": 1,
+      "status": "Optimal",
+      "solution_status_code": 1,
+      "solution_status": "Optimal Solution Found",
+      "validation": {
+        "valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "variables_checked": 4050,
+        "constraints_checked": 3659,
+        "tolerance": 1e-05
+      },
+      "objective_flips": 358.0,
+      "total_seconds": 0.8735543000511825,
+      "time_limit_reached": false,
+      "log_tail": "MixedIntegerRounding2 was tried 6 times and created 52 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)\nFlowCover was tried 6 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.005 seconds)\nTwoMirCuts was tried 6 times and created 1920 cuts of which 0 were active after adding rounds of cuts (0.031 seconds)\nZeroHalf was tried 6 times and created 313 cuts of which 0 were active after adding rounds of cuts (0.039 seconds)\n\nResult - Optimal solution found\n\nObjective value:                358.00000000\nEnumerated nodes:               0\nTotal iterations:               763\nTime (CPU seconds):             0.54\nTime (Wallclock seconds):       0.54\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       0.57   (Wallclock seconds):       0.57\n"
+    },
+    "requested_output_flips": 358,
+    "query_requirements_solver_target": {
+      "all_requirements_met": true,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 0,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.9,
+        0.88,
+        0.9,
+        0.88,
+        0.88,
+        0.94,
+        0.9,
+        0.84,
+        0.88
+      ],
+      "mean_non_abstain_fraction": 0.9022222222222223
+    },
+    "manifest": "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_split_20261104\\seed_1\\budget_50\\repair_execution\\manifest.json",
+    "artifact_sha256": {
+      "target.npy": "9f52d21f079adb6f49817ca458d854c6a49f82f978bdddc5e342f850d95f079d",
+      "before.npy": "8bf41e2c55a8e5b2b52c0f27d24f88c86f5e02e67d277fd07eddebc86c22c5ae",
+      "queried_feedback.csv": "0119d5eed3d0090356c321ff1b0d1acb11f89ad848654aa64feae5391ddc1c76",
+      "initial_rules.pkl": "a69ed326d03456724a29bace705c8ce4efd87800be346b0106081cd085607562",
+      "payload.pkl": "5a4b9b6e6ac32f1927ee7bafb8348dc858374a3e25922c97fcf4e7b00890bd5f"
+    },
+    "repair_seconds": 19.30649500002619,
+    "tree_seconds": 11.452600400021765,
+    "worker_result": {
+      "status": "repaired",
+      "trace": false,
+      "trace_events": 0,
+      "internal_time_limit": null,
+      "tree_seconds": 11.452600400021765,
+      "per_rule_timing": [
+        {
+          "rule_index": 0,
+          "fix_violations_seconds": 1.1627095000003465
+        },
+        {
+          "rule_index": 1,
+          "fix_violations_seconds": 1.9026348000043072
+        },
+        {
+          "rule_index": 2,
+          "fix_violations_seconds": 1.3305496000102721
+        },
+        {
+          "rule_index": 3,
+          "fix_violations_seconds": 2.2700279999990016
+        },
+        {
+          "rule_index": 4,
+          "fix_violations_seconds": 0.7415744000463746
+        },
+        {
+          "rule_index": 5,
+          "fix_violations_seconds": 1.1934941000072286
+        },
+        {
+          "rule_index": 6,
+          "fix_violations_seconds": 0.6470594999846071
+        },
+        {
+          "rule_index": 7,
+          "fix_violations_seconds": 1.0607471999828704
+        },
+        {
+          "rule_index": 8,
+          "fix_violations_seconds": 1.082301800022833
+        }
+      ],
+      "target_match_rate": 1.0,
+      "target_mismatch_count": 0,
+      "requested_flip_realization_rate": 1.0,
+      "actual_output_flips": 358,
+      "nodes_after": [
+        29,
+        35,
+        37,
+        35,
+        25,
+        31,
+        33,
+        35,
+        29
+      ],
+      "nodes_after_total": 289,
+      "tree_sha256": "ac74f24768a5425621aa4dca7df72d049cd1e7835f77f8be07c3b205650868d6",
+      "query_outputs_sha256": "95322cd88f6baad1878d8e7700e0b23e22fd491bbf2cf17f2cda4d024f70398c"
+    },
+    "effective_tree_sha256": "ac74f24768a5425621aa4dca7df72d049cd1e7835f77f8be07c3b205650868d6",
+    "total_seconds": 20.55662869999651
+  },
+  "before_rule_stats": {
+    "n_rows": 48002,
+    "n_rules": 9,
+    "coverage": 0.671201199950002,
+    "conflict_rate": 0.10768301320778301,
+    "conflict_rate_on_covered": 0.16043328470778112,
+    "mean_firing_rules": 1.0514770217907587
+  },
+  "after_rule_stats": {
+    "n_rows": 48002,
+    "n_rules": 9,
+    "coverage": 1.0,
+    "conflict_rate": 0.9210866213907754,
+    "conflict_rate_on_covered": 0.9210866213907754,
+    "mean_firing_rules": 8.563247364693138
+  },
+  "lf_output_change_rate": 0.8374697350573356,
+  "weak_label_change_rate": 0.5257905920586642,
+  "label_model_status": "fitted",
+  "label_model_seconds": 0.5610176000045612
+}

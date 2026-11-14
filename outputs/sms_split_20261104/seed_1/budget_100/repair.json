@@ -1,0 +1,616 @@
+{
+  "repair": {
+    "status": "partial_target_realization",
+    "dataset": "sms",
+    "seed": 1,
+    "query_count": 100,
+    "queried_ids": [
+      "author_sms_10927",
+      "author_sms_9915",
+      "author_sms_10202",
+      "author_sms_5781",
+      "author_sms_6174",
+      "author_sms_7239",
+      "author_sms_8385",
+      "author_sms_10197",
+      "author_sms_10622",
+      "author_sms_6884",
+      "author_sms_7935",
+      "author_sms_8148",
+      "author_sms_6520",
+      "author_sms_6796",
+      "author_sms_8082",
+      "author_sms_11034",
+      "author_sms_8603",
+      "author_sms_8389",
+      "author_sms_7284",
+      "author_sms_9319",
+      "author_sms_9041",
+      "author_sms_10379",
+      "author_sms_6198",
+      "author_sms_10513",
+      "author_sms_9879",
+      "author_sms_6242",
+      "author_sms_7668",
+      "author_sms_9559",
+      "author_sms_5809",
+      "author_sms_9337",
+      "author_sms_10134",
+      "author_sms_7640",
+      "author_sms_7411",
+      "author_sms_10788",
+      "author_sms_7480",
+      "author_sms_9647",
+      "author_sms_8682",
+      "author_sms_6984",
+      "author_sms_5646",
+      "author_sms_8740",
+      "author_sms_6957",
+      "author_sms_10758",
+      "author_sms_7867",
+      "author_sms_6299",
+      "author_sms_9968",
+      "author_sms_5880",
+      "author_sms_10448",
+      "author_sms_6335",
+      "author_sms_9593",
+      "author_sms_8421",
+      "author_sms_5966",
+      "author_sms_7450",
+      "author_sms_6938",
+      "author_sms_8894",
+      "author_sms_10330",
+      "author_sms_5758",
+      "author_sms_8566",
+      "author_sms_8795",
+      "author_sms_10595",
+      "author_sms_10007",
+      "author_sms_6282",
+      "author_sms_7151",
+      "author_sms_9703",
+      "author_sms_7177",
+      "author_sms_11068",
+      "author_sms_9549",
+      "author_sms_7593",
+      "author_sms_7865",
+      "author_sms_6838",
+      "author_sms_11059",
+      "author_sms_7770",
+      "author_sms_10376",
+      "author_sms_7349",
+      "author_sms_8224",
+      "author_sms_8211",
+      "author_sms_10285",
+      "author_sms_7632",
+      "author_sms_10777",
+      "author_sms_9829",
+      "author_sms_5973",
+      "author_sms_8905",
+      "author_sms_10867",
+      "author_sms_7556",
+      "author_sms_10348",
+      "author_sms_9891",
+      "author_sms_10301",
+      "author_sms_9060",
+      "author_sms_7459",
+      "author_sms_6187",
+      "author_sms_7948",
+      "author_sms_5904",
+      "author_sms_7386",
+      "author_sms_6604",
+      "author_sms_8147",
+      "author_sms_9839",
+      "author_sms_11099",
+      "author_sms_9640",
+      "author_sms_10064",
+      "author_sms_6784",
+      "author_sms_10132"
+    ],
+    "rule_count": 17,
+    "parameters": {
+      "lf_acc_thresh": 0.7,
+      "instance_acc_thresh": 0.8,
+      "min_non_abstain_thresh": 0.8,
+      "instance_acc_on_valid": false,
+      "use_non_abstain": false
+    },
+    "solver_profile": "author",
+    "solver_seconds": 600.0,
+    "worker_startup_seconds": 60.0,
+    "repair_time_limit_seconds": 600.0,
+    "repair_strategy": "upstream_information_gain_gini",
+    "execution": "Separate untraced tree process; independently validated CBC target",
+    "nodes_before": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "nodes_before_total": 51,
+    "nodes_after": [
+      87,
+      65,
+      33,
+      45,
+      57,
+      55,
+      59,
+      47,
+      91,
+      41,
+      61,
+      71,
+      71,
+      47,
+      53,
+      89,
+      115
+    ],
+    "nodes_after_total": 1087,
+    "target_match_rate": 0.9935294117647059,
+    "target_mismatch_count": 11,
+    "requested_flip_realization_rate": 0.9943593875906527,
+    "actual_output_flips": 1238,
+    "modification_examples": [
+      {
+        "rule_index": 0,
+        "before": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(lor,going,da))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=0)",
+        "after": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(lor,going,da))\n    PredicateNode(id=7, pred=keyword_predicate-word-(stop), added=True)\n        PredicateNode(id=10, pred=keyword_predicate-word-(call), added=True)\n            PredicateNode(id=13, pred=keyword_predicate-word-(see), added=True)\n                PredicateNode(id=19, pred=keyword_predicate-word-(triple), added=True)\n                    PredicateNode(id=22, pred=keyword_predicate-word-(text), added=True)\n                        PredicateNode(id=25, pred=keyword_predicate-word-(pub), added=True)\n                            PredicateNode(id=31, pred=keyword_predicate-word-(pay), added=True)\n                                PredicateNode(id=34, pred=keyword_predicate-word-(meet), added=True)\n                                    PredicateNode(id=37, pred=keyword_predicate-word-(since), added=True)\n                                        PredicateNode(id=40, pred=keyword_predicate-word-(sweet), added=True)\n                                            PredicateNode(id=43, pred=keyword_predicate-word-(reverse), added=True)\n                                                PredicateNode(id=46, pred=keyword_predicate-word-(finishing), added=True)\n                                                    PredicateNode(id=49, pred=keyword_predicate-word-(sun), added=True)\n                                                        PredicateNode(id=52, pred=keyword_predicate-word-(fine), added=True)\n                                                            PredicateNode(id=55, pred=keyword_predicate-word-(good), added=True)\n                                                                PredicateNode(id=61, pred=keyword_predicate-word-(hi), added=True)\n                                                                    PredicateNode(id=67, pred=keyword_predicate-word-(ta), added=True)\n                                                                        PredicateNode(id=73, pred=keyword_predicate-word-(ur), added=True)\n                                                                            PredicateNode(id=76, pred=keyword_predicate-word-(end), added=True)\n                                                                                PredicateNode(id=79, pred=keyword_predicate-word-(one), added=True)\n                                                                                    PredicateNode(id=82, pred=keyword_predicate-word-(yes), added=True)\n                                                                                        PredicateNode(id=85, pred=keyword_predicate-word-(know), added=True)\n                                                                                            PredicateNode(id=88, pred=keyword_predicate-word-(finally), added=True)\n                                                                                                PredicateNode(id=91, pred=keyword_predicate-word-(come), added=True)\n                                                                                                    PredicateNode(id=94, pred=keyword_predicate-word-(keep), added=True)\n                                                                                                        PredicateNode(id=97, pred=keyword_predicate-word-(speak), added=True)\n                                                                                                            PredicateNode(id=100, pred=keyword_predicate-word-(card), added=True)\n                                                                                                                PredicateNode(id=103, pred=keyword_predicate-word-(morning), added=True)\n                                                                                                                    PredicateNode(id=106, pred=keyword_predicate-word-(gentleman), added=True)\n                                                                                                                        PredicateNode(id=109, pred=keyword_predicate-word-(love), added=True)\n                                                                                                                            PredicateNode(id=112, pred=keyword_predicate-word-(yan), added=True)\n                                                                                                                                PredicateNode(id=115, pred=keyword_predicate-word-(wot), added=True)\n                                                                                                                                    PredicateNode(id=118, pred=keyword_predicate-word-(probably), added=True)\n                                                                                                                                        PredicateNode(id=121, pred=keyword_predicate-word-(ask), added=True)\n                                                                                                                                            PredicateNode(id=124, pred=keyword_predicate-word-(dont), added=True)\n                                                                                                                                                PredicateNode(id=127, pred=keyword_predicate-word-(also), added=True)\n                                                                                                                                                    LabelNode(id=128, label=0, added=True)\n                                                                                                                                                    LabelNode(id=129, label=0, added=True)\n                                                                                                                                                LabelNode(id=126, label=0, added=True)\n                                                                                                                                            LabelNode(id=123, label=0, added=True)\n                                                                                                                                        LabelNode(id=120, label=0, added=True)\n                                                                                                                                    LabelNode(id=117, label=0, added=True)\n                                                                                                                                LabelNode(id=114, label=0, added=True)\n                                                                                                                            LabelNode(id=111, label=0, added=True)\n                                                                                                                        LabelNode(id=108, label=0, added=True)\n                                                                                                                    LabelNode(id=105, label=0, added=True)\n                                                                                                                LabelNode(id=102, label=0, added=True)\n                                                                                                            LabelNode(id=99, label=0, added=True)\n                                                                                                        LabelNode(id=96, label=0, added=True)\n                                                                                                    LabelNode(id=93, label=0, added=True)\n                                                                                                LabelNode(id=90, label=0, added=True)\n                                                                                            LabelNode(id=87, label=0, added=True)\n                                                                                        LabelNode(id=84, label=0, added=True)\n                                                                                    LabelNode(id=81, label=0, added=True)\n                                                                                LabelNode(id=78, label=0, added=True)\n                                                                            LabelNode(id=75, label=0, added=True)\n                                                                        LabelNode(id=69, label=0, added=True)\n                                                                    LabelNode(id=63, label=0, added=True)\n                                                                PredicateNode(id=64, pred=keyword_predicate-word-(world), added=True)\n                                                                    PredicateNode(id=70, pred=keyword_predicate-word-(yes), added=True)\n                                                                        LabelNode(id=71, label=-1, added=True)\n                                                                        LabelNode(id=72, label=0, added=True)\n                                                                    LabelNode(id=66, label=0, added=True)\n                                                            PredicateNode(id=58, pred=keyword_predicate-word-(good), added=True)\n                                                                LabelNode(id=59, label=-1, added=True)\n                                                                LabelNode(id=60, label=0, added=True)\n                                                        LabelNode(id=51, label=-1, added=True)\n                                                    LabelNode(id=48, label=-1, added=True)\n                                                LabelNode(id=45, label=-1, added=True)\n                                            LabelNode(id=42, label=-1, added=True)\n                                        LabelNode(id=39, label=-1, added=True)\n                                    LabelNode(id=36, label=-1, added=True)\n                                LabelNode(id=33, label=-1, added=True)\n                            LabelNode(id=27, label=-1, added=True)\n                        PredicateNode(id=28, pred=keyword_predicate-word-(also), added=True)\n                            LabelNode(id=29, label=-1, added=True)\n                            LabelNode(id=30, label=0, added=True)\n                    LabelNode(id=21, label=1, added=True)\n                LabelNode(id=15, label=-1, added=True)\n            PredicateNode(id=16, pred=keyword_predicate-word-(later), added=True)\n                LabelNode(id=17, label=1, added=True)\n                LabelNode(id=18, label=-1, added=True)\n        LabelNode(id=9, label=1, added=True)\n    PredicateNode(id=4, pred=keyword_predicate-word-(saucy), added=True)\n        LabelNode(id=5, label=0, added=True)\n        LabelNode(id=6, label=1, added=True)",
+        "actual_nodes_before": 3,
+        "actual_nodes_after": 87,
+        "query_rows_changed": 66,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(lor,going,da)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": -1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(lor,going,da)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(stop)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(call)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(see)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(triple)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(text)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(pub)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(pay)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(meet)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(since)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(sweet)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(reverse)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(finishing)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(sun)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(fine)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(good)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(hi)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(ta)",
+              "matched": true,
+              "branch": "right"
+            }
+          ],
+          "output": 0
+        },
+        "queried_example": {
+          "id": "author_sms_9915",
+          "text": "fyi i'm taking a quick shower, be at epsilon in like   lt;  gt;  min",
+          "gold_label": 0,
+          "before_rule_output": -1,
+          "after_rule_output": 0
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      },
+      {
+        "rule_index": 1,
+        "before": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(txt,www,free))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=1)",
+        "after": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(txt,www,free))\n    PredicateNode(id=7, pred=keyword_predicate-word-(call), added=True)\n        PredicateNode(id=13, pred=keyword_predicate-word-(one), added=True)\n            PredicateNode(id=19, pred=keyword_predicate-word-(going), added=True)\n                PredicateNode(id=28, pred=keyword_predicate-word-(top), added=True)\n                    PredicateNode(id=37, pred=keyword_predicate-word-(finally), added=True)\n                        PredicateNode(id=46, pred=keyword_predicate-word-(careful), added=True)\n                            PredicateNode(id=49, pred=keyword_predicate-word-(say), added=True)\n                                PredicateNode(id=52, pred=keyword_predicate-word-(bring), added=True)\n                                    PredicateNode(id=55, pred=keyword_predicate-word-(pay), added=True)\n                                        PredicateNode(id=58, pred=keyword_predicate-word-(yan), added=True)\n                                            PredicateNode(id=61, pred=keyword_predicate-word-(forget), added=True)\n                                                PredicateNode(id=64, pred=keyword_predicate-word-(orchard), added=True)\n                                                    PredicateNode(id=67, pred=keyword_predicate-word-(stand), added=True)\n                                                        PredicateNode(id=70, pred=keyword_predicate-word-(fun), added=True)\n                                                            PredicateNode(id=76, pred=keyword_predicate-word-(got), added=True)\n                                                                PredicateNode(id=82, pred=keyword_predicate-word-(know), added=True)\n                                                                    LabelNode(id=83, label=0, added=True)\n                                                                    PredicateNode(id=88, pred=keyword_predicate-word-(job), added=True)\n                                                                        PredicateNode(id=94, pred=keyword_predicate-word-(oh), added=True)\n                                                                            LabelNode(id=95, label=-1, added=True)\n                                                                            LabelNode(id=96, label=0, added=True)\n                                                                        LabelNode(id=90, label=0, added=True)\n                                                                PredicateNode(id=85, pred=keyword_predicate-word-(add), added=True)\n                                                                    PredicateNode(id=91, pred=keyword_predicate-word-(may), added=True)\n                                                                        LabelNode(id=92, label=-1, added=True)\n                                                                        LabelNode(id=93, label=0, added=True)\n                                                                    LabelNode(id=87, label=0, added=True)\n                                                            PredicateNode(id=79, pred=keyword_predicate-word-(hope), added=True)\n                                                                LabelNode(id=80, label=-1, added=True)\n                                                                LabelNode(id=81, label=0, added=True)\n                                                        PredicateNode(id=73, pred=keyword_predicate-word-(want), added=True)\n                                                            LabelNode(id=74, label=-1, added=True)\n                                                            LabelNode(id=75, label=0, added=True)\n                                                    LabelNode(id=66, label=-1, added=True)\n                                                LabelNode(id=63, label=-1, added=True)\n                                            LabelNode(id=60, label=-1, added=True)\n                                        LabelNode(id=57, label=-1, added=True)\n                                    LabelNode(id=54, label=-1, added=True)\n                                LabelNode(id=51, label=-1, added=True)\n                            LabelNode(id=48, label=-1, added=True)\n                        LabelNode(id=39, label=-1, added=True)\n                    PredicateNode(id=40, pred=keyword_predicate-word-(think), added=True)\n                        LabelNode(id=41, label=1, added=True)\n                        LabelNode(id=42, label=-1, added=True)\n                LabelNode(id=21, label=-1, added=True)\n            PredicateNode(id=22, pred=keyword_predicate-word-(triple), added=True)\n                PredicateNode(id=31, pred=keyword_predicate-word-(slice), added=True)\n                    PredicateNode(id=43, pred=keyword_predicate-word-(taking), added=True)\n                        LabelNode(id=44, label=-1, added=True)\n                        LabelNode(id=45, label=0, added=True)\n                    LabelNode(id=33, label=0, added=True)\n                LabelNode(id=24, label=1, added=True)\n        PredicateNode(id=16, pred=keyword_predicate-word-(later), added=True)\n            PredicateNode(id=25, pred=keyword_predicate-word-(yellow), added=True)\n                PredicateNode(id=34, pred=keyword_predicate-word-(account), added=True)\n                    LabelNode(id=35, label=1, added=True)\n                    LabelNode(id=36, label=-1, added=True)\n                LabelNode(id=27, label=-1, added=True)\n            LabelNode(id=18, label=0, added=True)\n    PredicateNode(id=4, pred=keyword_predicate-word-(ur), added=True)\n        PredicateNode(id=10, pred=keyword_predicate-word-(review), added=True)\n            LabelNode(id=11, label=0, added=True)\n            LabelNode(id=12, label=1, added=True)\n        LabelNode(id=6, label=1, added=True)",
+        "actual_nodes_before": 3,
+        "actual_nodes_after": 65,
+        "query_rows_changed": 72,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(txt,www,free)",
+              "matched": true,
+              "branch": "right"
+            }
+          ],
+          "output": 1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(txt,www,free)",
+              "matched": true,
+              "branch": "right"
+            },
+            {
+              "predicate": "keyword_predicate-word-(ur)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(review)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": 0
+        },
+        "queried_example": {
+          "id": "author_sms_10927",
+          "text": "guai...  shd haf seen him when he's naughty...  so free today? can go jogging...",
+          "gold_label": 0,
+          "before_rule_output": 1,
+          "after_rule_output": 0
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      }
+    ],
+    "worker": {
+      "status": "completed",
+      "startup_limit_seconds": 60,
+      "repair_limit_seconds": 600,
+      "command": [
+        "E:\\data mining\\RuleCleanerKDD25\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "project.repair_worker",
+        "--payload",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_split_20261104\\seed_1\\budget_100\\repair_execution\\payload.pkl",
+        "--output",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_split_20261104\\seed_1\\budget_100\\repair_execution\\worker"
+      ],
+      "pid": 172076,
+      "startup_seconds": 5.694503500009887,
+      "returncode": 0,
+      "process_reaped": true,
+      "total_seconds": 39.842482800013386,
+      "stage_wall_seconds": 34.13535470003262
+    },
+    "query_requirements_before": {
+      "all_requirements_met": false,
+      "failing_lf_accuracy_count": 17,
+      "failing_instance_accuracy_count": 100,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.15,
+        0.06,
+        0.14,
+        0.05,
+        0.08,
+        0.05,
+        0.06,
+        0.05,
+        0.05,
+        0.12,
+        0.06,
+        0.27,
+        0.06,
+        0.06,
+        0.24,
+        0.04,
+        0.05
+      ],
+      "mean_non_abstain_fraction": 0.11235294117647059
+    },
+    "query_requirements_after": {
+      "all_requirements_met": false,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 2,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.81,
+        0.78,
+        0.89,
+        0.84,
+        0.79,
+        0.87,
+        0.75,
+        0.85,
+        0.87,
+        0.86,
+        0.84,
+        0.83,
+        0.75,
+        0.81,
+        0.85,
+        0.8,
+        0.78
+      ],
+      "mean_non_abstain_fraction": 0.8352941176470589
+    },
+    "solver": {
+      "valid": true,
+      "proven_optimal": true,
+      "time_limit_seconds": 600,
+      "solver_profile": "author",
+      "added_seed_thread_options": false,
+      "lf_columns": [
+        "lf_1",
+        "lf_2",
+        "lf_3",
+        "lf_4",
+        "lf_5",
+        "lf_6",
+        "lf_7",
+        "lf_8",
+        "lf_9",
+        "lf_10",
+        "lf_11",
+        "lf_12",
+        "lf_13",
+        "lf_14",
+        "lf_15",
+        "lf_16",
+        "lf_17"
+      ],
+      "seconds": 2.1497837000060827,
+      "status_code": 1,
+      "status": "Optimal",
+      "solution_status_code": 1,
+      "solution_status": "Optimal Solution Found",
+      "validation": {
+        "valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "variables_checked": 15300,
+        "constraints_checked": 13717,
+        "tolerance": 1e-05
+      },
+      "objective_flips": 1241.0,
+      "total_seconds": 2.9912081999937072,
+      "time_limit_reached": false,
+      "log_tail": "MixedIntegerRounding2 was tried 3 times and created 100 cuts of which 0 were active after adding rounds of cuts (0.005 seconds)\nFlowCover was tried 3 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.008 seconds)\nTwoMirCuts was tried 3 times and created 7558 cuts of which 0 were active after adding rounds of cuts (0.265 seconds)\nZeroHalf was tried 3 times and created 2443 cuts of which 0 were active after adding rounds of cuts (0.520 seconds)\n\nResult - Optimal solution found\n\nObjective value:                1241.00000000\nEnumerated nodes:               0\nTotal iterations:               2592\nTime (CPU seconds):             1.78\nTime (Wallclock seconds):       1.78\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       1.87   (Wallclock seconds):       1.87\n"
+    },
+    "requested_output_flips": 1241,
+    "query_requirements_solver_target": {
+      "all_requirements_met": true,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 0,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.81,
+        0.78,
+        0.89,
+        0.84,
+        0.8,
+        0.87,
+        0.75,
+        0.85,
+        0.87,
+        0.86,
+        0.84,
+        0.82,
+        0.76,
+        0.82,
+        0.85,
+        0.82,
+        0.77
+      ],
+      "mean_non_abstain_fraction": 0.8370588235294117
+    },
+    "manifest": "E:\\data mining\\Data-Mining-Course-Project\\outputs\\sms_split_20261104\\seed_1\\budget_100\\repair_execution\\manifest.json",
+    "artifact_sha256": {
+      "target.npy": "ff400f0942e8d89765e8763270891425cc218146590cbb1dc4ca30248ca7e18b",
+      "before.npy": "127c2306a7fa4e73faa4cd32eaa6fd54ab618b36c5c8d66a9b404781fb87a0a2",
+      "queried_feedback.csv": "2cc9eb6aed8936db40c58a66a0c59300474d6c0bfc89402e231a0fd7a4c1da0b",
+      "initial_rules.pkl": "f0678074ae45a3aec2ba83eb626f4d92cf4794782d4b6e036b93652808b0c071",
+      "payload.pkl": "fdcc9c270970207d639d1312dd0cb1883e2da6f38378263e10bb12de642131c8"
+    },
+    "repair_seconds": 39.84779540001182,
+    "tree_seconds": 33.242316899995785,
+    "worker_result": {
+      "status": "partial_target_realization",
+      "trace": false,
+      "trace_events": 0,
+      "internal_time_limit": null,
+      "tree_seconds": 33.242316899995785,
+      "per_rule_timing": [
+        {
+          "rule_index": 0,
+          "fix_violations_seconds": 1.6714822000358254
+        },
+        {
+          "rule_index": 1,
+          "fix_violations_seconds": 1.7969283999991603
+        },
+        {
+          "rule_index": 2,
+          "fix_violations_seconds": 1.571053399995435
+        },
+        {
+          "rule_index": 3,
+          "fix_violations_seconds": 2.0399010999826714
+        },
+        {
+          "rule_index": 4,
+          "fix_violations_seconds": 1.5959126999950968
+        },
+        {
+          "rule_index": 5,
+          "fix_violations_seconds": 1.9518541000434197
+        },
+        {
+          "rule_index": 6,
+          "fix_violations_seconds": 2.441268000053242
+        },
+        {
+          "rule_index": 7,
+          "fix_violations_seconds": 3.304377599968575
+        },
+        {
+          "rule_index": 8,
+          "fix_violations_seconds": 1.8707822000142187
+        },
+        {
+          "rule_index": 9,
+          "fix_violations_seconds": 1.5176645000465214
+        },
+        {
+          "rule_index": 10,
+          "fix_violations_seconds": 2.012373299978208
+        },
+        {
+          "rule_index": 11,
+          "fix_violations_seconds": 0.6766658000415191
+        },
+        {
+          "rule_index": 12,
+          "fix_violations_seconds": 2.50771109998459
+        },
+        {
+          "rule_index": 13,
+          "fix_violations_seconds": 1.9498872999683954
+        },
+        {
+          "rule_index": 14,
+          "fix_violations_seconds": 1.3142040999955498
+        },
+        {
+          "rule_index": 15,
+          "fix_violations_seconds": 2.163809699995909
+        },
+        {
+          "rule_index": 16,
+          "fix_violations_seconds": 2.7067443000269122
+        }
+      ],
+      "target_match_rate": 0.9935294117647059,
+      "target_mismatch_count": 11,
+      "requested_flip_realization_rate": 0.9943593875906527,
+      "actual_output_flips": 1238,
+      "nodes_after": [
+        87,
+        65,
+        33,
+        45,
+        57,
+        55,
+        59,
+        47,
+        91,
+        41,
+        61,
+        71,
+        71,
+        47,
+        53,
+        89,
+        115
+      ],
+      "nodes_after_total": 1087,
+      "tree_sha256": "77acca3e82aa112e342b9c170d9134e39ffed481fdd646de885494fb4ebff3d6",
+      "query_outputs_sha256": "b1237524a60f075ca043e8d2a0662add32db7906b2b398e309991d7bb2864ce2"
+    },
+    "effective_tree_sha256": "77acca3e82aa112e342b9c170d9134e39ffed481fdd646de885494fb4ebff3d6",
+    "total_seconds": 43.30950530001428
+  },
+  "before_rule_stats": {
+    "n_rows": 4413,
+    "n_rules": 17,
+    "coverage": 0.8359392703376388,
+    "conflict_rate": 0.067754362111942,
+    "conflict_rate_on_covered": 0.08105177554892926,
+    "mean_firing_rules": 1.8971221391343758
+  },
+  "after_rule_stats": {
+    "n_rows": 4413,
+    "n_rules": 17,
+    "coverage": 1.0,
+    "conflict_rate": 0.23113528212100612,
+    "conflict_rate_on_covered": 0.23113528212100612,
+    "mean_firing_rules": 14.651031044640835
+  },
+  "lf_output_change_rate": 0.754162167926314,
+  "weak_label_change_rate": 0.4044867437117607,
+  "label_model_status": "fitted",
+  "label_model_seconds": 0.41982609999831766
+}

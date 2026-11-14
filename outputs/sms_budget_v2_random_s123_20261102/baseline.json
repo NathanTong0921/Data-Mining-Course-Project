@@ -1,0 +1,12 @@
+{
+  "rule_stats": {
+    "n_rows": 4417,
+    "n_rules": 17,
+    "coverage": 0.834955852388499,
+    "conflict_rate": 0.06678741227077202,
+    "conflict_rate_on_covered": 0.07998915401301518,
+    "mean_firing_rules": 1.878424269866425
+  },
+  "label_model_status": "fitted",
+  "label_model_seconds": 3.711483600025531
+}

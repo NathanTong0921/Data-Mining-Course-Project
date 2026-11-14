@@ -1,0 +1,235 @@
+{
+  "protocol_version": "2026-10-31-budget-v2",
+  "mode": "budget",
+  "arguments": {
+    "dataset": "agnews",
+    "budgets": [
+      20,
+      50,
+      100,
+      150
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "data": "E:\\data mining\\Data-Mining-Course-Project\\data\\agnews.csv",
+    "output": "E:\\data mining\\Data-Mining-Course-Project\\outputs\\agnews_budget_v2_random_s123_20261102",
+    "solver_profile": "author",
+    "solver_seconds": 600,
+    "startup_seconds": 60,
+    "repair_seconds": 600,
+    "label_model_epochs": 500
+  },
+  "data": {
+    "source_rows": 60000,
+    "cleaned_rows": 60000,
+    "dropped_short_or_empty_rows": 0,
+    "source_sha256": "636627c17ff2bbb0ad86b170aef42fdd0e9ad2fa40afadb4270c7597821a04ea",
+    "cleaned_id_text_sha256": "e4e5ef6132e823722c80a33235e9a694b3407488002e46cbc7f3e3bbb64ec4b9",
+    "unique_cleaned_texts": 59931,
+    "cleaner": "author utils.clean_text; ascii, punctuation filter, lowercase, short-text removal"
+  },
+  "data_manifest": {
+    "path": "E:\\data mining\\Data-Mining-Course-Project\\data\\agnews_manifest.json",
+    "sha256": "1a4e843713c165b9af6ad5d78250bfdb8448fd8e6bb02cfd0334ec29cb8e09b6",
+    "content": {
+      "preparation_version": "rulecleaner-author-data-v1",
+      "dataset": "AG News, Business/Sci-Tech subset",
+      "source": "RuleCleaner paper dataset release",
+      "source_url": "https://zenodo.org/records/15589178",
+      "archive_url": "https://zenodo.org/api/records/15589178/files/RuleCleanerDatasets.zip/content",
+      "archive_expected_md5": "ba1b88ee3f6f3d130f66dd8f5cbee911",
+      "archive_full_md5_verified": false,
+      "member": "RuleCleanerDatasets/agnews.csv",
+      "source_csv_sha256": "15ed8e2e98e34748f7e781d939768139ea37d7de249bdfae675183ab41c523da",
+      "source_size_bytes": 15647008,
+      "source_crc32": 2001592482,
+      "source_integrity": "Uncompressed CSV size, CRC32 and SHA256 verified; full ZIP not downloaded",
+      "raw_rows": 60000,
+      "class_counts": {
+        "0": 30000,
+        "1": 30000
+      },
+      "labels": {
+        "Technology": 0,
+        "Business": 1
+      },
+      "csv_sha256": "636627c17ff2bbb0ad86b170aef42fdd0e9ad2fa40afadb4270c7597821a04ea",
+      "text_policy": "Author content field preserved verbatim; no cleaning during preparation",
+      "row_order": "Original author CSV file order; no sort or deduplication",
+      "id_policy": "author_agnews_<original cid>; original cid also stored as author_cid",
+      "target_policy": "Author binary class column; no inferred category remapping",
+      "split_policy": "No source split provided. Budget runner uses its fixed 80/20 split grouped by cleaned text. Paper mode uses the full cleaned corpus.",
+      "historical_sql_order_verified": false,
+      "note": "Author release data aligned; historical feedback selections and full-paper numerical reproduction are not established. Old public-source results must not be pooled with this version."
+    }
+  },
+  "protocol": {
+    "protocol_version": "2026-10-31-budget-v2",
+    "status": "Specified before the first integrated v2 run. Development protocol informed by previously inspected exploratory results; not a fresh confirmatory test.",
+    "research_question": "Given existing labeling rules, does repair add value beyond using the same queried gold labels directly?",
+    "primary_comparison": "Repair+Gold minus Weak+Gold; Direct compares label use; Weak is a zero-query reference",
+    "datasets": [
+      "sms",
+      "agnews"
+    ],
+    "data_source": "RuleCleaner author Zenodo release 15589178; source and prepared CSV hashes recorded in each run",
+    "split": {
+      "seed": 20261012,
+      "test_size": 0.2,
+      "group": "Full cleaned text; duplicates stay in one partition",
+      "labels_used_for_splitting": false,
+      "scope": "Course-project holdout derived from the author corpus; not the original paper evaluation"
+    },
+    "query_policy": {
+      "name": "uniform random without replacement",
+      "selection_input": "Training IDs, text and runtime cid only; no gold labels",
+      "budgets_are_nested": true,
+      "shared_across_methods": true,
+      "charge": "One per unique training ID at first reveal; repeated use for CV, repair and training has no additional query charge",
+      "development_labels": "No additional validation labels are acquired; all tuning labels are from the current paid prefix",
+      "initial_rules": "Given author Witan-derived assets; prior rule-writing cost and historical label use are not measured"
+    },
+    "features": {
+      "tfidf_max_features": 20000,
+      "tfidf_ngrams": [
+        1,
+        2
+      ],
+      "tfidf_min_df": 1,
+      "tfidf_sublinear_tf": true,
+      "fit_scope": "Outer training texts only. Paid CV shares this transductive training-pool representation; no outer test text in vocabulary fitting."
+    },
+    "label_model": {
+      "epochs": 500,
+      "seed": 123,
+      "device": "cpu",
+      "uncovered": "abstain"
+    },
+    "repair": {
+      "solver_profile": "author",
+      "solver_seconds": 600,
+      "startup_seconds": 60,
+      "repair_seconds": 600,
+      "lf_acc_thresh": 0.7,
+      "instance_acc_thresh": 0.8,
+      "min_non_abstain_thresh": 0.8,
+      "instance_acc_on_valid": false,
+      "use_non_abstain": false,
+      "solver_profile_note": "Use CBC's author-default seed/thread settings and lf_1 through lf_N column names with existing feasibility checks; record any explicit CLI override. V1 used added deterministic seed/thread options and lf_0 through lf_(N-1).",
+      "execution": "Fresh original trees at each budget; solve once, save the complete target before running the unchanged tree algorithm untraced in a supervised separate process",
+      "failure": "Invalid solve or worker failure/timeout falls back to original rules with an explicit status; partial target realization is kept and reported",
+      "cases": "First two changed rules by original rule index; first changed paid example per rule. No test performance used to select cases."
+    },
+    "downstream": {
+      "classifier": "LogisticRegression liblinear",
+      "max_iter": 1000,
+      "random_state": 123,
+      "class_balance": "Within each source, source_mass / (number of present classes * source_class_count)",
+      "gold_mass_if_both_sources_present": 0.5,
+      "weak_mass_if_both_sources_present": 0.5,
+      "only_source_mass": 1.0,
+      "total_weight": 1.0,
+      "gold_overrides_weak": true,
+      "one_row_per_training_id": true,
+      "C_candidates": [
+        100,
+        1000,
+        10000
+      ],
+      "fallback_C": 1000,
+      "zero_query_Weak_C": 1000,
+      "C_selection": "Direct-only stratified grouped CV using only the current paid prefix; at most three usable folds; mean macro-F1, ties choose smaller C",
+      "shared_C": "Direct, Weak+Gold and Repair+Gold share the selected C; this is a common reference rule, not independent optimal tuning for every method",
+      "no_usable_folds": "Use fallback_C and record why; do not query extra labels",
+      "forbidden": "Repaired pseudo-labels must never enter C-selection CV because they may encode validation gold"
+    },
+    "evaluation": {
+      "primary": "Held-out macro-F1, labels [0,1]",
+      "secondary": [
+        "accuracy",
+        "class-1 recall",
+        "rule coverage",
+        "conflict rate",
+        "target realization",
+        "rule node count",
+        "runtime"
+      ],
+      "timing": "Compute holdout metrics only after all requested methods, budgets and seeds have been fitted",
+      "history": "Earlier SMS and AG News test results have been seen. New data version, split, seed or server does not erase this development history."
+    },
+    "first_integrated_pilot": {
+      "dataset": "sms",
+      "budgets": [
+        50
+      ],
+      "seeds": [
+        1
+      ]
+    },
+    "planned_random_baseline": {
+      "budgets": [
+        20,
+        50,
+        100,
+        150
+      ],
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "active_selection_implemented": false,
+    "preservation": "Write only to a new output directory; record source/configuration hashes; never combine old and new settings into one performance curve"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "project_source_sha256": {
+      "project/adapter.py": "b8528ac76a1c35bc8655cf10662dfb8e1e37745b15e0c0f59ca4559d140a5b21",
+      "project/run_experiments.py": "0b63232debd33e6851e496e140ab236193b09ba232dacb66efb7ae7a69635308",
+      "project/protocol.json": "9f5688b189fd17b74f2df9d80e931fad0fb3234f2649f423c5e94f054a6393c5"
+    },
+    "numpy": "2.2.2",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "snorkel": "0.9.9",
+    "torch": "2.5.1",
+    "pulp": "2.9.0",
+    "nltk": "3.9.1",
+    "repository_git_commit": "19cb0bba9e4e4e08107e49d94aac3dcffd74405b"
+  },
+  "source_sha256": {
+    "project/run_budget_v2.py": "18763cb19afaaa2927efddc3d93ea787a0c9d8f6c6fef5872b729732b276ed5f",
+    "project/budget_protocol_v2.json": "da6c28c7a478b18ee3d6eca8587fcf941d8b30397a4d7590ba091a8b667eaa79",
+    "project/budget_repair.py": "00eeae8f2beca96c757b8bfeaa50c30a82e75c0d576912e62c7851c582f1bd87",
+    "project/adapter.py": "b8528ac76a1c35bc8655cf10662dfb8e1e37745b15e0c0f59ca4559d140a5b21",
+    "project/repair_worker.py": "fff3a14b41d6c5102223c98b5a0198829c34923cba4523a9952b7708b6f7b7fa",
+    "project/classifier_stability.py": "097a87df56ea7da84a85a83325eafa184d5460eb1e954c77e966bb5c3b5ce746",
+    "project/replay_class_balanced.py": "8ace238554fa012ab43814102a8908285b938c97ca121c4cd6fea734ed46b75f",
+    "project/run_experiments.py": "0b63232debd33e6851e496e140ab236193b09ba232dacb66efb7ae7a69635308",
+    "project/prepare_data.py": "bff9ebca03a7bf3a3e98631e34604edc2b8141fd53c015f21d027739cbcd2602",
+    "rulecleaner_src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rulecleaner_src/example_tree_rules.py": "aa535fd404166237bbce5f942b7c95a5faf429a01177f49c6dd79aadd6969a27",
+    "rulecleaner_src/lf_solver.py": "c8cc2352dac3b2c05a68e6ba60bdb21c686c0768c00c58cf4d10362955364ba9",
+    "rulecleaner_src/LFRepair.py": "4966511bce75d9a6c53e4ab57e1327c22de7240cbd95a4505831479464fba63e",
+    "rulecleaner_src/lfs_tree.py": "fbadea4ca107ddef24bea0905d2b0689a24cc10e6fd6c55aec6a375b9df5154c",
+    "rulecleaner_src/main.py": "874d1e5272d21d1e5d29cee2dc2a8199cfcf62280c922ba41601747967a580b7",
+    "rulecleaner_src/plot_utils.py": "df3e3af407d96237259a1642603dae5b0c843dbeacb26d1010553eb9da2c6390",
+    "rulecleaner_src/TreeRules.py": "b13a5fd125e82e5c79ae05a325928197ecddc03e5632f670f39401089fa6a5de",
+    "rulecleaner_src/utils.py": "d3fd7c9a2ae1fce9f5aa1c5e67c6cea4ebcb56f633d0f1e16a829ae437de83e2"
+  },
+  "runtime_overrides": {
+    "solver_profile": "author",
+    "solver_seconds": 600,
+    "startup_seconds": 60,
+    "repair_seconds": 600,
+    "label_model_epochs": 500
+  },
+  "development_label_queries": 0,
+  "development_note": "Exploratory development; earlier SMS/AG test results inspected. No new free validation labels.",
+  "started_utc": "2026-11-02T10:29:40.714711+00:00"
+}

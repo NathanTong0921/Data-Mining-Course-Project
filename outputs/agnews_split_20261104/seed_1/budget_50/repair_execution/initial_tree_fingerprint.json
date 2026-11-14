@@ -1,0 +1,86 @@
+{
+  "sha256": "6d5b95d98409a6454e705a4cb49a781e2824889530ea0df322b58516808afccf",
+  "trees": [
+    {
+      "predicate": "keyword_predicate-word-(space,microsoft,announced,software,users,windows)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(oil)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(york)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(aspx)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(music,internet,web,service,online,quot,security)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(economy,prices,bank)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(quarter,profit,percent,sales,growth,earnings)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(ibm,wireless)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(dollar,investors,federal,government)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    }
+  ]
+}

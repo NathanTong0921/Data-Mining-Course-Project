@@ -1,0 +1,158 @@
+{
+  "sha256": "1a255091543f5837f446e86fbee87b9521c4db529766d88b54b0fab6b9cb0c8c",
+  "trees": [
+    {
+      "predicate": "keyword_predicate-word-(lor,going,da)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(txt,www,free)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(ok)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(sorry)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(love)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(lt)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(good)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(oh,come)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(did)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(number,dont,just,new,day)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(don)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(ll,home,later,need)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(know)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(time)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(hey,hi)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(like)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(got)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    }
+  ]
+}

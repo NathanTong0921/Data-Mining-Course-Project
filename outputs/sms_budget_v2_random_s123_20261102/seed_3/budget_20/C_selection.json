@@ -1,0 +1,48 @@
+{
+  "selection_reference": "Direct-only, class-balanced, paid-gold grouped CV",
+  "paid_count": 20,
+  "paid_ids": [
+    "author_sms_7480",
+    "author_sms_8146",
+    "author_sms_5757",
+    "author_sms_6196",
+    "author_sms_9184",
+    "author_sms_6447",
+    "author_sms_10442",
+    "author_sms_7833",
+    "author_sms_7739",
+    "author_sms_8938",
+    "author_sms_8401",
+    "author_sms_6632",
+    "author_sms_9728",
+    "author_sms_10091",
+    "author_sms_6988",
+    "author_sms_9219",
+    "author_sms_8058",
+    "author_sms_5914",
+    "author_sms_8851",
+    "author_sms_8072"
+  ],
+  "new_label_queries": 0,
+  "selected_C": 1000.0,
+  "candidate_C": [
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "fallback_C": 1000.0,
+  "fold_construction": {
+    "reason": "fewer_than_two_distinct_paid_groups_in_a_class",
+    "class_group_counts": {
+      "0": 19,
+      "1": 1
+    },
+    "attempts": []
+  },
+  "status": "fallback",
+  "fallback_reason": "fewer_than_two_distinct_paid_groups_in_a_class",
+  "candidate_results": [],
+  "folds": [],
+  "shared_use": "Reuse selected C for Direct, Weak+Gold and Repair+Gold in this cell; not each method's optimum",
+  "feature_scope": "TF-IDF fitted on full outer training texts, not separately on paid CV folds; no test texts"
+}

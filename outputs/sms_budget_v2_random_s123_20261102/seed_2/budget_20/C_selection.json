@@ -1,0 +1,249 @@
+{
+  "selection_reference": "Direct-only, class-balanced, paid-gold grouped CV",
+  "paid_count": 20,
+  "paid_ids": [
+    "author_sms_6484",
+    "author_sms_9196",
+    "author_sms_7502",
+    "author_sms_8882",
+    "author_sms_9469",
+    "author_sms_5864",
+    "author_sms_10491",
+    "author_sms_10354",
+    "author_sms_7876",
+    "author_sms_9049",
+    "author_sms_10456",
+    "author_sms_5662",
+    "author_sms_7106",
+    "author_sms_7029",
+    "author_sms_8663",
+    "author_sms_10175",
+    "author_sms_11048",
+    "author_sms_10151",
+    "author_sms_9725",
+    "author_sms_10858"
+  ],
+  "new_label_queries": 0,
+  "selected_C": 100.0,
+  "candidate_C": [
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "fallback_C": 1000.0,
+  "fold_construction": {
+    "reason": null,
+    "n_splits": 2,
+    "class_group_counts": {
+      "0": 18,
+      "1": 2
+    },
+    "attempts": [
+      {
+        "n_splits": 2,
+        "invalid_reasons": [],
+        "warnings": []
+      }
+    ]
+  },
+  "status": "selected",
+  "fallback_reason": null,
+  "candidate_results": [
+    {
+      "C": 100.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 10,
+          "n_validation": 10,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.47368421052631576,
+          "classifier_iterations": 4,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 10,
+          "n_validation": 10,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.47368421052631576,
+          "classifier_iterations": 4,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.47368421052631576
+    },
+    {
+      "C": 1000.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 10,
+          "n_validation": 10,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.47368421052631576,
+          "classifier_iterations": 6,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 10,
+          "n_validation": 10,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.47368421052631576,
+          "classifier_iterations": 6,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.47368421052631576
+    },
+    {
+      "C": 10000.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 10,
+          "n_validation": 10,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.47368421052631576,
+          "classifier_iterations": 8,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 10,
+          "n_validation": 10,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.47368421052631576,
+          "classifier_iterations": 8,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.47368421052631576
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train_paid_ids": [
+        "author_sms_9196",
+        "author_sms_9469",
+        "author_sms_10491",
+        "author_sms_9049",
+        "author_sms_10456",
+        "author_sms_7106",
+        "author_sms_7029",
+        "author_sms_8663",
+        "author_sms_11048",
+        "author_sms_10858"
+      ],
+      "validation_paid_ids": [
+        "author_sms_6484",
+        "author_sms_7502",
+        "author_sms_8882",
+        "author_sms_5864",
+        "author_sms_10354",
+        "author_sms_7876",
+        "author_sms_5662",
+        "author_sms_10175",
+        "author_sms_10151",
+        "author_sms_9725"
+      ],
+      "train_group_hashes": [
+        "179af86de12ef1809ffe4e0e8c06ded1b0eff8f42f34c0cbfede6ad6231318ef",
+        "363c5b38368bfcf3d8b77633b243d1ad9d750c25ad3b7fa685bf94cc13408bbc",
+        "55566be910b0304101820be19163563d45b25b499b27dbf4178ebec9ec9ded75",
+        "6c30039384d642027c52e76a3fa250ce787894e31542b388d4283686ec4c82b1",
+        "9a346baafee476a45212edd1e409c0ecb745ebd4b4695c18d8002c42b7ed4f21",
+        "b544bc17744cda3fa7d21b8b887aaaa8b11d834522e21858acae29b296d5e2aa",
+        "cf568fae125da68ca98303d5cdc3ba4e9cee06fd8f4d8bc9fd701597da2dd02f",
+        "d9d791dadaa013365a9b6b1855b3f6b2e78f9e501f903d34cc48501e41ac0b43",
+        "e585d8c91a667217c46db1e9cf95ef91874925c9406f37eec50c0901081a3714",
+        "fd88bea3942773b203edd66fe145751e23a865d0cc8164067aee4b38e4fc95a9"
+      ],
+      "validation_group_hashes": [
+        "0f03be0b0c3f17ffa0612f091051fdc6a497ac815e92c59c14c13c3b7a1ef086",
+        "311441b269a4fee9ad13ad694c9aa24bae10f783f9afb978243481a5f90fd0c5",
+        "45fdfdeea8568825f5832cfe57cc55770677099be179ec993e55bdb629b3c1aa",
+        "5d95421aac2de4aeaa22d7c74a374281fe5bf7eee22e53d34af75fcef49b6698",
+        "932607a1c27e123951dc1a7ea08c7b03114ac72b6099bfcdddf1d95f5245fbfa",
+        "a79baa27a914a363986f8d2600143a2df59cc9e2622a674c728b6a2f8715d4f7",
+        "be3e4ce187f5c79dc1780da19d10f13519eecd70d90e34b43b644d19d7ec4ea4",
+        "d3d83bae8c6c68a5a394a1278c536cbe5bf9ecc0420aa8aacfbe7f2a5c836479",
+        "df30665b2af2879ba313afd8527036f0b3f4fc6b780bae9fc3a60c9060d2109f",
+        "f117518aea83b3323b92579863e1baa9e26e5d7e0e0abef809e71d9579f3691e"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_paid_ids": [
+        "author_sms_6484",
+        "author_sms_7502",
+        "author_sms_8882",
+        "author_sms_5864",
+        "author_sms_10354",
+        "author_sms_7876",
+        "author_sms_5662",
+        "author_sms_10175",
+        "author_sms_10151",
+        "author_sms_9725"
+      ],
+      "validation_paid_ids": [
+        "author_sms_9196",
+        "author_sms_9469",
+        "author_sms_10491",
+        "author_sms_9049",
+        "author_sms_10456",
+        "author_sms_7106",
+        "author_sms_7029",
+        "author_sms_8663",
+        "author_sms_11048",
+        "author_sms_10858"
+      ],
+      "train_group_hashes": [
+        "0f03be0b0c3f17ffa0612f091051fdc6a497ac815e92c59c14c13c3b7a1ef086",
+        "311441b269a4fee9ad13ad694c9aa24bae10f783f9afb978243481a5f90fd0c5",
+        "45fdfdeea8568825f5832cfe57cc55770677099be179ec993e55bdb629b3c1aa",
+        "5d95421aac2de4aeaa22d7c74a374281fe5bf7eee22e53d34af75fcef49b6698",
+        "932607a1c27e123951dc1a7ea08c7b03114ac72b6099bfcdddf1d95f5245fbfa",
+        "a79baa27a914a363986f8d2600143a2df59cc9e2622a674c728b6a2f8715d4f7",
+        "be3e4ce187f5c79dc1780da19d10f13519eecd70d90e34b43b644d19d7ec4ea4",
+        "d3d83bae8c6c68a5a394a1278c536cbe5bf9ecc0420aa8aacfbe7f2a5c836479",
+        "df30665b2af2879ba313afd8527036f0b3f4fc6b780bae9fc3a60c9060d2109f",
+        "f117518aea83b3323b92579863e1baa9e26e5d7e0e0abef809e71d9579f3691e"
+      ],
+      "validation_group_hashes": [
+        "179af86de12ef1809ffe4e0e8c06ded1b0eff8f42f34c0cbfede6ad6231318ef",
+        "363c5b38368bfcf3d8b77633b243d1ad9d750c25ad3b7fa685bf94cc13408bbc",
+        "55566be910b0304101820be19163563d45b25b499b27dbf4178ebec9ec9ded75",
+        "6c30039384d642027c52e76a3fa250ce787894e31542b388d4283686ec4c82b1",
+        "9a346baafee476a45212edd1e409c0ecb745ebd4b4695c18d8002c42b7ed4f21",
+        "b544bc17744cda3fa7d21b8b887aaaa8b11d834522e21858acae29b296d5e2aa",
+        "cf568fae125da68ca98303d5cdc3ba4e9cee06fd8f4d8bc9fd701597da2dd02f",
+        "d9d791dadaa013365a9b6b1855b3f6b2e78f9e501f903d34cc48501e41ac0b43",
+        "e585d8c91a667217c46db1e9cf95ef91874925c9406f37eec50c0901081a3714",
+        "fd88bea3942773b203edd66fe145751e23a865d0cc8164067aee4b38e4fc95a9"
+      ]
+    }
+  ],
+  "shared_use": "Reuse selected C for Direct, Weak+Gold and Repair+Gold in this cell; not each method's optimum",
+  "feature_scope": "TF-IDF fitted on full outer training texts, not separately on paid CV folds; no test texts"
+}

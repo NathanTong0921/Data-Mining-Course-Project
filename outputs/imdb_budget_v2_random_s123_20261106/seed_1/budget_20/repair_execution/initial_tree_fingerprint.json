@@ -1,0 +1,80 @@
+{
+  "sha256": "e797448918fe13d7725f329fb381e49c8ca1096976fbe3326533280c7fd76a34",
+  "trees": [
+    {
+      "predicate": "keyword_predicate-word-(waste,worst)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(movie)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "predicate": "keyword_predicate-word-(waste,bad,stupid,crap)",
+        "left": {
+          "label": -1
+        },
+        "right": {
+          "label": 0
+        }
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(movie)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "predicate": "keyword_predicate-word-(horrible)",
+        "left": {
+          "label": -1
+        },
+        "right": {
+          "label": 0
+        }
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(wonderful,excellent,superb)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(loved)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 1
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(crap,awful,lame)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    },
+    {
+      "predicate": "keyword_predicate-word-(avoid)",
+      "left": {
+        "label": -1
+      },
+      "right": {
+        "label": 0
+      }
+    }
+  ]
+}

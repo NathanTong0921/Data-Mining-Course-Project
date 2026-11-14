@@ -1,0 +1,101 @@
+{
+  "n_gold": 50,
+  "n_weak": 3643,
+  "weight_gold": 0.5,
+  "weight_weak": 0.5000000000000001,
+  "source_class_counts_and_weights": {
+    "gold": {
+      "class_0": 45,
+      "class_1": 5,
+      "present_classes": 2,
+      "weight_total": 0.4999999999999999,
+      "class_0_weight": 0.25000000000000006,
+      "class_1_weight": 0.25
+    },
+    "weak": {
+      "class_0": 3531,
+      "class_1": 112,
+      "present_classes": 2,
+      "weight_total": 0.5,
+      "class_0_weight": 0.2500000000000001,
+      "class_1_weight": 0.24999999999999997
+    }
+  },
+  "classifier_status": "fitted",
+  "classifier_iterations": 5,
+  "coefficient_l2_norm": 4.2901917672730185,
+  "intercept": [
+    -0.4894231077227419
+  ],
+  "C": 100.0,
+  "class_balanced_within_source": true,
+  "total_training_weight": 1.0,
+  "convergence_warnings": [],
+  "train_prediction_positive_rate": 0.022187004754358162,
+  "train_prediction_abstain_rate": 0.0,
+  "queried_gold_training_recall": {
+    "0": {
+      "count": 45,
+      "training_recall": 1.0
+    },
+    "1": {
+      "count": 5,
+      "training_recall": 1.0
+    }
+  },
+  "additional_training_queries": 0,
+  "classifier_seconds": 0.02969419996952638,
+  "paid_ids": [
+    "author_sms_8695",
+    "author_sms_7222",
+    "author_sms_5595",
+    "author_sms_10288",
+    "author_sms_7557",
+    "author_sms_10996",
+    "author_sms_6568",
+    "author_sms_8737",
+    "author_sms_8225",
+    "author_sms_8415",
+    "author_sms_8407",
+    "author_sms_10251",
+    "author_sms_6891",
+    "author_sms_6326",
+    "author_sms_6064",
+    "author_sms_10475",
+    "author_sms_6072",
+    "author_sms_5840",
+    "author_sms_7422",
+    "author_sms_6968",
+    "author_sms_7829",
+    "author_sms_10668",
+    "author_sms_7985",
+    "author_sms_6977",
+    "author_sms_10048",
+    "author_sms_9618",
+    "author_sms_7320",
+    "author_sms_9167",
+    "author_sms_9350",
+    "author_sms_8457",
+    "author_sms_8857",
+    "author_sms_11053",
+    "author_sms_9598",
+    "author_sms_9988",
+    "author_sms_9572",
+    "author_sms_10780",
+    "author_sms_6213",
+    "author_sms_8376",
+    "author_sms_8694",
+    "author_sms_8618",
+    "author_sms_6313",
+    "author_sms_8371",
+    "author_sms_11016",
+    "author_sms_7532",
+    "author_sms_7150",
+    "author_sms_10374",
+    "author_sms_9140",
+    "author_sms_6370",
+    "author_sms_11063",
+    "author_sms_6858"
+  ],
+  "C_selection_status": "selected"
+}

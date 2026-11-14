@@ -1,0 +1,4368 @@
+[
+  {
+    "n_gold": 0,
+    "n_weak": 21333,
+    "weight_gold": 0.0,
+    "weight_weak": 0.9999999999999998,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      },
+      "weak": {
+        "class_0": 15625,
+        "class_1": 5708,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.4999999999999998
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 12.476950461602177,
+    "intercept": [
+      0.30225446958311
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.43789689484474226,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 0,
+        "training_recall": null
+      },
+      "1": {
+        "count": 0,
+        "training_recall": null
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1730993000091985,
+    "dataset": "imdb",
+    "seed": null,
+    "budget": 0,
+    "method": "Weak",
+    "representation": "tfidf",
+    "query_count": 0,
+    "source_selected_C": 1000,
+    "paid_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/Weak_test_predictions.csv",
+    "prediction_sha256": "e5345c6526d23e9137a0280dc0fe6b40698e853229ddd2b5ee64196ffc989d9e"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.263508730284357,
+    "intercept": [
+      -0.01812948940609285
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.16823341167058353,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.015402299934066832,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03ed58e68af8ef64d9cd3dfe979e25e276dd41b45f56fc4e455d531ca54d3f0a",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "5961ac24375350ea86057fa1323e622fd2ae27bb7da54e6518aaa486109839b4"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 21321,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15617,
+        "class_1": 5704,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.728588680228696,
+    "intercept": [
+      0.051484302516516256
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.3799189959497975,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.17011860001366585,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03ed58e68af8ef64d9cd3dfe979e25e276dd41b45f56fc4e455d531ca54d3f0a",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "fa3dd16e6cb13f7d64127ff58112e0ccd27af1a1ff2e0cebc5a5faacba8e80a7"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 39978,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 19407,
+        "class_1": 20571,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.622684609724386,
+    "intercept": [
+      0.09226319843158784
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.40294514725736286,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.29190910002216697,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03ed58e68af8ef64d9cd3dfe979e25e276dd41b45f56fc4e455d531ca54d3f0a",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_1/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "beedcc4cb1a972a09ef9ee4ba84750dc4100f8188f6d1f589b6e47ff90b5eed9"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.4999999999999999,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.786734284641522,
+    "intercept": [
+      -0.005759091953718262
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.24941247062353117,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.014494700008071959,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "05d19beb7042d51f861dd5b14e828dc430f3b0c17eb31c3fa8539c185d2af307",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "770d2279eef5cd7e6a431c3bf85e9d2a1b4bdc408a552a3abde8ca76bd2d3fd2"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 21307,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 15609,
+        "class_1": 5698,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.132958257582399,
+    "intercept": [
+      0.0424443642225348
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4074953747687384,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.19742219999898225,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "05d19beb7042d51f861dd5b14e828dc430f3b0c17eb31c3fa8539c185d2af307",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "195794412ea796a0c04eca12b3562ef086f3e50f0dc6eb8a76fb99e586983ecd"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 39948,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 21396,
+        "class_1": 18552,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.9228794812153414,
+    "intercept": [
+      0.0029751394564960887
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.38124406220311013,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2740205000154674,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "05d19beb7042d51f861dd5b14e828dc430f3b0c17eb31c3fa8539c185d2af307",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_1/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "ff01fb7c430df2dc9f1363847f71ce4903c5d5f66b8c39311d4cb949a0766f4e"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 51,
+        "class_1": 49,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999999,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.49999999999999994
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 16.24911588399199,
+    "intercept": [
+      0.0887556110588868
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.47002350117505876,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 51,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 49,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.017712400062009692,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "60b3a6c4abf939dcef05f0c442eb2432ccf9c0703d968d97ca1a834d00afecf1",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "3e9e743cf1e29b378177d8cb777d5ac9002f5e653d1d79735353dfe66d15f326"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 21281,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 51,
+        "class_1": 49,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 15588,
+        "class_1": 5693,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 14.220257934308936,
+    "intercept": [
+      0.2392751733619958
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.47134856742837145,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 51,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 49,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.22096069995313883,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "60b3a6c4abf939dcef05f0c442eb2432ccf9c0703d968d97ca1a834d00afecf1",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "eca4c519f702bf3c642e034bac160c92232fb1a29696b2351f6f9bab852fc082"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 39898,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 51,
+        "class_1": 49,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 19425,
+        "class_1": 20473,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 12.73130386893313,
+    "intercept": [
+      0.39838152496253393
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5086004300215011,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 51,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 49,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.36971550004091114,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "60b3a6c4abf939dcef05f0c442eb2432ccf9c0703d968d97ca1a834d00afecf1",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_1/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "afe8cd31e6b56ab82fd239c15f7201aac845b34dba699d9643537d217554ef53"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 78,
+        "class_1": 72,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.608650399931314,
+    "intercept": [
+      0.013399370922497503
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4145207260363018,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 78,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 72,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.025654800003394485,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "fa55bde78221660783d47a4f344356bed7713452b9ab5e67fa6197eb8e7ec841",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "9662cf82624aabdb865e2cc59088f6d4c17c745ef0f04f257cd996038cfb7eec"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 21257,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 78,
+        "class_1": 72,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15571,
+        "class_1": 5686,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.409437167656651,
+    "intercept": [
+      0.04189627542333554
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.455972798639932,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 78,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 72,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.18776470003649592,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "fa55bde78221660783d47a4f344356bed7713452b9ab5e67fa6197eb8e7ec841",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_1/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "8c3ac4d111fa7e245bc1ff0aa06e94e60ca8247a127186f2a33261d149ed4651"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 39848,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 78,
+        "class_1": 72,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 20047,
+        "class_1": 19801,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.1975246725006015,
+    "intercept": [
+      0.061751336605150337
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4670733536676834,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 78,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 72,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.25389669998548925,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "fa55bde78221660783d47a4f344356bed7713452b9ab5e67fa6197eb8e7ec841",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_1/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "e1784c13c32ab0e3eae6ac7f8a26d61b33625162d7cac67dba952bebc5821db8"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 7,
+        "class_1": 13,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000002
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 5.257073116184196,
+    "intercept": [
+      0.38525181434239436
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.9994499724986249,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 7,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 13,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.0129313999786973,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "da4b70c74891f465421f1612c5baaa89babe435b46657e1aa36ebd6c21984928",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "ff4eaac5c78bd5fb6b2ca467484ca6577470b8d0fd43a821b19993e6f42a1cb4"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 21325,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 7,
+        "class_1": 13,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      },
+      "weak": {
+        "class_0": 15619,
+        "class_1": 5706,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.7183637473983504,
+    "intercept": [
+      0.1676025474364061
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.768838441922096,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 7,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 13,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.19224600004963577,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "da4b70c74891f465421f1612c5baaa89babe435b46657e1aa36ebd6c21984928",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "0f28a91871c5401ef095b5ddaa26877b237867e1513f54ae398ca37031ffaa16"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 39978,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 7,
+        "class_1": 13,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      },
+      "weak": {
+        "class_0": 18809,
+        "class_1": 21169,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.6246802657361763,
+    "intercept": [
+      0.21079903462180505
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.8222161108055402,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 7,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 13,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.362072000047192,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "da4b70c74891f465421f1612c5baaa89babe435b46657e1aa36ebd6c21984928",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_2/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "928fd8ba595bde7df3051cac62efcfb2148f9b8a641bd63e68ba33d52e4d9717"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 21,
+        "class_1": 29,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.795466947865263,
+    "intercept": [
+      0.15516274636145766
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.843767188359418,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 21,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 29,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.01650220004376024,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "f0d8eb544549b0660ebfa878b7ccfad682131b42c778dccd4995897387568374",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "ee7b9ec0ff10196b3d9b628b5962e107ecd025a4b56d696fac6fcfe7e43a1d7b"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 21313,
+    "weight_gold": 0.5,
+    "weight_weak": 0.4999999999999999,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 21,
+        "class_1": 29,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 15608,
+        "class_1": 5705,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999992
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.1555147216574664,
+    "intercept": [
+      0.09568418419279026
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5820041002050103,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 21,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 29,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.18251370009966195,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "f0d8eb544549b0660ebfa878b7ccfad682131b42c778dccd4995897387568374",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "96594c78e1a531501a8d6fb336abc0da2cb2b9c2b8ea2127f375465b38913cbc"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 39948,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 21,
+        "class_1": 29,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 18435,
+        "class_1": 21513,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000003,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.023402565496304,
+    "intercept": [
+      0.1390724544342419
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.6143307165358268,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 21,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 29,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.32146339991595596,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "f0d8eb544549b0660ebfa878b7ccfad682131b42c778dccd4995897387568374",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_2/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "310c2970bf213616d09bcee7a68a23f7246cb12aad5f93a7b64a1302e60d9f39"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 45,
+        "class_1": 55,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.085180125538679,
+    "intercept": [
+      0.08261489127439484
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.671583579178959,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 45,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 55,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.015558999963104725,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "39b01515ab7268998ff4b12ca6178cd36b3fb8c1b07f3965db62231333a5a893",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "155df768d57d11ac2149023722164e1cba562aa4ddb1799cf7f792e030b2ac46"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 21286,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 45,
+        "class_1": 55,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15590,
+        "class_1": 5696,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.6647237129486383,
+    "intercept": [
+      0.06707502258858326
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5286014300715036,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 45,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 55,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.18053809995763004,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "39b01515ab7268998ff4b12ca6178cd36b3fb8c1b07f3965db62231333a5a893",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "1bc82d53d3eef8d6ea6ec4349710425247ed68760e6233fdbbd9f86d4a1d63d9"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 39898,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 45,
+        "class_1": 55,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 17701,
+        "class_1": 22197,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.467734283984922,
+    "intercept": [
+      0.09595814439109591
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.568128406420321,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 45,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 55,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.30339840007945895,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "39b01515ab7268998ff4b12ca6178cd36b3fb8c1b07f3965db62231333a5a893",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_2/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "b2e072070285450a3c90ef527ec643d8e6db9133393ec3d8ed840ba7c3ba0a41"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 68,
+        "class_1": 82,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.6618207213776257,
+    "intercept": [
+      0.05497793094622361
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5881794089704485,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 68,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 82,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.01872419996652752,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be0a9eb8336e4c09d2851325bf8a7045f615b5bbe6241d308d4d5eb67f6f0ab1",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "3157852e7c43fab74307bc4ab39c812f9422f985cd491c8811ffe743de5c7783"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 21265,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 68,
+        "class_1": 82,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15576,
+        "class_1": 5689,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.4459149440290537,
+    "intercept": [
+      0.054989523043231944
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5012250612530627,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 68,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 82,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.1706523000029847,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be0a9eb8336e4c09d2851325bf8a7045f615b5bbe6241d308d4d5eb67f6f0ab1",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_2/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "5b1f7b10d3ac88dfa01037e0f883f403920f05fd80868c97967527e081b52b72"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 39848,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 68,
+        "class_1": 82,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 17233,
+        "class_1": 22615,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.2489975403589706,
+    "intercept": [
+      0.07995824049662215
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5393269663483174,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 68,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 82,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.31957180006429553,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be0a9eb8336e4c09d2851325bf8a7045f615b5bbe6241d308d4d5eb67f6f0ab1",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_2/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "47ce55fc00b8efa725af458817a1bd560c16164f369b6f2a773cf7dbd3fc1edd"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 5,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.239276850207766,
+    "intercept": [
+      0.5842887042829519
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.9998749937496875,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 5,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.014871300081722438,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "4e3d8ccde626ea9359cf75c1da22370bf8869773458384017da839e5d19a54fe",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "0d029821215c8f00e4d56f67a3960ef2c85336b0475c5b484e3f16bac548d08b"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 21322,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.4999999999999999,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 5,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15618,
+        "class_1": 5704,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.7232989684402695,
+    "intercept": [
+      0.19703623921230956
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.9282714135706785,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 5,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.19786080007907003,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "4e3d8ccde626ea9359cf75c1da22370bf8869773458384017da839e5d19a54fe",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "2b9929f4a9978aa57efa84069783ab9b85c3747d4a23e3d4029b5a2d41a61d2a"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 39978,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 5,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 17487,
+        "class_1": 22491,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.6079200519357335,
+    "intercept": [
+      0.22744383583827318
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.9653482674133707,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 5,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.36497029999736696,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "4e3d8ccde626ea9359cf75c1da22370bf8869773458384017da839e5d19a54fe",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_3/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "bdf08c77742af4a1ba9edfae8e7a79941d1c3dd27c8f444939434a37c8d69b1b"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 24,
+        "class_1": 26,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.7469227171659085,
+    "intercept": [
+      0.007667792778525618
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.6007550377518875,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 24,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 26,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.013967100065201521,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "787bd26c87ceba0cb02e153dbbd56ae40c7d8638b3870199e50a606311936b8b",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "de62d4857a1642b84a3284773835c89e0eb989034ae2b12f23d6201f9d4ebbe0"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 21300,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 24,
+        "class_1": 26,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15597,
+        "class_1": 5703,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999992,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 3.10991492688338,
+    "intercept": [
+      0.03186493443415718
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5235011750587529,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 24,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 26,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2053498999448493,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "787bd26c87ceba0cb02e153dbbd56ae40c7d8638b3870199e50a606311936b8b",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "5eb09d7eea33729af5fb8b94f8a3f25912247734c29f456dda4acd101ace1633"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 39948,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 24,
+        "class_1": 26,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 20858,
+        "class_1": 19090,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.9210262060106498,
+    "intercept": [
+      -0.0024773465705944073
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5408520426021302,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 24,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 26,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2590788999805227,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "787bd26c87ceba0cb02e153dbbd56ae40c7d8638b3870199e50a606311936b8b",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_3/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "556cc6be2dc9a16c33d7a24f130b0181d399c944d262b6791fcf35c1d4ed991e"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999996,
+        "class_0_weight": 0.49999999999999994,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 4.094432573346771,
+    "intercept": [
+      0.01706130003070783
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999996,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.6028051402570128,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.01580729999113828,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be9e221fc25ff76d1b2878307371b9ae626bd1c2b462799864b563cb8285bdcd",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "6a52425ed17817e85324f19afa635da76c03a8784d5dccfac9e77aa7b9719476"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 21269,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.49999999999999983,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15572,
+        "class_1": 5697,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.2499999999999999,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.6828024633074605,
+    "intercept": [
+      0.039401908444330586
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999996,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5338266913345667,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.17215130000840873,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be9e221fc25ff76d1b2878307371b9ae626bd1c2b462799864b563cb8285bdcd",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "4eac98621a648bc742ee29e348eeb1a954dc2415c4c417a4e8b287b7f7ab0c11"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 39898,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 18719,
+        "class_1": 21179,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.4829849120184653,
+    "intercept": [
+      0.04879420775634535
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5650032501625081,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.3142184999305755,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be9e221fc25ff76d1b2878307371b9ae626bd1c2b462799864b563cb8285bdcd",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_3/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "f5b7a0e9817fed75428a54bccbb5528e35a852de27a4986a9bb49180a8c15869"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 74,
+        "class_1": 76,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.623063759481437,
+    "intercept": [
+      -0.0029767225939685976
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5213010650532527,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 74,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 76,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.015302399988286197,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "70985c7baf63fa5594d9ce3d0c6c9fc6abef4a21dff70a0a84b3633a6f4c02af",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "26c9cd2ce380795c9c1c279b7572ca08d95069867f888c8827080a15ff0ca2fa"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 21243,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 74,
+        "class_1": 76,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15553,
+        "class_1": 5690,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2499999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.4145292615430964,
+    "intercept": [
+      0.031536946159921815
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5018500925046252,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 74,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 76,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.17265910003334284,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "70985c7baf63fa5594d9ce3d0c6c9fc6abef4a21dff70a0a84b3633a6f4c02af",
+    "repair_status": null,
+    "prediction_file": "imdb/tfidf/seed_3/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "ec25b8a712341ea719dc65999d993222feb5ba9ababfd8ec0254f090395a19d6"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 39848,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 74,
+        "class_1": 76,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 20422,
+        "class_1": 19426,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.2499999999999999,
+        "class_1_weight": 0.2499999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 2.206241091159131,
+    "intercept": [
+      0.01988797626250837
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5295264763238162,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 74,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 76,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.3161064999876544,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "tfidf",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "70985c7baf63fa5594d9ce3d0c6c9fc6abef4a21dff70a0a84b3633a6f4c02af",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/tfidf/seed_3/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "2daf65863bb19a31ff848ba8f31fcb29126201c7d49f3ea172088bffc660a9a8"
+  },
+  {
+    "n_gold": 0,
+    "n_weak": 21333,
+    "weight_gold": 0.0,
+    "weight_weak": 0.9999999999999998,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      },
+      "weak": {
+        "class_0": 15625,
+        "class_1": 5708,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.4999999999999998
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 10.15019987370153,
+    "intercept": [
+      0.7428444535363504
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.472173608680434,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 0,
+        "training_recall": null
+      },
+      "1": {
+        "count": 0,
+        "training_recall": null
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.4715178000042215,
+    "dataset": "imdb",
+    "seed": null,
+    "budget": 0,
+    "method": "Weak",
+    "representation": "minilm",
+    "query_count": 0,
+    "source_selected_C": 1000,
+    "paid_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/Weak_test_predictions.csv",
+    "prediction_sha256": "46cd465ee7ed6d7338b61a99ede3fec768d3c4455d7672a0d95ec2274cb1f7a2"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 5.192139621901828,
+    "intercept": [
+      0.25512557187745205
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.3819440972048602,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.038532499922439456,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03ed58e68af8ef64d9cd3dfe979e25e276dd41b45f56fc4e455d531ca54d3f0a",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "1e7177e3eebea3d3b7a872b7a9be65b2fcdc3cf734ebdae048c8267aa921ea75"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 21321,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15617,
+        "class_1": 5704,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.028009897577193,
+    "intercept": [
+      0.31586359847432416
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4394469723486174,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2772525999462232,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03ed58e68af8ef64d9cd3dfe979e25e276dd41b45f56fc4e455d531ca54d3f0a",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "76b34ccee1899d58bc7125d16f72c08471787dde899fc6b6ac23f4c79cc5fc0d"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 39978,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 11,
+        "class_1": 9,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 19407,
+        "class_1": 20571,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.520178069115758,
+    "intercept": [
+      0.2392379214191132
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4465723286164308,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 11,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 9,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.518128800089471,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "03ed58e68af8ef64d9cd3dfe979e25e276dd41b45f56fc4e455d531ca54d3f0a",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_1/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "0d077d1b13b0b09d5de69b903d7e5545ee9d26ba775daa946b8cfd525a1b1c78"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.4999999999999999,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.473211818315479,
+    "intercept": [
+      0.15670009130334042
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.43892194609730484,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 0.9565217391304348
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.04221800004597753,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "05d19beb7042d51f861dd5b14e828dc430f3b0c17eb31c3fa8539c185d2af307",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "e365595deac093984144727fc8be9a8bedbaa192874526f5e614dbd04b5fbc71"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 21307,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 15609,
+        "class_1": 5698,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.4237015301289495,
+    "intercept": [
+      0.22897087460936047
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.45704785239261964,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 0.9629629629629629
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 0.9130434782608695
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.28906239999923855,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "05d19beb7042d51f861dd5b14e828dc430f3b0c17eb31c3fa8539c185d2af307",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "168e5a60cfe5bb0a10e9ef22d591400a093b2bdd19e536ee6d04bb8bccfc4ab4"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 39948,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 27,
+        "class_1": 23,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 21396,
+        "class_1": 18552,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.774707312482312,
+    "intercept": [
+      0.14696710781979933
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4511975598779939,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 27,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 23,
+        "training_recall": 0.9565217391304348
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.4989417000906542,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "05d19beb7042d51f861dd5b14e828dc430f3b0c17eb31c3fa8539c185d2af307",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_1/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "ad3f1086b4c9c96e26a4c4c09a6af3bcd73ad6f9973dbff7e5daf0039304ba87"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 51,
+        "class_1": 49,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999999,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.49999999999999994
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 15.673372246929551,
+    "intercept": [
+      0.8445130338326393
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4857992899644982,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 51,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 49,
+        "training_recall": 0.9795918367346939
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.03881820000242442,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "60b3a6c4abf939dcef05f0c442eb2432ccf9c0703d968d97ca1a834d00afecf1",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "e733dd129520d17d035d00c028a572a303cecb36e82b9a869ff1e3b9c0e84316"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 21281,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 51,
+        "class_1": 49,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 15588,
+        "class_1": 5693,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 5,
+    "coefficient_l2_norm": 12.459011315634411,
+    "intercept": [
+      0.7542262730855638
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.47902395119755986,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 51,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 49,
+        "training_recall": 0.9591836734693877
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.49320639995858073,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "60b3a6c4abf939dcef05f0c442eb2432ccf9c0703d968d97ca1a834d00afecf1",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "2731988c77f1e2a6146baefca1440b70cf625db7c64a9b553f9f67f48210c79b"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 39898,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 51,
+        "class_1": 49,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999997
+      },
+      "weak": {
+        "class_0": 19425,
+        "class_1": 20473,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 10.296206343432226,
+    "intercept": [
+      0.7131597278294356
+    ],
+    "C": 1000.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999998,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.48762438121906093,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 51,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 49,
+        "training_recall": 0.9795918367346939
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.7990705999545753,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 1000.0,
+    "paid_ids_sha256": "60b3a6c4abf939dcef05f0c442eb2432ccf9c0703d968d97ca1a834d00afecf1",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_1/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "7b32a47028c742f9a5e2f7ab333af4e39f49aaf563ca8e55e06271e989941d36"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 78,
+        "class_1": 72,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.5960811810283753,
+    "intercept": [
+      0.21415424033635194
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.45159757987899396,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 78,
+        "training_recall": 0.9230769230769231
+      },
+      "1": {
+        "count": 72,
+        "training_recall": 0.8888888888888888
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.04161369998473674,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "fa55bde78221660783d47a4f344356bed7713452b9ab5e67fa6197eb8e7ec841",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "c965e8edd6ab276d34780add7e5f00608e91aeaee0f326856710c3d5a1db5cea"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 21257,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 78,
+        "class_1": 72,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15571,
+        "class_1": 5686,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.0813997833220412,
+    "intercept": [
+      0.23870601782722128
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.46109805490274514,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 78,
+        "training_recall": 0.8846153846153846
+      },
+      "1": {
+        "count": 72,
+        "training_recall": 0.8194444444444444
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.27366690000053495,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "fa55bde78221660783d47a4f344356bed7713452b9ab5e67fa6197eb8e7ec841",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_1/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "03426a9969e3f196062304656a1ce813e51a403b36ae2ab5cbc856765e11c43b"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 39848,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 78,
+        "class_1": 72,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 20047,
+        "class_1": 19801,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.553895669748925,
+    "intercept": [
+      0.2265318595032515
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.46577328866443324,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 78,
+        "training_recall": 0.8846153846153846
+      },
+      "1": {
+        "count": 72,
+        "training_recall": 0.8611111111111112
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.5048512999201193,
+    "dataset": "imdb",
+    "seed": 1,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "fa55bde78221660783d47a4f344356bed7713452b9ab5e67fa6197eb8e7ec841",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_1/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "caa470f005ae8033dc6e8f694951efa7ec7bdd413f5aa77ac4bce113252cc8bf"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 7,
+        "class_1": 13,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000002
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.217664998804439,
+    "intercept": [
+      0.30364129751105506
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.6487824391219561,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 7,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 13,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.04085420002229512,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "da4b70c74891f465421f1612c5baaa89babe435b46657e1aa36ebd6c21984928",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "858ad80f5cd4c82e89311b8d1f36967c327f951a21f50e9e37b5432e57d863f2"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 21325,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 7,
+        "class_1": 13,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      },
+      "weak": {
+        "class_0": 15619,
+        "class_1": 5706,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.034215844389581,
+    "intercept": [
+      0.26994602427196634
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5228761438071904,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 7,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 13,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2838246999308467,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "da4b70c74891f465421f1612c5baaa89babe435b46657e1aa36ebd6c21984928",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "99ac68d416df537adeac6e4dff290a6a18ef07d8c6f7f16330c1df8ba2741c40"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 39978,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 7,
+        "class_1": 13,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      },
+      "weak": {
+        "class_0": 18809,
+        "class_1": 21169,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.650386139323627,
+    "intercept": [
+      0.233909083082726
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5499524976248813,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 7,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 13,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.5498573000077158,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "da4b70c74891f465421f1612c5baaa89babe435b46657e1aa36ebd6c21984928",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_2/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "2fa5be05bff1424d0e520d326285b9b1cc5b665c57a884ede4e7cc62bf49b903"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 21,
+        "class_1": 29,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.4999999999999999
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.5245869491549895,
+    "intercept": [
+      0.4265658830330295
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.563803190159508,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 21,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 29,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.038501800037920475,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "f0d8eb544549b0660ebfa878b7ccfad682131b42c778dccd4995897387568374",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "f5466dc292489cbffb6ac73afd7615e1aac8d4ac13c08bd3df78a20744ac4cc3"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 21313,
+    "weight_gold": 0.5,
+    "weight_weak": 0.4999999999999999,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 21,
+        "class_1": 29,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 15608,
+        "class_1": 5705,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.24999999999999992
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.4643745501329755,
+    "intercept": [
+      0.3456521811996157
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5109005450272514,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 21,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 29,
+        "training_recall": 0.9655172413793104
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2741692999843508,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "f0d8eb544549b0660ebfa878b7ccfad682131b42c778dccd4995897387568374",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "75660f20034bed6a35f2383b73291556df622f4ef725bc6050fd0f1b2f7c6597"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 39948,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 21,
+        "class_1": 29,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.24999999999999994
+      },
+      "weak": {
+        "class_0": 18435,
+        "class_1": 21513,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000003,
+        "class_0_weight": 0.25000000000000017,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.0871470403396386,
+    "intercept": [
+      0.33146038374801645
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5231761588079404,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 21,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 29,
+        "training_recall": 0.9655172413793104
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.5104813000652939,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "f0d8eb544549b0660ebfa878b7ccfad682131b42c778dccd4995897387568374",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_2/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "2fc7279542f376780d55c670c512cba1e8059b4b37095e9b81b73ac8e5749438"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 45,
+        "class_1": 55,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.6738626730717936,
+    "intercept": [
+      0.4488156973355098
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.49632481624081204,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 45,
+        "training_recall": 0.9333333333333333
+      },
+      "1": {
+        "count": 55,
+        "training_recall": 0.8727272727272727
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.0422582000028342,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "39b01515ab7268998ff4b12ca6178cd36b3fb8c1b07f3965db62231333a5a893",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "defbc7283c74adbf45203df0b9986a235f09d92bf6f90b5027a26715fe7a072d"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 21286,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 45,
+        "class_1": 55,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15590,
+        "class_1": 5696,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.992448588612156,
+    "intercept": [
+      0.36856456419911876
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4941997099854993,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 45,
+        "training_recall": 0.8222222222222222
+      },
+      "1": {
+        "count": 55,
+        "training_recall": 0.8363636363636363
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.27863949991296977,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "39b01515ab7268998ff4b12ca6178cd36b3fb8c1b07f3965db62231333a5a893",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "2dce32d4ef3dafb40dc1282ac2bf42e0f82bd23f3dd62b64b2b98ed831d8fa79"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 39898,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 45,
+        "class_1": 55,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 17701,
+        "class_1": 22197,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.491068754513467,
+    "intercept": [
+      0.34250922804718137
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5022501125056252,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 45,
+        "training_recall": 0.8666666666666667
+      },
+      "1": {
+        "count": 55,
+        "training_recall": 0.8363636363636363
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.5195210000965744,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "39b01515ab7268998ff4b12ca6178cd36b3fb8c1b07f3965db62231333a5a893",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_2/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "e8dfd9fd5c086f23776be050d16174c7f7797d96d22a8d85af7334b487a6f57f"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 68,
+        "class_1": 82,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.441374980407455,
+    "intercept": [
+      0.4400714553482794
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4777738886944347,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 68,
+        "training_recall": 0.8529411764705882
+      },
+      "1": {
+        "count": 82,
+        "training_recall": 0.8536585365853658
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.04095910000614822,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be0a9eb8336e4c09d2851325bf8a7045f615b5bbe6241d308d4d5eb67f6f0ab1",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "94b3ee6bdc127740c9cea444f4c1b0a2bed59c476f36daf3c946de9878627dd7"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 21265,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 68,
+        "class_1": 82,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15576,
+        "class_1": 5689,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.9794824865514054,
+    "intercept": [
+      0.36038294354365163
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000004,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.48037401870093505,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 68,
+        "training_recall": 0.7647058823529411
+      },
+      "1": {
+        "count": 82,
+        "training_recall": 0.8292682926829268
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.28395810001529753,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be0a9eb8336e4c09d2851325bf8a7045f615b5bbe6241d308d4d5eb67f6f0ab1",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_2/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "9376ffeabcfd5d27fb322e8dfa5d3ea7f3feeac7c8dd82f1b885af331009dd12"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 39848,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 68,
+        "class_1": 82,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 17233,
+        "class_1": 22615,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.469603730933953,
+    "intercept": [
+      0.36654653975180457
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4991999599979999,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 68,
+        "training_recall": 0.7941176470588235
+      },
+      "1": {
+        "count": 82,
+        "training_recall": 0.8536585365853658
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.5156333999475464,
+    "dataset": "imdb",
+    "seed": 2,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be0a9eb8336e4c09d2851325bf8a7045f615b5bbe6241d308d4d5eb67f6f0ab1",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_2/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "cb0c7acc53f3238754bc7aa28909681d0275f337e1aa0ac8527df6e3a78d7c02"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 5,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 1.0000000000000002,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 5.156904503029627,
+    "intercept": [
+      0.40939331912768273
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.8587929396469823,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 5,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.04310139990411699,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 20,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "4e3d8ccde626ea9359cf75c1da22370bf8869773458384017da839e5d19a54fe",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_20/Direct_test_predictions.csv",
+    "prediction_sha256": "666c4bc8464dba32fe35bb7d0dd2884d314566db7c5d86636ca7b24a1dc367c0"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 21322,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.4999999999999999,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 5,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15618,
+        "class_1": 5704,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.24999999999999994,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 4,
+    "coefficient_l2_norm": 3.878284340305165,
+    "intercept": [
+      0.24538356668482594
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.6139056952847642,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 5,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.3509349999949336,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 20,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "4e3d8ccde626ea9359cf75c1da22370bf8869773458384017da839e5d19a54fe",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_20/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "45a9b84bf38b94f2c0a725211d6ad74ee84038010a4a16c4cd554718a3f71f04"
+  },
+  {
+    "n_gold": 20,
+    "n_weak": 39978,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5000000000000001,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 5,
+        "class_1": 15,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000001,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 17487,
+        "class_1": 22491,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2500000000000001
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.4955906143517734,
+    "intercept": [
+      0.20830214729668542
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.6578078903945197,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 5,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 15,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.5073879999108613,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 20,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 20,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "4e3d8ccde626ea9359cf75c1da22370bf8869773458384017da839e5d19a54fe",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_3/budget_20/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "2d59c065a2e9e8e76d6dba92d3b00d2c40cb34c6662eef7ae007f4fb0c3c398d"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 0,
+    "weight_gold": 1.0,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 24,
+        "class_1": 26,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 4.487596175203828,
+    "intercept": [
+      0.10469728598127706
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.47072353617680884,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 24,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 26,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.050058300024829805,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 50,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "787bd26c87ceba0cb02e153dbbd56ae40c7d8638b3870199e50a606311936b8b",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_50/Direct_test_predictions.csv",
+    "prediction_sha256": "5b8c0678a337d188eca4ce53cafc7b7982cfafa22ad5f2d3abc692eb8b4b8ad0"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 21300,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 24,
+        "class_1": 26,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15597,
+        "class_1": 5703,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.24999999999999992,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.421028132121479,
+    "intercept": [
+      0.20532871481054923
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.4885744287214361,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 24,
+        "training_recall": 1.0
+      },
+      "1": {
+        "count": 26,
+        "training_recall": 0.9615384615384616
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.29263030004221946,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 50,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "787bd26c87ceba0cb02e153dbbd56ae40c7d8638b3870199e50a606311936b8b",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_50/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "8e003053a0fad9e3b76eca32fbec86ccbe32b61d7679ba6255e85839b35bab81"
+  },
+  {
+    "n_gold": 50,
+    "n_weak": 39948,
+    "weight_gold": 0.5,
+    "weight_weak": 0.5000000000000002,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 24,
+        "class_1": 26,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 20858,
+        "class_1": 19090,
+        "present_classes": 2,
+        "weight_total": 0.5000000000000002,
+        "class_0_weight": 0.2500000000000001,
+        "class_1_weight": 0.25000000000000006
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.8267249232202407,
+    "intercept": [
+      0.09832275090768185
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.48374918745937295,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 24,
+        "training_recall": 0.9583333333333334
+      },
+      "1": {
+        "count": 26,
+        "training_recall": 1.0
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.49949660000856966,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 50,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 50,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "787bd26c87ceba0cb02e153dbbd56ae40c7d8638b3870199e50a606311936b8b",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_3/budget_50/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "b5da91c29892862373504844fd61f50f351bb705042a4c19843d63f1c974b44e"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 0,
+    "weight_gold": 0.9999999999999999,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.9999999999999996,
+        "class_0_weight": 0.49999999999999994,
+        "class_1_weight": 0.5
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.9227107607986316,
+    "intercept": [
+      0.25629609583870516
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999996,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5128756437821891,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 0.9583333333333334
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 0.9615384615384616
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.04212250001728535,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 100,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be9e221fc25ff76d1b2878307371b9ae626bd1c2b462799864b563cb8285bdcd",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_100/Direct_test_predictions.csv",
+    "prediction_sha256": "ab827a14e1771b0a9a52c959fb76e65796d525bb76a77eec1ffe67de835da575"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 21269,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.49999999999999983,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 15572,
+        "class_1": 5697,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999983,
+        "class_0_weight": 0.2499999999999999,
+        "class_1_weight": 0.24999999999999994
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.195330091976014,
+    "intercept": [
+      0.27085620790805676
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999996,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5020001000050003,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 0.9375
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 0.8846153846153846
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.2828241999959573,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 100,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be9e221fc25ff76d1b2878307371b9ae626bd1c2b462799864b563cb8285bdcd",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_100/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "ea13240aa2440527637f6f024941c8de623b3bb5ca91873fa54ffdc94a79d94c"
+  },
+  {
+    "n_gold": 100,
+    "n_weak": 39898,
+    "weight_gold": 0.49999999999999994,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 48,
+        "class_1": 52,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.24999999999999997,
+        "class_1_weight": 0.25
+      },
+      "weak": {
+        "class_0": 18719,
+        "class_1": 21179,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25,
+        "class_1_weight": 0.25
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.661643368835639,
+    "intercept": [
+      0.2578040856558006
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 0.9999999999999999,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5190759537976899,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 48,
+        "training_recall": 0.9375
+      },
+      "1": {
+        "count": 52,
+        "training_recall": 0.9423076923076923
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.4989555000793189,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 100,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 100,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "be9e221fc25ff76d1b2878307371b9ae626bd1c2b462799864b563cb8285bdcd",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_3/budget_100/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "1624aab22f3492376d722b463f21e78dacf37e4cfb2c0c7a988da34b73e16c47"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 0,
+    "weight_gold": 1.0000000000000002,
+    "weight_weak": 0.0,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 74,
+        "class_1": 76,
+        "present_classes": 2,
+        "weight_total": 1.0,
+        "class_0_weight": 0.5000000000000001,
+        "class_1_weight": 0.5000000000000001
+      },
+      "weak": {
+        "class_0": 0,
+        "class_1": 0,
+        "present_classes": 0,
+        "weight_total": 0.0,
+        "class_0_weight": 0.0,
+        "class_1_weight": 0.0
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.578755436883104,
+    "intercept": [
+      0.23284371081814204
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.512575628781439,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 74,
+        "training_recall": 0.8918918918918919
+      },
+      "1": {
+        "count": 76,
+        "training_recall": 0.8947368421052632
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.0418416999746114,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 150,
+    "method": "Direct",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "70985c7baf63fa5594d9ce3d0c6c9fc6abef4a21dff70a0a84b3633a6f4c02af",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_150/Direct_test_predictions.csv",
+    "prediction_sha256": "f3a6e47cbef9e8a27ab4419af29abd0d47bb2e8c558a7067ecce28d5104b6c25"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 21243,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.49999999999999994,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 74,
+        "class_1": 76,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 15553,
+        "class_1": 5690,
+        "present_classes": 2,
+        "weight_total": 0.49999999999999994,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.2499999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 3.0467299272226103,
+    "intercept": [
+      0.2521948018208238
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.49379968998449925,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 74,
+        "training_recall": 0.8783783783783784
+      },
+      "1": {
+        "count": 76,
+        "training_recall": 0.8157894736842105
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.3039355999790132,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 150,
+    "method": "Weak+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "70985c7baf63fa5594d9ce3d0c6c9fc6abef4a21dff70a0a84b3633a6f4c02af",
+    "repair_status": null,
+    "prediction_file": "imdb/minilm/seed_3/budget_150/Weak_Gold_test_predictions.csv",
+    "prediction_sha256": "65f6c942939c8ec01e8090c3bb021f10cd0248555f88cd23531ec29d3c8cab18"
+  },
+  {
+    "n_gold": 150,
+    "n_weak": 39848,
+    "weight_gold": 0.5000000000000001,
+    "weight_weak": 0.5,
+    "source_class_counts_and_weights": {
+      "gold": {
+        "class_0": 74,
+        "class_1": 76,
+        "present_classes": 2,
+        "weight_total": 0.5,
+        "class_0_weight": 0.25000000000000006,
+        "class_1_weight": 0.25000000000000006
+      },
+      "weak": {
+        "class_0": 20422,
+        "class_1": 19426,
+        "present_classes": 2,
+        "weight_total": 0.4999999999999998,
+        "class_0_weight": 0.2499999999999999,
+        "class_1_weight": 0.2499999999999999
+      }
+    },
+    "classifier_status": "fitted",
+    "classifier_iterations": 3,
+    "coefficient_l2_norm": 2.5276056103610554,
+    "intercept": [
+      0.22498582970589065
+    ],
+    "C": 100.0,
+    "class_balanced_within_source": true,
+    "total_training_weight": 1.0000000000000002,
+    "convergence_warnings": [],
+    "train_prediction_positive_rate": 0.5134506725336266,
+    "train_prediction_abstain_rate": 0.0,
+    "queried_gold_training_recall": {
+      "0": {
+        "count": 74,
+        "training_recall": 0.8783783783783784
+      },
+      "1": {
+        "count": 76,
+        "training_recall": 0.868421052631579
+      }
+    },
+    "additional_training_queries": 0,
+    "classifier_seconds": 0.5507618000265211,
+    "dataset": "imdb",
+    "seed": 3,
+    "budget": 150,
+    "method": "Repair+Gold",
+    "representation": "minilm",
+    "query_count": 150,
+    "source_selected_C": 100.0,
+    "paid_ids_sha256": "70985c7baf63fa5594d9ce3d0c6c9fc6abef4a21dff70a0a84b3633a6f4c02af",
+    "repair_status": "repaired",
+    "prediction_file": "imdb/minilm/seed_3/budget_150/Repair_Gold_test_predictions.csv",
+    "prediction_sha256": "e9b0e713797464854ba61aff045286d6dd629cef5d65993fca018bb6f8464cdb"
+  }
+]

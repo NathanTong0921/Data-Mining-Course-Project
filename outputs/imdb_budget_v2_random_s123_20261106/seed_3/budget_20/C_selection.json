@@ -1,0 +1,336 @@
+{
+  "selection_reference": "Direct-only, class-balanced, paid-gold grouped CV",
+  "paid_count": 20,
+  "paid_ids": [
+    "author_imdb_3096",
+    "author_imdb_2409",
+    "author_imdb_19879",
+    "author_imdb_22568",
+    "author_imdb_29344",
+    "author_imdb_18183",
+    "author_imdb_7575",
+    "author_imdb_14607",
+    "author_imdb_14728",
+    "author_imdb_209",
+    "author_imdb_21649",
+    "author_imdb_31468",
+    "author_imdb_659",
+    "author_imdb_43974",
+    "author_imdb_7383",
+    "author_imdb_34327",
+    "author_imdb_4844",
+    "author_imdb_14679",
+    "author_imdb_24289",
+    "author_imdb_14232"
+  ],
+  "new_label_queries": 0,
+  "selected_C": 100.0,
+  "candidate_C": [
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "fallback_C": 1000.0,
+  "fold_construction": {
+    "reason": null,
+    "n_splits": 3,
+    "class_group_counts": {
+      "0": 5,
+      "1": 15
+    },
+    "attempts": [
+      {
+        "n_splits": 3,
+        "invalid_reasons": [],
+        "warnings": []
+      }
+    ]
+  },
+  "status": "selected",
+  "fallback_reason": null,
+  "candidate_results": [
+    {
+      "C": 100.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 4,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 14,
+          "n_validation": 6,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.45454545454545453,
+          "classifier_iterations": 4,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 2,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 0.9999999999999998,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.36363636363636365,
+          "classifier_iterations": 5,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.4265734265734265
+    },
+    {
+      "C": 1000.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 5,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 14,
+          "n_validation": 6,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.45454545454545453,
+          "classifier_iterations": 5,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 2,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 0.9999999999999998,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.36363636363636365,
+          "classifier_iterations": 6,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.4265734265734265
+    },
+    {
+      "C": 10000.0,
+      "fold_results": [
+        {
+          "fold": 0,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 1.0,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.46153846153846156,
+          "classifier_iterations": 6,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 1,
+          "n_train": 14,
+          "n_validation": 6,
+          "training_weight_sum": 1.0000000000000002,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.45454545454545453,
+          "classifier_iterations": 7,
+          "convergence_warnings": []
+        },
+        {
+          "fold": 2,
+          "n_train": 13,
+          "n_validation": 7,
+          "training_weight_sum": 0.9999999999999998,
+          "training_class_0_weight": 0.5,
+          "training_class_1_weight": 0.5,
+          "status": "fitted",
+          "macro_f1": 0.36363636363636365,
+          "classifier_iterations": 7,
+          "convergence_warnings": []
+        }
+      ],
+      "mean_macro_f1": 0.4265734265734265
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train_paid_ids": [
+        "author_imdb_19879",
+        "author_imdb_7575",
+        "author_imdb_14607",
+        "author_imdb_14728",
+        "author_imdb_209",
+        "author_imdb_21649",
+        "author_imdb_31468",
+        "author_imdb_43974",
+        "author_imdb_7383",
+        "author_imdb_34327",
+        "author_imdb_14679",
+        "author_imdb_24289",
+        "author_imdb_14232"
+      ],
+      "validation_paid_ids": [
+        "author_imdb_3096",
+        "author_imdb_2409",
+        "author_imdb_22568",
+        "author_imdb_29344",
+        "author_imdb_18183",
+        "author_imdb_659",
+        "author_imdb_4844"
+      ],
+      "train_group_hashes": [
+        "44ead7ba89011716e290a6666c1fac6d15b710dd6c91959deecbbc1d1e648b08",
+        "48ad6c0e389acea569158cd993622e3461b494ee88e11bbb81c671d84a86fe63",
+        "53de36678acf79c1703347534dab5732e55b027c14767dbd4a26a2864b62c862",
+        "774bd084b3294e468269bf06537bbd7614a4bc6231931d96860c0439e55def37",
+        "7caa41306de4248b866cec2e62650995fc4a5d85d5c31ad13a0de746f1cd2eda",
+        "8a5269951e730e8703eea1754816ef654785bac55bee36eaddc92c90b13d8467",
+        "951be41a46d7cf6a25779f6bf583fca4474c62546edea29aeeb8f1a37f8ce96a",
+        "98c40dce220499a201c572ad576fedcbf4d9cb0b7371ced7da5580fda8bd1e7b",
+        "cd07a8d452c2f5332d2ab8f61d9f0afd2ec591b5c603280c6b03fff5f5d297c8",
+        "d48befbb6b3b17bccd6de9ee7a411f3dd8787308bdc7f3335b16320621543842",
+        "e0ab7cd4aa4dd26cadad0b42a30d0c471d85a30750f4c91f9909f160d13b2523",
+        "e4b030769434744aed40c3e30be5db156eeda6a1a1f9a16869c596152485fc2d",
+        "f48e25b0d64edd74cdfabb052f53e23bc7c817e8686c19a66999575746f3ad3a"
+      ],
+      "validation_group_hashes": [
+        "0ae79e936d90c62a07821a9d8011bdf959c40ae0a59434aadf3505ed693579cf",
+        "4f671b8b3966662ea810ecc1fb74abce0cb292dd2e0652afc7a94b68527b134f",
+        "85b2a71788acccb7a75ec60c6bde2867496d5bb66ccc20625f67cb83ef12771f",
+        "8ee6f252426a720534bc552445229bac01b077ea605872b83e5ca77cc38c3fca",
+        "c921d3937698f8849c44c603079d81c1463a4fc6384c4ed57f3950b2f9650fd5",
+        "d9dc74aa031e278eb7888ed3382875ea7aa53bcc4a61ef529a4929023d1638c4",
+        "eb1bf003f39e2a92e4e1cb3773487dae0013101be1887bc5cb66700a73cefb43"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_paid_ids": [
+        "author_imdb_3096",
+        "author_imdb_2409",
+        "author_imdb_22568",
+        "author_imdb_29344",
+        "author_imdb_18183",
+        "author_imdb_14607",
+        "author_imdb_14728",
+        "author_imdb_659",
+        "author_imdb_43974",
+        "author_imdb_7383",
+        "author_imdb_34327",
+        "author_imdb_4844",
+        "author_imdb_14679",
+        "author_imdb_24289"
+      ],
+      "validation_paid_ids": [
+        "author_imdb_19879",
+        "author_imdb_7575",
+        "author_imdb_209",
+        "author_imdb_21649",
+        "author_imdb_31468",
+        "author_imdb_14232"
+      ],
+      "train_group_hashes": [
+        "0ae79e936d90c62a07821a9d8011bdf959c40ae0a59434aadf3505ed693579cf",
+        "48ad6c0e389acea569158cd993622e3461b494ee88e11bbb81c671d84a86fe63",
+        "4f671b8b3966662ea810ecc1fb74abce0cb292dd2e0652afc7a94b68527b134f",
+        "774bd084b3294e468269bf06537bbd7614a4bc6231931d96860c0439e55def37",
+        "7caa41306de4248b866cec2e62650995fc4a5d85d5c31ad13a0de746f1cd2eda",
+        "85b2a71788acccb7a75ec60c6bde2867496d5bb66ccc20625f67cb83ef12771f",
+        "8ee6f252426a720534bc552445229bac01b077ea605872b83e5ca77cc38c3fca",
+        "98c40dce220499a201c572ad576fedcbf4d9cb0b7371ced7da5580fda8bd1e7b",
+        "c921d3937698f8849c44c603079d81c1463a4fc6384c4ed57f3950b2f9650fd5",
+        "cd07a8d452c2f5332d2ab8f61d9f0afd2ec591b5c603280c6b03fff5f5d297c8",
+        "d9dc74aa031e278eb7888ed3382875ea7aa53bcc4a61ef529a4929023d1638c4",
+        "e0ab7cd4aa4dd26cadad0b42a30d0c471d85a30750f4c91f9909f160d13b2523",
+        "eb1bf003f39e2a92e4e1cb3773487dae0013101be1887bc5cb66700a73cefb43",
+        "f48e25b0d64edd74cdfabb052f53e23bc7c817e8686c19a66999575746f3ad3a"
+      ],
+      "validation_group_hashes": [
+        "44ead7ba89011716e290a6666c1fac6d15b710dd6c91959deecbbc1d1e648b08",
+        "53de36678acf79c1703347534dab5732e55b027c14767dbd4a26a2864b62c862",
+        "8a5269951e730e8703eea1754816ef654785bac55bee36eaddc92c90b13d8467",
+        "951be41a46d7cf6a25779f6bf583fca4474c62546edea29aeeb8f1a37f8ce96a",
+        "d48befbb6b3b17bccd6de9ee7a411f3dd8787308bdc7f3335b16320621543842",
+        "e4b030769434744aed40c3e30be5db156eeda6a1a1f9a16869c596152485fc2d"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_paid_ids": [
+        "author_imdb_3096",
+        "author_imdb_2409",
+        "author_imdb_19879",
+        "author_imdb_22568",
+        "author_imdb_29344",
+        "author_imdb_18183",
+        "author_imdb_7575",
+        "author_imdb_209",
+        "author_imdb_21649",
+        "author_imdb_31468",
+        "author_imdb_659",
+        "author_imdb_4844",
+        "author_imdb_14232"
+      ],
+      "validation_paid_ids": [
+        "author_imdb_14607",
+        "author_imdb_14728",
+        "author_imdb_43974",
+        "author_imdb_7383",
+        "author_imdb_34327",
+        "author_imdb_14679",
+        "author_imdb_24289"
+      ],
+      "train_group_hashes": [
+        "0ae79e936d90c62a07821a9d8011bdf959c40ae0a59434aadf3505ed693579cf",
+        "44ead7ba89011716e290a6666c1fac6d15b710dd6c91959deecbbc1d1e648b08",
+        "4f671b8b3966662ea810ecc1fb74abce0cb292dd2e0652afc7a94b68527b134f",
+        "53de36678acf79c1703347534dab5732e55b027c14767dbd4a26a2864b62c862",
+        "85b2a71788acccb7a75ec60c6bde2867496d5bb66ccc20625f67cb83ef12771f",
+        "8a5269951e730e8703eea1754816ef654785bac55bee36eaddc92c90b13d8467",
+        "8ee6f252426a720534bc552445229bac01b077ea605872b83e5ca77cc38c3fca",
+        "951be41a46d7cf6a25779f6bf583fca4474c62546edea29aeeb8f1a37f8ce96a",
+        "c921d3937698f8849c44c603079d81c1463a4fc6384c4ed57f3950b2f9650fd5",
+        "d48befbb6b3b17bccd6de9ee7a411f3dd8787308bdc7f3335b16320621543842",
+        "d9dc74aa031e278eb7888ed3382875ea7aa53bcc4a61ef529a4929023d1638c4",
+        "e4b030769434744aed40c3e30be5db156eeda6a1a1f9a16869c596152485fc2d",
+        "eb1bf003f39e2a92e4e1cb3773487dae0013101be1887bc5cb66700a73cefb43"
+      ],
+      "validation_group_hashes": [
+        "48ad6c0e389acea569158cd993622e3461b494ee88e11bbb81c671d84a86fe63",
+        "774bd084b3294e468269bf06537bbd7614a4bc6231931d96860c0439e55def37",
+        "7caa41306de4248b866cec2e62650995fc4a5d85d5c31ad13a0de746f1cd2eda",
+        "98c40dce220499a201c572ad576fedcbf4d9cb0b7371ced7da5580fda8bd1e7b",
+        "cd07a8d452c2f5332d2ab8f61d9f0afd2ec591b5c603280c6b03fff5f5d297c8",
+        "e0ab7cd4aa4dd26cadad0b42a30d0c471d85a30750f4c91f9909f160d13b2523",
+        "f48e25b0d64edd74cdfabb052f53e23bc7c817e8686c19a66999575746f3ad3a"
+      ]
+    }
+  ],
+  "shared_use": "Reuse selected C for Direct, Weak+Gold and Repair+Gold in this cell; not each method's optimum",
+  "feature_scope": "TF-IDF fitted on full outer training texts, not separately on paid CV folds; no test texts"
+}

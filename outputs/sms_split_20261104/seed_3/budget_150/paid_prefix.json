@@ -1,0 +1,755 @@
+{
+  "query_count": 150,
+  "entries": [
+    {
+      "id": "author_sms_10421",
+      "position": 3918,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5696",
+      "position": 20,
+      "label": 1
+    },
+    {
+      "id": "author_sms_8677",
+      "position": 2744,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10856",
+      "position": 4220,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9751",
+      "position": 3460,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5859",
+      "position": 847,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6034",
+      "position": 973,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8549",
+      "position": 2658,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7680",
+      "position": 2070,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9665",
+      "position": 477,
+      "label": 1
+    },
+    {
+      "id": "author_sms_9517",
+      "position": 3314,
+      "label": 0
+    },
+    {
+      "id": "author_sms_11143",
+      "position": 4411,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7602",
+      "position": 2022,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7124",
+      "position": 1705,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6385",
+      "position": 1204,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7093",
+      "position": 193,
+      "label": 1
+    },
+    {
+      "id": "author_sms_9817",
+      "position": 3502,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7248",
+      "position": 1787,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9360",
+      "position": 3205,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7935",
+      "position": 287,
+      "label": 1
+    },
+    {
+      "id": "author_sms_10309",
+      "position": 3840,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10585",
+      "position": 4021,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7886",
+      "position": 2210,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6565",
+      "position": 1325,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7304",
+      "position": 1825,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7653",
+      "position": 256,
+      "label": 1
+    },
+    {
+      "id": "author_sms_8864",
+      "position": 386,
+      "label": 1
+    },
+    {
+      "id": "author_sms_10765",
+      "position": 4151,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10909",
+      "position": 4254,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9632",
+      "position": 3382,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7445",
+      "position": 1921,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9347",
+      "position": 3196,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10788",
+      "position": 4163,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5803",
+      "position": 817,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8073",
+      "position": 2336,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6525",
+      "position": 1294,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8093",
+      "position": 2350,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10179",
+      "position": 3750,
+      "label": 0
+    },
+    {
+      "id": "author_sms_11084",
+      "position": 4371,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9574",
+      "position": 3352,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6631",
+      "position": 1376,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8639",
+      "position": 2335,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9310",
+      "position": 3172,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10540",
+      "position": 3992,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8177",
+      "position": 2405,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9813",
+      "position": 497,
+      "label": 1
+    },
+    {
+      "id": "author_sms_7858",
+      "position": 2189,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6937",
+      "position": 1586,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5784",
+      "position": 802,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7392",
+      "position": 1880,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9675",
+      "position": 3410,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8367",
+      "position": 336,
+      "label": 1
+    },
+    {
+      "id": "author_sms_7901",
+      "position": 2217,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5929",
+      "position": 896,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8844",
+      "position": 2853,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10147",
+      "position": 3730,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9139",
+      "position": 3050,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6574",
+      "position": 1334,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6233",
+      "position": 1112,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8262",
+      "position": 2458,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6101",
+      "position": 68,
+      "label": 1
+    },
+    {
+      "id": "author_sms_7288",
+      "position": 1813,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7898",
+      "position": 2215,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8235",
+      "position": 2444,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9324",
+      "position": 3181,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10526",
+      "position": 3982,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5676",
+      "position": 722,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10535",
+      "position": 586,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7887",
+      "position": 2211,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8145",
+      "position": 2385,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9995",
+      "position": 3623,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9358",
+      "position": 3203,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7277",
+      "position": 1805,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6298",
+      "position": 1153,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8164",
+      "position": 2397,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8111",
+      "position": 2365,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6208",
+      "position": 1094,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10363",
+      "position": 3878,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10875",
+      "position": 4233,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7465",
+      "position": 234,
+      "label": 1
+    },
+    {
+      "id": "author_sms_10370",
+      "position": 564,
+      "label": 1
+    },
+    {
+      "id": "author_sms_5922",
+      "position": 48,
+      "label": 1
+    },
+    {
+      "id": "author_sms_11022",
+      "position": 4333,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8186",
+      "position": 2412,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6918",
+      "position": 1570,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9375",
+      "position": 3216,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7330",
+      "position": 1839,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5894",
+      "position": 872,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7953",
+      "position": 2252,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9730",
+      "position": 486,
+      "label": 1
+    },
+    {
+      "id": "author_sms_8493",
+      "position": 2615,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5693",
+      "position": 17,
+      "label": 1
+    },
+    {
+      "id": "author_sms_9671",
+      "position": 3406,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7207",
+      "position": 1759,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9295",
+      "position": 429,
+      "label": 1
+    },
+    {
+      "id": "author_sms_6561",
+      "position": 1322,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5753",
+      "position": 777,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10922",
+      "position": 4263,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7802",
+      "position": 2155,
+      "label": 0
+    },
+    {
+      "id": "author_sms_11018",
+      "position": 4330,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9755",
+      "position": 3464,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8570",
+      "position": 2673,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6372",
+      "position": 1195,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8044",
+      "position": 2315,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10543",
+      "position": 3993,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7725",
+      "position": 265,
+      "label": 1
+    },
+    {
+      "id": "author_sms_8821",
+      "position": 2834,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7019",
+      "position": 183,
+      "label": 1
+    },
+    {
+      "id": "author_sms_9306",
+      "position": 3169,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6008",
+      "position": 952,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9672",
+      "position": 3407,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10823",
+      "position": 621,
+      "label": 1
+    },
+    {
+      "id": "author_sms_5617",
+      "position": 681,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9053",
+      "position": 2991,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7807",
+      "position": 271,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10616",
+      "position": 595,
+      "label": 1
+    },
+    {
+      "id": "author_sms_11041",
+      "position": 4346,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10140",
+      "position": 3724,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10720",
+      "position": 4119,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6888",
+      "position": 1552,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8132",
+      "position": 2379,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10789",
+      "position": 4164,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7677",
+      "position": 2068,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7867",
+      "position": 2196,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8877",
+      "position": 2872,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7183",
+      "position": 1746,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10279",
+      "position": 3819,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6922",
+      "position": 1574,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10095",
+      "position": 530,
+      "label": 1
+    },
+    {
+      "id": "author_sms_10920",
+      "position": 4261,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7565",
+      "position": 1992,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7665",
+      "position": 2062,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5802",
+      "position": 816,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10820",
+      "position": 4188,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8216",
+      "position": 2429,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7379",
+      "position": 1870,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8176",
+      "position": 312,
+      "label": 1
+    },
+    {
+      "id": "author_sms_10883",
+      "position": 4238,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7391",
+      "position": 1879,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7253",
+      "position": 1789,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7811",
+      "position": 2161,
+      "label": 0
+    },
+    {
+      "id": "author_sms_5764",
+      "position": 786,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7096",
+      "position": 194,
+      "label": 1
+    },
+    {
+      "id": "author_sms_7627",
+      "position": 2039,
+      "label": 0
+    },
+    {
+      "id": "author_sms_9133",
+      "position": 413,
+      "label": 1
+    },
+    {
+      "id": "author_sms_7076",
+      "position": 1673,
+      "label": 0
+    },
+    {
+      "id": "author_sms_10495",
+      "position": 3963,
+      "label": 0
+    },
+    {
+      "id": "author_sms_8264",
+      "position": 2459,
+      "label": 0
+    },
+    {
+      "id": "author_sms_7141",
+      "position": 1715,
+      "label": 0
+    },
+    {
+      "id": "author_sms_6559",
+      "position": 134,
+      "label": 1
+    }
+  ]
+}

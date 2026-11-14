@@ -1,0 +1,71 @@
+{
+  "n_gold": 20,
+  "n_weak": 0,
+  "weight_gold": 1.0000000000000002,
+  "weight_weak": 0.0,
+  "source_class_counts_and_weights": {
+    "gold": {
+      "class_0": 11,
+      "class_1": 9,
+      "present_classes": 2,
+      "weight_total": 1.0,
+      "class_0_weight": 0.5000000000000001,
+      "class_1_weight": 0.5000000000000001
+    },
+    "weak": {
+      "class_0": 0,
+      "class_1": 0,
+      "present_classes": 0,
+      "weight_total": 0.0,
+      "class_0_weight": 0.0,
+      "class_1_weight": 0.0
+    }
+  },
+  "classifier_status": "fitted",
+  "classifier_iterations": 4,
+  "coefficient_l2_norm": 5.263508730284357,
+  "intercept": [
+    -0.01812948940609285
+  ],
+  "C": 100.0,
+  "class_balanced_within_source": true,
+  "total_training_weight": 1.0,
+  "convergence_warnings": [],
+  "train_prediction_positive_rate": 0.16823341167058353,
+  "train_prediction_abstain_rate": 0.0,
+  "queried_gold_training_recall": {
+    "0": {
+      "count": 11,
+      "training_recall": 1.0
+    },
+    "1": {
+      "count": 9,
+      "training_recall": 1.0
+    }
+  },
+  "additional_training_queries": 0,
+  "classifier_seconds": 0.013788899988867342,
+  "paid_ids": [
+    "author_imdb_1395",
+    "author_imdb_12031",
+    "author_imdb_13472",
+    "author_imdb_21681",
+    "author_imdb_45898",
+    "author_imdb_44301",
+    "author_imdb_22819",
+    "author_imdb_11114",
+    "author_imdb_42768",
+    "author_imdb_10915",
+    "author_imdb_21412",
+    "author_imdb_32598",
+    "author_imdb_26629",
+    "author_imdb_43928",
+    "author_imdb_38087",
+    "author_imdb_19587",
+    "author_imdb_46852",
+    "author_imdb_10499",
+    "author_imdb_40280",
+    "author_imdb_8943"
+  ],
+  "C_selection_status": "selected"
+}

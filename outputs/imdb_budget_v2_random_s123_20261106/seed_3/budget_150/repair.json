@@ -1,0 +1,537 @@
+{
+  "repair": {
+    "status": "repaired",
+    "dataset": "imdb",
+    "seed": 3,
+    "query_count": 150,
+    "queried_ids": [
+      "author_imdb_3096",
+      "author_imdb_2409",
+      "author_imdb_19879",
+      "author_imdb_22568",
+      "author_imdb_29344",
+      "author_imdb_18183",
+      "author_imdb_7575",
+      "author_imdb_14607",
+      "author_imdb_14728",
+      "author_imdb_209",
+      "author_imdb_21649",
+      "author_imdb_31468",
+      "author_imdb_659",
+      "author_imdb_43974",
+      "author_imdb_7383",
+      "author_imdb_34327",
+      "author_imdb_4844",
+      "author_imdb_14679",
+      "author_imdb_24289",
+      "author_imdb_14232",
+      "author_imdb_38254",
+      "author_imdb_39877",
+      "author_imdb_4781",
+      "author_imdb_21464",
+      "author_imdb_36772",
+      "author_imdb_24377",
+      "author_imdb_13373",
+      "author_imdb_40710",
+      "author_imdb_48066",
+      "author_imdb_37581",
+      "author_imdb_21580",
+      "author_imdb_41921",
+      "author_imdb_49098",
+      "author_imdb_3318",
+      "author_imdb_41633",
+      "author_imdb_33800",
+      "author_imdb_9925",
+      "author_imdb_21648",
+      "author_imdb_40911",
+      "author_imdb_46904",
+      "author_imdb_35825",
+      "author_imdb_12404",
+      "author_imdb_10717",
+      "author_imdb_36569",
+      "author_imdb_11539",
+      "author_imdb_28953",
+      "author_imdb_38723",
+      "author_imdb_20539",
+      "author_imdb_46114",
+      "author_imdb_11733",
+      "author_imdb_15087",
+      "author_imdb_48322",
+      "author_imdb_34203",
+      "author_imdb_36652",
+      "author_imdb_242",
+      "author_imdb_3701",
+      "author_imdb_41017",
+      "author_imdb_44975",
+      "author_imdb_15895",
+      "author_imdb_14367",
+      "author_imdb_35389",
+      "author_imdb_22404",
+      "author_imdb_35476",
+      "author_imdb_48580",
+      "author_imdb_46396",
+      "author_imdb_47420",
+      "author_imdb_15437",
+      "author_imdb_37751",
+      "author_imdb_2600",
+      "author_imdb_21749",
+      "author_imdb_37232",
+      "author_imdb_11822",
+      "author_imdb_28379",
+      "author_imdb_988",
+      "author_imdb_16710",
+      "author_imdb_18593",
+      "author_imdb_35263",
+      "author_imdb_6655",
+      "author_imdb_47128",
+      "author_imdb_24654",
+      "author_imdb_32836",
+      "author_imdb_13112",
+      "author_imdb_26018",
+      "author_imdb_5737",
+      "author_imdb_40685",
+      "author_imdb_33044",
+      "author_imdb_30533",
+      "author_imdb_11577",
+      "author_imdb_48739",
+      "author_imdb_3242",
+      "author_imdb_29453",
+      "author_imdb_37956",
+      "author_imdb_17279",
+      "author_imdb_15436",
+      "author_imdb_6088",
+      "author_imdb_3880",
+      "author_imdb_45116",
+      "author_imdb_32071",
+      "author_imdb_25050",
+      "author_imdb_3149",
+      "author_imdb_41829",
+      "author_imdb_6277",
+      "author_imdb_20959",
+      "author_imdb_38995",
+      "author_imdb_36322",
+      "author_imdb_7363",
+      "author_imdb_49547",
+      "author_imdb_30070",
+      "author_imdb_14035",
+      "author_imdb_21752",
+      "author_imdb_10878",
+      "author_imdb_40596",
+      "author_imdb_42577",
+      "author_imdb_45424",
+      "author_imdb_26385",
+      "author_imdb_3624",
+      "author_imdb_28026",
+      "author_imdb_39220",
+      "author_imdb_2473",
+      "author_imdb_13912",
+      "author_imdb_3338",
+      "author_imdb_16617",
+      "author_imdb_24609",
+      "author_imdb_46878",
+      "author_imdb_46966",
+      "author_imdb_21538",
+      "author_imdb_3868",
+      "author_imdb_40477",
+      "author_imdb_13789",
+      "author_imdb_10980",
+      "author_imdb_8523",
+      "author_imdb_31405",
+      "author_imdb_13535",
+      "author_imdb_27550",
+      "author_imdb_25947",
+      "author_imdb_24516",
+      "author_imdb_8062",
+      "author_imdb_32270",
+      "author_imdb_22615",
+      "author_imdb_41996",
+      "author_imdb_640",
+      "author_imdb_13778",
+      "author_imdb_33764",
+      "author_imdb_33622",
+      "author_imdb_11600",
+      "author_imdb_47750",
+      "author_imdb_15608",
+      "author_imdb_15005",
+      "author_imdb_40848",
+      "author_imdb_12877"
+    ],
+    "rule_count": 7,
+    "parameters": {
+      "lf_acc_thresh": 0.7,
+      "instance_acc_thresh": 0.8,
+      "min_non_abstain_thresh": 0.8,
+      "instance_acc_on_valid": false,
+      "use_non_abstain": false
+    },
+    "solver_profile": "author",
+    "solver_seconds": 600.0,
+    "worker_startup_seconds": 60.0,
+    "repair_time_limit_seconds": 600.0,
+    "repair_strategy": "upstream_information_gain_gini",
+    "execution": "Separate untraced tree process; independently validated CBC target",
+    "nodes_before": [
+      3,
+      5,
+      5,
+      3,
+      3,
+      3,
+      3
+    ],
+    "nodes_before_total": 25,
+    "nodes_after": [
+      65,
+      57,
+      73,
+      53,
+      71,
+      57,
+      63
+    ],
+    "nodes_after_total": 439,
+    "target_match_rate": 1.0,
+    "target_mismatch_count": 0,
+    "requested_flip_realization_rate": 1.0,
+    "actual_output_flips": 784,
+    "modification_examples": [
+      {
+        "rule_index": 0,
+        "before": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(waste,worst))\n    LabelNode(id=2, label=-1)\n    LabelNode(id=3, label=0)",
+        "after": "rid:0PredicateNode(id=1, pred=keyword_predicate-word-(waste,worst))\n    PredicateNode(id=4, pred=keyword_predicate-word-(sin), added=True)\n        PredicateNode(id=7, pred=keyword_predicate-word-(mind), added=True)\n            PredicateNode(id=13, pred=keyword_predicate-word-(supporting), added=True)\n                PredicateNode(id=22, pred=keyword_predicate-word-(check), added=True)\n                    PredicateNode(id=28, pred=keyword_predicate-word-(cause), added=True)\n                        PredicateNode(id=34, pred=keyword_predicate-word-(know), added=True)\n                            PredicateNode(id=46, pred=keyword_predicate-word-(un), added=True)\n                                PredicateNode(id=55, pred=keyword_predicate-word-(good), added=True)\n                                    PredicateNode(id=64, pred=keyword_predicate-word-(role), added=True)\n                                        LabelNode(id=65, label=0, added=True)\n                                        LabelNode(id=66, label=1, added=True)\n                                    PredicateNode(id=67, pred=keyword_predicate-word-(got), added=True)\n                                        LabelNode(id=68, label=-1, added=True)\n                                        LabelNode(id=69, label=0, added=True)\n                                PredicateNode(id=58, pred=keyword_predicate-word-(think), added=True)\n                                    PredicateNode(id=70, pred=keyword_predicate-word-(times), added=True)\n                                        PredicateNode(id=79, pred=keyword_predicate-word-(director), added=True)\n                                            PredicateNode(id=82, pred=keyword_predicate-word-(poor), added=True)\n                                                PredicateNode(id=85, pred=keyword_predicate-word-(hell), added=True)\n                                                    PredicateNode(id=88, pred=keyword_predicate-word-(extremely), added=True)\n                                                        PredicateNode(id=94, pred=keyword_predicate-word-(trivia), added=True)\n                                                            LabelNode(id=95, label=-1, added=True)\n                                                            LabelNode(id=96, label=1, added=True)\n                                                        LabelNode(id=90, label=1, added=True)\n                                                    PredicateNode(id=91, pred=keyword_predicate-word-(right), added=True)\n                                                        LabelNode(id=92, label=0, added=True)\n                                                        LabelNode(id=93, label=1, added=True)\n                                                LabelNode(id=84, label=0, added=True)\n                                            LabelNode(id=81, label=0, added=True)\n                                        LabelNode(id=72, label=1, added=True)\n                                    PredicateNode(id=73, pred=keyword_predicate-word-(really), added=True)\n                                        LabelNode(id=74, label=0, added=True)\n                                        LabelNode(id=75, label=1, added=True)\n                            PredicateNode(id=49, pred=keyword_predicate-word-(shadow), added=True)\n                                LabelNode(id=50, label=-1, added=True)\n                                LabelNode(id=51, label=0, added=True)\n                        PredicateNode(id=37, pred=keyword_predicate-word-(role), added=True)\n                            PredicateNode(id=52, pred=keyword_predicate-word-(day), added=True)\n                                PredicateNode(id=61, pred=keyword_predicate-word-(rarely), added=True)\n                                    PredicateNode(id=76, pred=keyword_predicate-word-(honest), added=True)\n                                        LabelNode(id=77, label=0, added=True)\n                                        LabelNode(id=78, label=1, added=True)\n                                    LabelNode(id=63, label=-1, added=True)\n                                LabelNode(id=54, label=-1, added=True)\n                            LabelNode(id=39, label=1, added=True)\n                    LabelNode(id=24, label=1, added=True)\n                LabelNode(id=15, label=1, added=True)\n            LabelNode(id=9, label=1, added=True)\n        PredicateNode(id=10, pred=keyword_predicate-word-(three), added=True)\n            PredicateNode(id=16, pred=keyword_predicate-word-(kor), added=True)\n                PredicateNode(id=25, pred=keyword_predicate-word-(otherwise), added=True)\n                    PredicateNode(id=31, pred=keyword_predicate-word-(start), added=True)\n                        PredicateNode(id=40, pred=keyword_predicate-word-(pick), added=True)\n                            LabelNode(id=41, label=1, added=True)\n                            LabelNode(id=42, label=-1, added=True)\n                        PredicateNode(id=43, pred=keyword_predicate-word-(watching), added=True)\n                            LabelNode(id=44, label=0, added=True)\n                            LabelNode(id=45, label=1, added=True)\n                    LabelNode(id=27, label=-1, added=True)\n                LabelNode(id=18, label=-1, added=True)\n            PredicateNode(id=19, pred=keyword_predicate-word-(hard), added=True)\n                LabelNode(id=20, label=0, added=True)\n                LabelNode(id=21, label=1, added=True)\n    LabelNode(id=3, label=0)",
+        "actual_nodes_before": 3,
+        "actual_nodes_after": 65,
+        "query_rows_changed": 91,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(waste,worst)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": -1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(waste,worst)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(sin)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(mind)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(supporting)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(check)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(cause)",
+              "matched": true,
+              "branch": "right"
+            },
+            {
+              "predicate": "keyword_predicate-word-(role)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(day)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(rarely)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(honest)",
+              "matched": true,
+              "branch": "right"
+            }
+          ],
+          "output": 1
+        },
+        "queried_example": {
+          "id": "author_imdb_3096",
+          "text": "its great how this movie pulls you along i had honest laughs dont care that its low budget cause the thing works for me to be honest my wife didnt really go for it in the same way but she prefers a different type of film she did admit though that it was very creative and well put together and probably all on a shoe string these characters whos lives are strange and troubled give me something to relate to in my own world just keep going and be who you are dreams are what you make of them in watching this movie a second and third time i realized that there are some hidden moments that passed by me on the first time through what can i say i like my fun with some complexity anyway liked it hope to see more",
+          "gold_label": 1,
+          "before_rule_output": -1,
+          "after_rule_output": 1
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      },
+      {
+        "rule_index": 1,
+        "before": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(movie))\n    LabelNode(id=2, label=-1)\n    PredicateNode(id=3, pred=keyword_predicate-word-(waste,bad,stupid,crap))\n        LabelNode(id=4, label=-1)\n        LabelNode(id=5, label=0)",
+        "after": "rid:1PredicateNode(id=1, pred=keyword_predicate-word-(movie))\n    PredicateNode(id=9, pred=keyword_predicate-word-(child), added=True)\n        PredicateNode(id=18, pred=keyword_predicate-word-(play), added=True)\n            PredicateNode(id=30, pred=keyword_predicate-word-(less), added=True)\n                PredicateNode(id=45, pred=keyword_predicate-word-(especially), added=True)\n                    PredicateNode(id=54, pred=keyword_predicate-word-(worst), added=True)\n                        PredicateNode(id=63, pred=keyword_predicate-word-(fun), added=True)\n                            LabelNode(id=64, label=1, added=True)\n                            PredicateNode(id=69, pred=keyword_predicate-word-(come), added=True)\n                                LabelNode(id=70, label=0, added=True)\n                                PredicateNode(id=75, pred=keyword_predicate-word-(gang), added=True)\n                                    LabelNode(id=76, label=1, added=True)\n                                    LabelNode(id=77, label=-1, added=True)\n                        LabelNode(id=56, label=-1, added=True)\n                    LabelNode(id=47, label=0, added=True)\n                LabelNode(id=32, label=0, added=True)\n            PredicateNode(id=33, pred=keyword_predicate-word-(redeem), added=True)\n                LabelNode(id=34, label=1, added=True)\n                PredicateNode(id=48, pred=keyword_predicate-word-(glory), added=True)\n                    LabelNode(id=49, label=0, added=True)\n                    LabelNode(id=50, label=-1, added=True)\n        LabelNode(id=11, label=-1, added=True)\n    PredicateNode(id=3, pred=keyword_predicate-word-(waste,bad,stupid,crap))\n        PredicateNode(id=6, pred=keyword_predicate-word-(fiction), added=True)\n            PredicateNode(id=15, pred=keyword_predicate-word-(write), added=True)\n                PredicateNode(id=24, pred=keyword_predicate-word-(old), added=True)\n                    PredicateNode(id=39, pred=keyword_predicate-word-(give), added=True)\n                        PredicateNode(id=51, pred=keyword_predicate-word-(kill), added=True)\n                            PredicateNode(id=57, pred=keyword_predicate-word-(going), added=True)\n                                PredicateNode(id=66, pred=keyword_predicate-word-(plan), added=True)\n                                    PredicateNode(id=72, pred=keyword_predicate-word-(tried), added=True)\n                                        PredicateNode(id=78, pred=keyword_predicate-word-(funny), added=True)\n                                            PredicateNode(id=81, pred=keyword_predicate-word-(kind), added=True)\n                                                LabelNode(id=82, label=-1, added=True)\n                                                LabelNode(id=83, label=1, added=True)\n                                            LabelNode(id=80, label=1, added=True)\n                                        LabelNode(id=74, label=0, added=True)\n                                    LabelNode(id=68, label=0, added=True)\n                                LabelNode(id=59, label=1, added=True)\n                            PredicateNode(id=60, pred=keyword_predicate-word-(except), added=True)\n                                LabelNode(id=61, label=1, added=True)\n                                LabelNode(id=62, label=-1, added=True)\n                        LabelNode(id=41, label=1, added=True)\n                    PredicateNode(id=42, pred=keyword_predicate-word-(sequel), added=True)\n                        LabelNode(id=43, label=1, added=True)\n                        LabelNode(id=44, label=0, added=True)\n                PredicateNode(id=27, pred=keyword_predicate-word-(interesting), added=True)\n                    LabelNode(id=28, label=0, added=True)\n                    LabelNode(id=29, label=1, added=True)\n            LabelNode(id=8, label=0, added=True)\n        PredicateNode(id=12, pred=keyword_predicate-word-(killer), added=True)\n            PredicateNode(id=21, pred=keyword_predicate-word-(pleasantly), added=True)\n                PredicateNode(id=36, pred=keyword_predicate-word-(sided), added=True)\n                    LabelNode(id=37, label=0, added=True)\n                    LabelNode(id=38, label=1, added=True)\n                LabelNode(id=23, label=1, added=True)\n            LabelNode(id=14, label=1, added=True)",
+        "actual_nodes_before": 5,
+        "actual_nodes_after": 57,
+        "query_rows_changed": 83,
+        "before_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(movie)",
+              "matched": true,
+              "branch": "right"
+            },
+            {
+              "predicate": "keyword_predicate-word-(waste,bad,stupid,crap)",
+              "matched": false,
+              "branch": "left"
+            }
+          ],
+          "output": -1
+        },
+        "after_path": {
+          "steps": [
+            {
+              "predicate": "keyword_predicate-word-(movie)",
+              "matched": true,
+              "branch": "right"
+            },
+            {
+              "predicate": "keyword_predicate-word-(waste,bad,stupid,crap)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(fiction)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(write)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(old)",
+              "matched": false,
+              "branch": "left"
+            },
+            {
+              "predicate": "keyword_predicate-word-(give)",
+              "matched": true,
+              "branch": "right"
+            }
+          ],
+          "output": 1
+        },
+        "queried_example": {
+          "id": "author_imdb_3096",
+          "text": "its great how this movie pulls you along i had honest laughs dont care that its low budget cause the thing works for me to be honest my wife didnt really go for it in the same way but she prefers a different type of film she did admit though that it was very creative and well put together and probably all on a shoe string these characters whos lives are strange and troubled give me something to relate to in my own world just keep going and be who you are dreams are what you make of them in watching this movie a second and third time i realized that there are some hidden moments that passed by me on the first time through what can i say i like my fun with some complexity anyway liked it hope to see more",
+          "gold_label": 1,
+          "before_rule_output": -1,
+          "after_rule_output": 1
+        },
+        "selection": "First changed rule and first changed paid row in recorded order"
+      }
+    ],
+    "worker": {
+      "status": "completed",
+      "startup_limit_seconds": 60,
+      "repair_limit_seconds": 600,
+      "command": [
+        "E:\\data mining\\RuleCleanerKDD25\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "project.repair_worker",
+        "--payload",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\imdb_budget_v2_random_s123_20261106\\seed_3\\budget_150\\repair_execution\\payload.pkl",
+        "--output",
+        "E:\\data mining\\Data-Mining-Course-Project\\outputs\\imdb_budget_v2_random_s123_20261106\\seed_3\\budget_150\\repair_execution\\worker"
+      ],
+      "pid": 194856,
+      "startup_seconds": 3.490644400008023,
+      "returncode": 0,
+      "process_reaped": true,
+      "total_seconds": 229.0663619999541,
+      "stage_wall_seconds": 225.56220549996942
+    },
+    "query_requirements_before": {
+      "all_requirements_met": false,
+      "failing_lf_accuracy_count": 7,
+      "failing_instance_accuracy_count": 150,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.16,
+        0.26,
+        0.02666666666666667,
+        0.12,
+        0.05333333333333334,
+        0.10666666666666667,
+        0.04666666666666667
+      ],
+      "mean_non_abstain_fraction": 0.14285714285714285
+    },
+    "query_requirements_after": {
+      "all_requirements_met": true,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 0,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.7666666666666667,
+        0.8133333333333334,
+        0.8266666666666667,
+        0.9333333333333333,
+        0.8866666666666667,
+        0.9333333333333333,
+        0.84
+      ],
+      "mean_non_abstain_fraction": 0.8752380952380953
+    },
+    "solver": {
+      "valid": true,
+      "proven_optimal": true,
+      "time_limit_seconds": 600,
+      "solver_profile": "author",
+      "added_seed_thread_options": false,
+      "lf_columns": [
+        "lf_1",
+        "lf_2",
+        "lf_3",
+        "lf_4",
+        "lf_5",
+        "lf_6",
+        "lf_7"
+      ],
+      "temporary_files_relative_to_cwd": true,
+      "seconds": 1.2535389000549912,
+      "status_code": 1,
+      "status": "Optimal",
+      "solution_status_code": 1,
+      "solution_status": "Optimal Solution Found",
+      "validation": {
+        "valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "variables_checked": 9450,
+        "constraints_checked": 8557,
+        "tolerance": 1e-05
+      },
+      "objective_flips": 784.0,
+      "total_seconds": 1.4467405000468716,
+      "time_limit_reached": false,
+      "log_tail": "MixedIntegerRounding2 was tried 4 times and created 120 cuts of which 0 were active after adding rounds of cuts (0.004 seconds)\nFlowCover was tried 4 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.007 seconds)\nTwoMirCuts was tried 4 times and created 3645 cuts of which 0 were active after adding rounds of cuts (0.086 seconds)\nZeroHalf was tried 4 times and created 673 cuts of which 0 were active after adding rounds of cuts (0.132 seconds)\n\nResult - Optimal solution found\n\nObjective value:                784.00000000\nEnumerated nodes:               0\nTotal iterations:               1375\nTime (CPU seconds):             1.11\nTime (Wallclock seconds):       1.11\n\nOption for printingOptions changed from normal to all\nTotal time (CPU seconds):       1.17   (Wallclock seconds):       1.16\n"
+    },
+    "requested_output_flips": 784,
+    "query_requirements_solver_target": {
+      "all_requirements_met": true,
+      "failing_lf_accuracy_count": 0,
+      "failing_instance_accuracy_count": 0,
+      "failing_instance_coverage_count": 0,
+      "lf_accuracy_including_abstentions": [
+        0.7666666666666667,
+        0.8133333333333334,
+        0.8266666666666667,
+        0.9333333333333333,
+        0.8866666666666667,
+        0.9333333333333333,
+        0.84
+      ],
+      "mean_non_abstain_fraction": 0.8752380952380953
+    },
+    "manifest": "E:\\data mining\\Data-Mining-Course-Project\\outputs\\imdb_budget_v2_random_s123_20261106\\seed_3\\budget_150\\repair_execution\\manifest.json",
+    "artifact_sha256": {
+      "target.npy": "d99cbec6b0a69a1a9651008b585279d6cbf3ca26a06cfd43ed122a65399e3d64",
+      "before.npy": "17934e065d05a19bd58b02aa74f2ae9b47fd0c59876af5de30d5edc762d6a43a",
+      "queried_feedback.csv": "1f1590e3f64258e748d9e113eab5e6d8b2493ad31ad5d40c82f4fe7ed4df8ee5",
+      "initial_rules.pkl": "6b815d1b5833ed5a77d46edcd8da1a415b5a1ec67a445526ba21487e81615368",
+      "payload.pkl": "b5cfa3d2e6c5b638f9f52f26b55b0b5c2c6a629f2b8258ea2ce764d15500dc08"
+    },
+    "repair_seconds": 229.07004499994218,
+    "tree_seconds": 225.25533970003016,
+    "worker_result": {
+      "status": "repaired",
+      "trace": false,
+      "trace_events": 0,
+      "internal_time_limit": null,
+      "tree_seconds": 225.25533970003016,
+      "per_rule_timing": [
+        {
+          "rule_index": 0,
+          "fix_violations_seconds": 29.058473400073126
+        },
+        {
+          "rule_index": 1,
+          "fix_violations_seconds": 9.807798000052571
+        },
+        {
+          "rule_index": 2,
+          "fix_violations_seconds": 24.376760400016792
+        },
+        {
+          "rule_index": 3,
+          "fix_violations_seconds": 35.25229789991863
+        },
+        {
+          "rule_index": 4,
+          "fix_violations_seconds": 33.896966699976474
+        },
+        {
+          "rule_index": 5,
+          "fix_violations_seconds": 37.501625199918635
+        },
+        {
+          "rule_index": 6,
+          "fix_violations_seconds": 55.3294779000571
+        }
+      ],
+      "target_match_rate": 1.0,
+      "target_mismatch_count": 0,
+      "requested_flip_realization_rate": 1.0,
+      "actual_output_flips": 784,
+      "nodes_after": [
+        65,
+        57,
+        73,
+        53,
+        71,
+        57,
+        63
+      ],
+      "nodes_after_total": 439,
+      "tree_sha256": "bdab9e5c52c3b4b38f21ca29b8baa9e66cf40be4435c7e2fa38f28a614dc4912",
+      "query_outputs_sha256": "585d1fa6135ecfc3a49e4e8903c5a2c36013162079adf2b92a999498034f4bdf"
+    },
+    "effective_tree_sha256": "bdab9e5c52c3b4b38f21ca29b8baa9e66cf40be4435c7e2fa38f28a614dc4912",
+    "total_seconds": 230.7660580999218
+  },
+  "before_rule_stats": {
+    "n_rows": 39998,
+    "n_rules": 7,
+    "coverage": 0.5333516675833792,
+    "conflict_rate": 0.05010250512525626,
+    "conflict_rate_on_covered": 0.09393896779637181,
+    "mean_firing_rules": 0.8165658282914146
+  },
+  "after_rule_stats": {
+    "n_rows": 39998,
+    "n_rules": 7,
+    "coverage": 1.0,
+    "conflict_rate": 0.8902195109755487,
+    "conflict_rate_on_covered": 0.8902195109755487,
+    "mean_firing_rules": 6.1889844492224615
+  },
+  "lf_output_change_rate": 0.774535155329195,
+  "weak_label_change_rate": 0.567828391419571,
+  "label_model_status": "fitted",
+  "label_model_seconds": 0.15178569999989122
+}

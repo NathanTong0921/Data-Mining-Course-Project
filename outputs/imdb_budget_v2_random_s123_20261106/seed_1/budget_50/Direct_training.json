@@ -1,0 +1,101 @@
+{
+  "n_gold": 50,
+  "n_weak": 0,
+  "weight_gold": 1.0,
+  "weight_weak": 0.0,
+  "source_class_counts_and_weights": {
+    "gold": {
+      "class_0": 27,
+      "class_1": 23,
+      "present_classes": 2,
+      "weight_total": 1.0,
+      "class_0_weight": 0.4999999999999999,
+      "class_1_weight": 0.4999999999999999
+    },
+    "weak": {
+      "class_0": 0,
+      "class_1": 0,
+      "present_classes": 0,
+      "weight_total": 0.0,
+      "class_0_weight": 0.0,
+      "class_1_weight": 0.0
+    }
+  },
+  "classifier_status": "fitted",
+  "classifier_iterations": 4,
+  "coefficient_l2_norm": 4.786734284641522,
+  "intercept": [
+    -0.005759091953718262
+  ],
+  "C": 100.0,
+  "class_balanced_within_source": true,
+  "total_training_weight": 1.0,
+  "convergence_warnings": [],
+  "train_prediction_positive_rate": 0.24941247062353117,
+  "train_prediction_abstain_rate": 0.0,
+  "queried_gold_training_recall": {
+    "0": {
+      "count": 27,
+      "training_recall": 1.0
+    },
+    "1": {
+      "count": 23,
+      "training_recall": 1.0
+    }
+  },
+  "additional_training_queries": 0,
+  "classifier_seconds": 0.0170961000258103,
+  "paid_ids": [
+    "author_imdb_1395",
+    "author_imdb_12031",
+    "author_imdb_13472",
+    "author_imdb_21681",
+    "author_imdb_45898",
+    "author_imdb_44301",
+    "author_imdb_22819",
+    "author_imdb_11114",
+    "author_imdb_42768",
+    "author_imdb_10915",
+    "author_imdb_21412",
+    "author_imdb_32598",
+    "author_imdb_26629",
+    "author_imdb_43928",
+    "author_imdb_38087",
+    "author_imdb_19587",
+    "author_imdb_46852",
+    "author_imdb_10499",
+    "author_imdb_40280",
+    "author_imdb_8943",
+    "author_imdb_49332",
+    "author_imdb_28326",
+    "author_imdb_17984",
+    "author_imdb_25137",
+    "author_imdb_4333",
+    "author_imdb_20551",
+    "author_imdb_8293",
+    "author_imdb_42291",
+    "author_imdb_48894",
+    "author_imdb_21240",
+    "author_imdb_37402",
+    "author_imdb_44038",
+    "author_imdb_24555",
+    "author_imdb_43187",
+    "author_imdb_18435",
+    "author_imdb_15193",
+    "author_imdb_38006",
+    "author_imdb_31975",
+    "author_imdb_35649",
+    "author_imdb_14046",
+    "author_imdb_22959",
+    "author_imdb_28384",
+    "author_imdb_28753",
+    "author_imdb_3020",
+    "author_imdb_4479",
+    "author_imdb_31459",
+    "author_imdb_32987",
+    "author_imdb_31257",
+    "author_imdb_48920",
+    "author_imdb_44570"
+  ],
+  "C_selection_status": "selected"
+}

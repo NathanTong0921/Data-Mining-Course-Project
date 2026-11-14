@@ -1,0 +1,505 @@
+{
+  "query_count": 100,
+  "entries": [
+    {
+      "id": "author_agnews_53561",
+      "position": 16212,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_45065",
+      "position": 13696,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_59282",
+      "position": 41244,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_4613",
+      "position": 19793,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_48680",
+      "position": 36838,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_13660",
+      "position": 3978,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_54491",
+      "position": 39245,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_53645",
+      "position": 16230,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_48312",
+      "position": 36692,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_24745",
+      "position": 27438,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_53738",
+      "position": 16258,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_29366",
+      "position": 29219,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_24830",
+      "position": 27477,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_46896",
+      "position": 36154,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_4480",
+      "position": 19740,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_50346",
+      "position": 47021,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_12920",
+      "position": 43428,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_45751",
+      "position": 35711,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_4827",
+      "position": 1363,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_56119",
+      "position": 16924,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_19340",
+      "position": 25300,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_35430",
+      "position": 10651,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_36747",
+      "position": 11091,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_26942",
+      "position": 28289,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_29051",
+      "position": 45029,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_30603",
+      "position": 29642,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_2169",
+      "position": 18767,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_33890",
+      "position": 10147,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_35839",
+      "position": 10793,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_3664",
+      "position": 989,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_25189",
+      "position": 7537,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_34355",
+      "position": 10285,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_25200",
+      "position": 7543,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_10094",
+      "position": 42959,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_12272",
+      "position": 3527,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_49748",
+      "position": 37322,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_44737",
+      "position": 35342,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_5343",
+      "position": 20034,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_49859",
+      "position": 15166,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_46258",
+      "position": 14089,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_58819",
+      "position": 41029,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_40496",
+      "position": 12286,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_40030",
+      "position": 12155,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_43221",
+      "position": 34782,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_31936",
+      "position": 9505,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_7398",
+      "position": 20833,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_31428",
+      "position": 9349,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_27333",
+      "position": 8175,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_53176",
+      "position": 38732,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_39407",
+      "position": 33257,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_30440",
+      "position": 29588,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_25149",
+      "position": 44579,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_37966",
+      "position": 32661,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_26355",
+      "position": 28068,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_59402",
+      "position": 41295,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_49974",
+      "position": 46937,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_50819",
+      "position": 37739,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_18481",
+      "position": 24984,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_32178",
+      "position": 30282,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_36761",
+      "position": 45723,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_59878",
+      "position": 17980,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_19459",
+      "position": 25350,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_53507",
+      "position": 16201,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_38615",
+      "position": 32925,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_30571",
+      "position": 9087,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_35479",
+      "position": 45645,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_2588",
+      "position": 18919,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_45573",
+      "position": 46527,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_48367",
+      "position": 14737,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_4602",
+      "position": 19789,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_2603",
+      "position": 18927,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_57673",
+      "position": 47791,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_44064",
+      "position": 35108,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_46758",
+      "position": 14246,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_39681",
+      "position": 33385,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_9442",
+      "position": 21525,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_53810",
+      "position": 38977,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_2628",
+      "position": 652,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_12536",
+      "position": 22647,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_10175",
+      "position": 21820,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_32721",
+      "position": 30511,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_10195",
+      "position": 42996,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_54280",
+      "position": 16400,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_29164",
+      "position": 45072,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_53173",
+      "position": 38731,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_34795",
+      "position": 10443,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_31465",
+      "position": 9368,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_43168",
+      "position": 34748,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_19873",
+      "position": 5938,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_25702",
+      "position": 27814,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_59915",
+      "position": 41505,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_24121",
+      "position": 7196,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_26297",
+      "position": 28050,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_44209",
+      "position": 32436,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_24946",
+      "position": 7469,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_10804",
+      "position": 43111,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_26605",
+      "position": 44759,
+      "label": 0
+    },
+    {
+      "id": "author_agnews_39784",
+      "position": 33427,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_44999",
+      "position": 35440,
+      "label": 1
+    },
+    {
+      "id": "author_agnews_50268",
+      "position": 37520,
+      "label": 1
+    }
+  ]
+}
