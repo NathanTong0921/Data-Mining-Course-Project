@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "models": 140,
+  "same_run_a2_endpoint_checks": 60,
+  "paired_cells_by_mass": 60,
+  "convergence_warnings": 0,
+  "queries_added_by_sweep": 0,
+  "all_predictions_saved_before_scoring": true,
+  "endpoint_reference": "outputs/followup_a2"
+}

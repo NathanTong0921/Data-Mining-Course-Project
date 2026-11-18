@@ -1,0 +1,223 @@
+[
+  {
+    "dataset": "agnews",
+    "split_seed": 20261012,
+    "seed": 1,
+    "budget": 100,
+    "sample_id": "author_agnews_10018",
+    "excerpt": "virgin in talks with chinese telecom firm. british conglomerate virgin group ltd. announced tuesday that it is in talks with a mainland",
+    "label_names": [
+      "Sci/Tech",
+      "Business"
+    ],
+    "abstain_code": -1,
+    "direction": "wrong_to_right",
+    "benchmark_label": 1,
+    "old_weak": 0,
+    "repaired_weak": 1,
+    "rule_index_zero_based": 1,
+    "old_rule_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(oil)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": -1
+    },
+    "repaired_rule_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(oil)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(day)",
+          "matched": true,
+          "branch": "right"
+        },
+        {
+          "predicate": "keyword_predicate-word-(lower)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(security)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(computer)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(days)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(use)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(capacity)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": 1
+    },
+    "original_rule_votes": [
+      0,
+      -1,
+      -1,
+      -1,
+      0,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "repaired_rule_votes": [
+      0,
+      1,
+      1,
+      -1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "dataset": "imdb",
+    "split_seed": 20261012,
+    "seed": 1,
+    "budget": 100,
+    "sample_id": "author_imdb_10004",
+    "excerpt": "when i learned of sir alec guinness death this was the first of his many films i thought of re seeing what",
+    "label_names": [
+      "Negative",
+      "Positive"
+    ],
+    "abstain_code": -1,
+    "direction": "right_to_wrong",
+    "benchmark_label": 1,
+    "old_weak": 1,
+    "repaired_weak": 0,
+    "rule_index_zero_based": 0,
+    "old_rule_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(waste,worst)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": -1
+    },
+    "repaired_rule_path": {
+      "steps": [
+        {
+          "predicate": "keyword_predicate-word-(waste,worst)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(getting)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(saying)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(basic)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(hardly)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(era)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(well)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(dan)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(sit)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(story)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(since)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(kick)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(kept)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(know)",
+          "matched": false,
+          "branch": "left"
+        },
+        {
+          "predicate": "keyword_predicate-word-(love)",
+          "matched": false,
+          "branch": "left"
+        }
+      ],
+      "output": 0
+    },
+    "original_rule_votes": [
+      -1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      -1
+    ],
+    "repaired_rule_votes": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+]
