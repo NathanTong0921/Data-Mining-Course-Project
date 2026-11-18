@@ -14,6 +14,7 @@
 | A2 三项核心实验 | SMS／AG News／IMDb；各两个分组划分、五种子、20／50／100／150 预算；120 个配对条件 |
 | A2 后续机制消融 | AG News／IMDb；100 条人工标签、两划分、五种子、两种文本表示。[本机实验与重跑命令](reports/downstream_repair_ablation_20261116/README.md) |
 | 修复标签质量与权重 | AG News／IMDb 的标签纠错与引错、下游权重实验，以及 SMS／AG News 的主动选样日志分析。[结果、图表与复现步骤](reports/repair_followup/README.md) |
+| 规则投票与聚合器交叉实验 | AG News／IMDb 在相同 100 条标签下交叉组合原投票、修复投票与两种 Snorkel 拟合，并用多数票作对照。[六组结果与复现步骤](reports/vote_cross/README.md) |
 | A3 C 敏感性 | 三任务 MiniLM＋IMDb TF-IDF；原划分、三种子、50／150 预算、三个 C；228 次拟合 |
 | A4 效率和成本 | 已测预算范围的归一化曲线面积；另做同机串行、seed 1、50／150 预算的分项成本测量 |
 
