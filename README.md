@@ -4,7 +4,7 @@ AIAA 3111 Data Mining · Group 22
 
 We compare three ways to train a text classifier using the same human labels: train on those labels alone, add weak labels from the original rules, or repair the rules and then add their weak labels. The experiments use SMS spam detection, AG News topic classification and IMDb sentiment classification.
 
-Submit `Group_22_Project.zip` with the final `Report.pdf`, this README, the code and the supporting project files. The full datasets can be downloaded as described below. Submit the poster separately. Include a separate Disclosures section in `Report.pdf` covering external collaborators and actual AIGC use.
+The full datasets can be downloaded as described below. Submit the poster separately.
 
 ## 1. Install dependencies
 
