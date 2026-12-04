@@ -13,6 +13,7 @@ Run all commands from the directory containing this README. Use Git and Python 3
 **Windows PowerShell**
 
 ```powershell
+$env: PYTHONUTF8 = '1'
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 New-Item -ItemType Directory -Force .test_artifacts | Out-Null
