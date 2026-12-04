@@ -383,19 +383,13 @@
       "current_sha256": "1821c486d74e762d1eca2b9ebbbdf8e4c2836cf324e028233dfbb3b85ef79728",
       "review_scope": "Experiment path and display-text migration; training labels, model settings and metrics are unchanged."
     },
-    "project/restore_followup_reference.py": {
-      "historical_sha256": [
-        "beddd8c847c1924b571ff287b96a38a2b4a0981777c1923d650e9756ccddde32"
-      ],
-      "current_sha256": "ed1c35e683e9f2a14b709a369eedda02aec50699e6fff1d476ad655d426f220e",
-      "review_scope": "Experiment path and display-text migration; training labels, model settings and metrics are unchanged."
-    },
     "project/restore_replay_inputs.py": {
       "historical_sha256": [
-        "71423965182d14db09fc4fda49e53caf18ce41bca72317ab2b0d7091fb80e1d5"
+        "71423965182d14db09fc4fda49e53caf18ce41bca72317ab2b0d7091fb80e1d5",
+        "e7576b01f5fdaac223a7886448f9ab5585e332fa976795c0a550faab8ab9fdc7"
       ],
-      "current_sha256": "e7576b01f5fdaac223a7886448f9ab5585e332fa976795c0a550faab8ab9fdc7",
-      "review_scope": "Experiment path and display-text migration; training labels, model settings and metrics are unchanged."
+      "current_sha256": "ed9da0d7b4e02c0df3444546ff6609b2f185048f29202e03a40cd855ac05972c",
+      "review_scope": "Restoration helper dependency cleanup; standalone follow-up fetching removed, offline archive format retained, and optional bundle creation fetches the fixed reference commit. Training and metric calculations are unchanged."
     },
     "project/retry_sampling_infrastructure.py": {
       "historical_sha256": [

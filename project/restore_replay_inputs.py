@@ -8,7 +8,6 @@ import subprocess
 import tempfile
 import zipfile
 
-from project import restore_followup_reference as followup
 from project.portable_paths import current_artifact_parts
 
 
@@ -19,6 +18,26 @@ COMMIT = "41c86b4b2628e102733e21b10cb981e70f61c395"
 MANIFEST_SHA256 = "d90225a3108861c98152abd2946a5cc84fe7916a560011c913dfec8fad150053"
 MANIFEST_SIZE = 166954
 
+# Preserve compatibility with previously built offline bundles.
+FOLLOWUP_COMMIT = "8f4aedc11ab7641b6009211ca2ce728de80665fe"
+FOLLOWUP_ARCHIVED_REPORT = Path("reports/downstream_repair_ablation_20261116")
+FOLLOWUP_SHA256 = {
+    "model_scores.csv": "ad01f8929cd5cd54be808abc2b32fc016a1271602ece8443320e8ee60858a4d0",
+    "training_transitions.csv": "15abe3544ef8e5b69f5c1bad338d95b6c4170fea0181081f449c8e598c1ed59f",
+    "verification.json": "fa8f96ac8778219a1c09da865756b35962aa080f1a9a5df54b76e107e6c4d528",
+}
+
+
+def already_matches(path, digest):
+    if path.resolve() != path:
+        raise ValueError(f"Unexpected link in reference path: {path}")
+    if not path.exists():
+        return False
+    with path.open("rb") as handle:
+        if hashlib.file_digest(handle, "sha256").hexdigest() != digest:
+            raise ValueError(f"Existing reference differs: {path}. Use a fresh directory or move it aside first.")
+    return True
+
 
 def expected_members(manifest, include_followup):
     if hashlib.sha256(manifest).hexdigest() != MANIFEST_SHA256:
@@ -28,8 +47,8 @@ def expected_members(manifest, include_followup):
         digest, name = line.split("  ", 1)
         members[name] = digest
     if include_followup:
-        members.update({(followup.ARCHIVED_REPORT / name).as_posix(): digest
-                        for name, digest in followup.SHA256.items()})
+        members.update({(FOLLOWUP_ARCHIVED_REPORT / name).as_posix(): digest
+                        for name, digest in FOLLOWUP_SHA256.items()})
     return members
 
 
@@ -55,7 +74,7 @@ def local_target(root, archived_name):
 def restore_members(package, members, root):
     root = root.resolve()
     missing = {name: digest for name, digest in members.items()
-               if not followup.already_matches(local_target(root, name), digest)}
+               if not already_matches(local_target(root, name), digest)}
     for name, digest in missing.items():
         target = local_target(root, name)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -69,7 +88,7 @@ def restore_members(package, members, root):
             try:
                 publish(staged, target)
             except FileExistsError:
-                if not followup.already_matches(target, digest):
+                if not already_matches(target, digest):
                     raise
     return len(missing)
 
@@ -98,7 +117,7 @@ def build_bundle(target):
     if target.exists():
         raise FileExistsError(f"Use a new bundle filename: {target}")
     ensure_commit(COMMIT, f"refs/tags/{TAG}")
-    ensure_commit(followup.COMMIT, followup.BRANCH)
+    ensure_commit(FOLLOWUP_COMMIT, FOLLOWUP_COMMIT)
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         staged = Path(tmp) / "replay.zip"
@@ -106,10 +125,10 @@ def build_bundle(target):
         with zipfile.ZipFile(staged, "a") as package:
             members = expected_members(package.read("SHA256SUMS"), include_followup=True)
             stamp = package.getinfo("SHA256SUMS").date_time
-            for name in followup.SHA256:
-                key = (followup.ARCHIVED_REPORT / name).as_posix()
+            for name in FOLLOWUP_SHA256:
+                key = (FOLLOWUP_ARCHIVED_REPORT / name).as_posix()
                 info = zipfile.ZipInfo(key, date_time=stamp)
-                package.writestr(info, blob(followup.COMMIT, key), compress_type=zipfile.ZIP_DEFLATED)
+                package.writestr(info, blob(FOLLOWUP_COMMIT, key), compress_type=zipfile.ZIP_DEFLATED)
             for name, digest in members.items():
                 with package.open(name) as content:
                     if hashlib.file_digest(content, "sha256").hexdigest() != digest:
@@ -120,7 +139,7 @@ def build_bundle(target):
 def restore_from_git():
     ensure_commit(COMMIT, f"refs/tags/{TAG}")
     members = expected_members(blob(COMMIT, "SHA256SUMS"), include_followup=False)
-    if all(followup.already_matches(local_target(ROOT, name), digest) for name, digest in members.items()):
+    if all(already_matches(local_target(ROOT, name), digest) for name, digest in members.items()):
         return 0, len(members)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "inputs.zip"

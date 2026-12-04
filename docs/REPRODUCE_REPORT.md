@@ -14,25 +14,30 @@ Run these commands from the repository root after following the [installation an
 
 ## Restore inputs for historical runs
 
-**Course ZIP.** Leave `RuleCleaner_replay_inputs.zip` next to the README and run the command below. It verifies and restores the 1,111 historical A2/A3 inputs and the three follow-up reference files. Allow about 1 GiB for restoration plus additional disk space for new runs.
+The main study uses 1,111 archived weak-label, query and MiniLM input files from the [public A2/A3 archive](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/a2-a3-replay-inputs-v1). Allow about 1 GiB for restoration plus additional disk space for new runs.
 
-```sh
-python -m project.restore_replay_inputs --bundle RuleCleaner_replay_inputs.zip
-```
-
-**Source-only checkout.** The restore commands below fetch the [A2/A3 archive](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/a2-a3-replay-inputs-v1) and the [follow-up reference commit](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/8f4aedc11ab7641b6009211ca2ce728de80665fe). Use an account with read access to the course repository. To prepare a portable archive for another machine, run `python -m project.restore_replay_inputs --build-bundle RuleCleaner_replay_inputs.zip` in that checkout.
-
-If you received source files without either the bundled archive or Git metadata and have repository access, initialize the remote before fetching. A clone already has this remote.
+In a fresh copy of the submission, run these two commands once from `code/` to connect it to the public repository. An existing Git clone with this `origin` can skip them. No GitHub account is required.
 
 ```sh
 git init
 git remote add origin https://github.com/NathanTong0921/Data-Mining-Course-Project.git
 ```
 
+Restore the historical inputs:
+
 ```sh
 python -m project.restore_replay_inputs
-python -m project.restore_followup_reference
 ```
+
+The follow-up comparisons also use three reference files from the [fixed reference commit](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/8f4aedc11ab7641b6009211ca2ce728de80665fe). Create `reports/downstream_repair_ablation/` inside `code/`, then download and save each file at the path below.
+
+| Download | Save as, relative to `code/` |
+|---|---|
+| [model_scores.csv](https://raw.githubusercontent.com/NathanTong0921/Data-Mining-Course-Project/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/downstream_repair_ablation_20261116/model_scores.csv) | `reports/downstream_repair_ablation/model_scores.csv` |
+| [training_transitions.csv](https://raw.githubusercontent.com/NathanTong0921/Data-Mining-Course-Project/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/downstream_repair_ablation_20261116/training_transitions.csv) | `reports/downstream_repair_ablation/training_transitions.csv` |
+| [verification.json](https://raw.githubusercontent.com/NathanTong0921/Data-Mining-Course-Project/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/downstream_repair_ablation_20261116/verification.json) | `reports/downstream_repair_ablation/verification.json` |
+
+If you separately obtained a complete `RuleCleaner_replay_inputs.zip`, `python -m project.restore_replay_inputs --bundle RuleCleaner_replay_inputs.zip` restores both the historical inputs and these reference files offline.
 
 ## Main paired study
 
@@ -82,7 +87,7 @@ python -m project.summarize_vote_cross --report outputs/review/vote_tables
 python -m project.verify_vote_cross --source outputs/review/followup_a2 --input outputs/review/votes --report outputs/review/vote_tables
 ```
 
-**Recreate the reported vote-swap means.** From a Git checkout, download the [original 120 per-condition scores](https://github.com/NathanTong0921/Data-Mining-Course-Project/blob/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/vote_cross/scores.csv) using GitHub's **Download raw file** option and save the CSV as `reports/vote_cross/scores.csv` (create the directory if needed). The course code package includes this file. To regenerate the arm means and contrasts in Figs. 3 and S8, run:
+**Recreate the reported vote-swap means.** Download the [original 120 per-condition scores](https://raw.githubusercontent.com/NathanTong0921/Data-Mining-Course-Project/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/vote_cross/scores.csv). Create `reports/vote_cross/` inside `code/` and save the download as `reports/vote_cross/scores.csv`. To regenerate the arm means and contrasts in Figs. 3 and S8, run:
 
 ```sh
 python -m project.summarize_vote_cross --scores reports/vote_cross/scores.csv --report outputs/review/published_votes

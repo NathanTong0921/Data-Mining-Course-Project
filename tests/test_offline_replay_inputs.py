@@ -16,15 +16,15 @@ class OfflineInputsTests(unittest.TestCase):
         self.root.mkdir()
         self.bundle = self.root.parent / "inputs.zip"
         self.cached = "outputs/imdb_vectors_20261106/example.bin"
-        self.reference = (replay.followup.ARCHIVED_REPORT / "model_scores.csv").as_posix()
+        self.reference = (replay.FOLLOWUP_ARCHIVED_REPORT / "model_scores.csv").as_posix()
         self.cached_path = self.root / "outputs/imdb_vectors/example.bin"
-        self.reference_path = self.root / replay.followup.REPORT / "model_scores.csv"
+        self.reference_path = self.root / "reports/downstream_repair_ablation/model_scores.csv"
         digest = lambda data: hashlib.sha256(data).hexdigest()
         self.manifest = f"{digest(b'cached')}  {self.cached}\n".encode("ascii")
         patches = [
             patch.object(replay, "MANIFEST_SIZE", len(self.manifest)),
             patch.object(replay, "MANIFEST_SHA256", digest(self.manifest)),
-            patch.object(replay.followup, "SHA256", {"model_scores.csv": digest(b"reference")}),
+            patch.object(replay, "FOLLOWUP_SHA256", {"model_scores.csv": digest(b"reference")}),
         ]
         for change in patches:
             change.start()
