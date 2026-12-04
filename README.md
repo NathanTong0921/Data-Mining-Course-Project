@@ -28,7 +28,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ~~~
 
-Then install the experiment dependencies, including the authors’ Snorkel fork.
+Then install the experiment dependencies, including the Snorkel fork used in the RuleCleaner experiments.
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -38,7 +38,7 @@ Windows and Linux use the CBC supplied with PuLP by default. Set the environment
 
 ## Prepare the full data
 
-The commands download the authors’ CSVs from [Zenodo](https://zenodo.org/records/15589178). Run the SMS command first to install the NLTK word lists shared by all three tasks. To run just the SMS example, only the first command is needed.
+The commands download the CSV files from the [RuleCleaner Zenodo release](https://zenodo.org/records/15589178). Run the SMS command first to install the NLTK word lists shared by all three tasks. To run just the SMS example, only the first command is needed.
 
 ~~~sh
 python -m project.prepare_data --dataset sms
