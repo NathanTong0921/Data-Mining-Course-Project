@@ -6,7 +6,7 @@ GitHub repository: https://github.com/NathanTong0921/Data-Mining-Course-Project
 
 We compare three ways to train a text classifier using the same human labels: train on those labels alone, add weak labels from the original rules, or repair the rules and then add their weak labels. The experiments use SMS spam detection, AG News topic classification and IMDb sentiment classification.
 
-The full datasets can be downloaded as described below. Submit the poster separately.
+The full datasets can be downloaded as described below.
 
 ## 1. Install dependencies
 
