@@ -148,7 +148,7 @@ def main(argv=None):
         '- [All repair outcomes, including timeouts and partial repair](repair_outcomes.csv)',
         '- [Repair status counts by split](repair_status_counts.csv)',
         '- [Independent verification](independent_verification.json)',
-        '- [Implementation, replay rules and commands](README.md)','']
+        '- To see the replay options, run `python -m project.run_report_grid main --help` from the repository root.','']
     failures=outcome_frame[outcome_frame.status=='fallback_original']
     if len(failures):
         lines += ['## Retained repair failures','',

@@ -199,10 +199,10 @@ class CompareBudgetV2Tests(unittest.TestCase):
             self.assertTrue((output / f"{stem}.png").read_bytes().startswith(b"\x89PNG"))
             self.assertTrue((output / f"{stem}.pdf").read_bytes().startswith(b"%PDF"))
         text = (output / "SUMMARY.md").read_text(encoding="utf-8")
-        self.assertIn("不是置信区间", text)
+        self.assertIn("not a confidence interval", text)
         self.assertIn("Business", text)
-        self.assertIn("垃圾短信", text)
-        self.assertIn("没有跨数据集平均 F1", text)
+        self.assertIn("spam", text)
+        self.assertIn("no cross-dataset mean F1", text)
         with self.assertRaises(FileExistsError):
             comparison.compare(self.sms, self.agnews, output, BUDGETS, SEEDS)
         empty = self.directory / "existing_empty"

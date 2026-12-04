@@ -32,25 +32,26 @@ def complete_grid(rows):
 
 
 def report_text(summary, diagnoses, warning_count):
-    labels = {'random': '随机', 'disagreement_diversity': '分歧＋多样性',
-              'direct_uncertainty': '不确定性', 'predicted_stratified': '原预测类别分层',
-              'oracle_true_stratified': 'Oracle 真实类别分层', 'oracle_paper_feedback': 'Oracle 原预测正误各半'}
-    lines = ['# IMDb 采样实验补齐', '',
-             '完成原分组划分（20261012）上六种策略、5 个查询种子、20／50／100／150 条反馈的比较。'
-             '四个正式策略共 80 个条件；两个 Oracle 对照共 40 个条件；每个条件保存四条路线预测，共 480 条模型记录。', '',
-             '新增主动选样 40 个条件、新增分层与 Oracle 60 个条件；随机 20 个条件复用已核验 A2 原划分结果，'
-             '不算新独立重复。原规则 Snorkel 和零查询 Weak LR 两条参考单独保留。', '',
-             '正式策略从同一批随机 20 条标签开始，每批 10 条。每个策略内部 Direct、Weak+Gold、Repair+Gold '
-             '及修复后 Snorkel 使用同一批反馈；三条 LR 路线使用同一个仅由已查询标签选出的 C。'
-             '所有 LR 均使用词级 1–2 gram TF-IDF。', '',
-             'Oracle 先检查全部训练真实标签或全部原规则已覆盖文本的真实标签。横轴是选出的反馈数，'
-             '实际检查标签数另列，不能放进等查询预算排名，也不是性能上界。原预测正误各半不是“随机25条后补25条错误”。', '',
-             '## 150 条反馈：五个种子均值', '',
-             '每种策略内部共享标签，不同策略选择的标签可以不同，因此 Direct 的 F1 可以不同。'
-             '以下 F1 均指完整固定测试集的宏平均 F1，Snorkel 弃权也计入漏判。', '']
-    for regime, heading in [('budget_matched', '正式等预算比较'), ('oracle_diagnostic', 'Oracle 单独对照')]:
+    labels = {'random': 'Random', 'disagreement_diversity': 'Disagreement + diversity',
+              'direct_uncertainty': 'Uncertainty', 'predicted_stratified': 'Predicted-class stratification',
+              'oracle_true_stratified': 'Oracle: true class', 'oracle_paper_feedback': 'Oracle: original prediction correct/incorrect'}
+    lines = ['# IMDb query strategy comparison', '',
+             'The first grouped split covers six strategies, five seeds and budgets of 20, 50, 100 and 150 labels. '
+             'The four budget-matched strategies cover 80 conditions and the two oracle comparisons cover 40. '
+             'Each condition saves four prediction sets, giving 480 model records.', '',
+             'This extension adds 40 active and 60 stratified/oracle conditions and reuses 20 verified A2 random conditions. '
+             'Original Snorkel and zero-query Weak LR are reported separately.', '',
+             'The four budget-matched policies start with the same 20 random labels and add batches of ten. Within each policy, '
+             'Direct, Weak+Gold, Repair+Gold and repaired Snorkel share the feedback. All three logistic regressions use word '
+             'unigram and bigram TF-IDF and share C selected on queried labels.', '',
+             'Oracles inspect the true labels of all training texts or all texts that the original rules cover. Feedback counts '
+             'only the selected texts. The table also lists how many labels were inspected. Oracle scores are reported separately.', '',
+             '## 150 selected labels, mean across five seeds', '',
+             'Strategies can select different examples, so their Direct scores can differ. F1 is macro-F1 on the full test set. '
+             'An abstention counts as a miss for the true class.', '']
+    for regime, heading in [('budget_matched', 'Budget-matched comparisons'), ('oracle_diagnostic', 'Oracle comparisons')]:
         lines += ['### ' + heading, '',
-                  '| 选样 | 实际检查标签数 | 修复后 Snorkel | Direct LR | Weak+Gold | Repair+Gold | R−W |',
+                  '| Query strategy | Labels inspected | Repaired Snorkel | Direct LR | Weak+Gold | Repair+Gold | R−W |',
                   '|---|---:|---:|---:|---:|---:|---:|']
         for _, row in summary.loc[(summary.budget == 150) & (summary.comparison_regime == regime)].iterrows():
             lines.append(f"| {labels[row.policy]} | {int(row.truth_inspected_count)} | {row.snorkel_repaired_mean:.4f} | "
@@ -58,18 +59,18 @@ def report_text(summary, diagnoses, warning_count):
                          f"{row.repair_gold_minus_weak_gold_mean:+.4f} |")
         lines.append('')
     counts = diagnoses.status.value_counts().to_dict()
-    lines += ['## 运行与审计', '',
-              '所选条件的修复状态：' + '；'.join(f'{key}：{value}' for key, value in sorted(counts.items())) + '。'
-              '超时、部分修复及回退原规则都保留，不按测试效果重跑；暂停留下的未封存 attempt 不算额外种子。', '',
-              f'360 条已付费 LR 路线中，保存记录含收敛警告的模型数为 {warning_count}。'
-              '使用源文件与数据哈希、完成封存、查询顺序和成本、共同冷启动、预测 ID 与四项独立重算指标核验。', '',
-              '- [逐种子模型分数](model_scores.csv)、[逐种子配对差](paired_changes.csv)、[零查询参考](zero_query_references.csv)。',
-              '- [正式五种子均值](main_summary_means.csv)、[Oracle 五种子均值](oracle_summary_means.csv)。',
-              '- [正式均值与样本标准差](main_summary.csv)、[Oracle 均值与样本标准差](oracle_summary.csv)。',
-              '- [修复状态计数](repair_status_counts.csv)、[实际采用的 attempt 诊断](selected_attempt_diagnostics.csv)、'
-              '[分类器警告](classifier_warning_audit.csv)、[核验记录](verification.json)。', '',
-              '这是在已查看过的测试划分上的开发性扩展；五个种子共享测试集，样本标准差不是独立测试集置信区间。'
-              '它说明当前规则、表示与分类器下选样是否改变方法差值，不直接证明规则修改的因果机制或普遍优劣。', '']
+    lines += ['## Execution and verification', '',
+              'Repair outcomes: ' + ', '.join(f'{key}: {value}' for key, value in sorted(counts.items())) + '. '
+              'Scores include timeouts, partial repairs and fallbacks. Incomplete attempts do not count as additional seeds.', '',
+              f'Among 360 logistic regression fits using queried labels, {warning_count} recorded convergence warnings. '
+              'Checks cover source and data hashes, completion records, query order and cost, shared starting labels, prediction IDs and recomputed metrics.', '',
+              '- [Model scores per seed](model_scores.csv), [paired differences](paired_changes.csv), [zero-query references](zero_query_references.csv).',
+              '- [Budget-matched means](main_summary_means.csv), [oracle means](oracle_summary_means.csv).',
+              '- [Budget-matched means and SDs](main_summary.csv), [oracle means and SDs](oracle_summary.csv).',
+              '- [Repair outcomes](repair_status_counts.csv), [selected attempts](selected_attempt_diagnostics.csv), '
+              '[classifier warnings](classifier_warning_audit.csv), [verification](verification.json).', '',
+              'All five seeds share a previously inspected test set. Sample SD describes variation under these policies, '
+              'rules, representations and classifiers.', '']
     return '\n'.join(lines)
 
 
@@ -290,9 +291,9 @@ def summarize(random, active, revision, output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--random', default='outputs/robustness_extension_20261110/imdb_20261012')
-    parser.add_argument('--active', default='outputs/imdb_completion_20261110/active')
-    parser.add_argument('--revision', default='outputs/imdb_completion_20261110/sampling')
+    parser.add_argument('--random', default='outputs/robustness_extension/imdb_20261012')
+    parser.add_argument('--active', default='outputs/imdb_completion/active')
+    parser.add_argument('--revision', default='outputs/imdb_completion/sampling')
     parser.add_argument('--output', required=True)
     args = parser.parse_args(argv)
     return summarize(args.random, args.active, args.revision, args.output)

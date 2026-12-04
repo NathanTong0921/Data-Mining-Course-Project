@@ -22,7 +22,7 @@ from project.verify_robustness_extension import metrics
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "reports/robustness_extension_20261110"
+REPORT = ROOT / "reports/robustness_extension"
 PAIR_KEYS = ("dataset", "split_seed", "seed", "budget", "policy")
 
 

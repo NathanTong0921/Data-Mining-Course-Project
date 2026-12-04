@@ -180,21 +180,20 @@ def paired_tables(indexed):
 
 
 def report(indexed, summaries):
-    lines = ["# 换用预训练文本表示后，修复规则还值得吗？", "",
-             "此前的分类器用词和词组的 TF-IDF 表示文本。这次让所有方法共用一个冻结的 MiniLM 英文句子编码器，"
-             "再用同样的逻辑回归训练分类器。对每种方法，更换文本表示时保持人工标签、规则输出、样本权重和正则化参数 C 相同。", "",
-             "**读表**　数值为 macro-F1，越大越好。Direct 只使用人工标签；原规则组（W）和修复组（R）"
-             "都用同一批人工标签训练，另加入原规则或修复后规则产生的弱标签。R−W 衡量修复这一步的额外价值；"
-             "R−Direct 衡量整个修复方案相对只用人工标签训练的差距。", ""]
-    for d, title in zip(DATASETS, ("SMS 垃圾短信识别", "AG News 商业与科技新闻分类")):
+    lines = ["# Repair gains with TF-IDF and pretrained embeddings", "",
+             "TF-IDF represents words and word pairs. Frozen MiniLM supplies sentence embeddings to the same logistic regression model. "
+             "Each method uses the same queried labels, rule outputs, sample weights and C across representations.", "",
+             "Scores are macro-F1. Direct uses the gold labels alone. Original (W) and Repaired (R) add weak labels from their respective rules. "
+             "R−W measures the gain from editing the rules. R−Direct compares the combined weak and gold supervision with gold alone.", ""]
+    for d, title in zip(DATASETS, ("SMS spam detection", "AG News Business versus Technology")):
         rows = [row for row in summaries if row["dataset"] == d]
         before, after = [r for r in rows if r["budget"] == 150]
         zero = [indexed[(d, rep, None, 0, "Weak")]["macro_f1"] for rep in REPRESENTATIONS]
         lines.extend([f"## {title}", "",
-            f"150 个标签时，Direct 从 {before['direct_mean']:.4f} 变为 {after['direct_mean']:.4f}；"
-            f"修复的平均额外价值从 {before['repair_minus_original_mean']:+.4f} 变为 {after['repair_minus_original_mean']:+.4f}。"
-            f"零查询、只用原规则的参考分数分别为 {zero[0]:.4f} 和 {zero[1]:.4f}。", "",
-            "| 人工标签数 | 表示 | Direct | 原规则＋人工 | 修复＋人工 | R−W 均值 ± SD | R−W 正/负/平 | R−Direct 均值 |",
+            f"At 150 labels, Direct scored {before['direct_mean']:.4f} with TF-IDF and {after['direct_mean']:.4f} with MiniLM. "
+            f"Mean repair gains were {before['repair_minus_original_mean']:+.4f} and {after['repair_minus_original_mean']:+.4f}. "
+            f"The zero-query references scored {zero[0]:.4f} and {zero[1]:.4f}, respectively.", "",
+            "| Gold labels | Representation | Direct | Original + gold | Repaired + gold | R−W mean ± SD | R−W positive/negative/tied | R−Direct mean |",
             "|---:|---|---:|---:|---:|---:|:---:|---:|"])
         for row in rows:
             name = "TF-IDF" if row["representation"] == "tfidf" else "MiniLM"
@@ -204,23 +203,22 @@ def report(indexed, summaries):
                          f"{row['repair_minus_original_negative']}/{row['repair_minus_original_tied']} | "
                          f"{row['repair_minus_direct_mean']:+.4f} |")
         if d == "sms":
-            lines.extend(["", f"150 个标签时，Direct 找回真实垃圾短信的平均比例由 "
-                          f"{before['direct_recall_class_1_mean']:.1%} 变为 {after['direct_recall_class_1_mean']:.1%}。"
-                          f"在 MiniLM 下，原规则组为 {after['original_recall_class_1_mean']:.1%}，"
-                          f"修复组为 {after['repair_recall_class_1_mean']:.1%}。"])
+            lines.extend(["", f"At 150 labels, Direct's mean spam recall was "
+                          f"{before['direct_recall_class_1_mean']:.1%} with TF-IDF and {after['direct_recall_class_1_mean']:.1%} with MiniLM. "
+                          f"MiniLM recall was {after['original_recall_class_1_mean']:.1%} with original rules and "
+                          f"{after['repair_recall_class_1_mean']:.1%} with repaired rules."])
         lines.append("")
-    lines.extend(["## 怎样使用这些结果", "",
-        "每行均值来自相同数据划分上的三个查询种子。先对相同预算、相同种子做差，再计算均值与样本标准差（SD）。"
-        "预算逐步包含先前查询，多个预算共用测试集。SD 描述随机抽到不同人工标签时的波动，不能当作泛化置信区间。", "",
-        "两个表示共用原先在已查询标签上选出的 C，以便单独比较表示的改变。"
-        "该实验没有搜索各方法的最优配置。MiniLM 利用了预训练知识，其预训练文本与测试语料是否重叠未知。"
-        "留出集在此前开发中已经看过，适合检验结论在这些设置下是否稳定。"
-        "[本轮 MiniLM 模型卡](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/"
+    lines.extend(["## Interpreting the comparison", "",
+        "Each mean uses three query seeds on the same split. Paired differences are calculated within each budget and seed. "
+        "Sample SD describes variation with query order. Budgets use nested prefixes and share test texts.", "",
+        "Both representations share C selected on the queried labels. MiniLM is pretrained. "
+        "Overlap between pretraining texts and the test corpus is unknown. Test results were inspected during development. "
+        "[MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/"
         "c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md)", "",
-        "全部 148 组预测均按 v2 测试 ID 重算指标，74 组 TF-IDF 预测逐行匹配 v2；"
-        "24 组付费前缀、共同 C 及训练来源计数和权重已核对。本轮新增查询 0 次。", "",
-        "各组合的人工标签数、C、方法得分、配对差及类别 1 的召回率见 [逐种子结果](paired_by_seed.csv)。"
-        "所有差值的均值、样本标准差和正负次数见 [按预算汇总](summary_by_budget.csv)。", ""])
+        "Metrics were recomputed for all 148 prediction sets using v2 test IDs. All 74 TF-IDF prediction sets matched v2 row by row. "
+        "Checks covered 24 paid query prefixes, shared C values, training counts and weights. This comparison required zero additional queries.", "",
+        "[Per-seed results](paired_by_seed.csv) list label counts, C, scores, paired differences and class 1 recall. "
+        "[Budget summaries](summary_by_budget.csv) list means, sample SDs and direction counts.", ""])
     return "\n".join(lines)
 
 

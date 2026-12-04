@@ -182,30 +182,30 @@ def plot_repair_gain(output, summaries):
 
 def report(pairs, summaries, models, info):
     table = {(r["split_seed"], r["dataset"], r["representation"], r["budget"]): r for r in summaries}
-    lines = ["# 换一批训练和测试样本，修复规则的收益还能重复吗？", "",
-             "对 SMS 和二分类 AG News 分别更换按完整清洗文本分组的划分，重新抽取训练标签、选择正则化参数、运行修复并训练分类器。"
-             "两种文本表示分别为 TF-IDF 和冻结的 MiniLM。各方法在同一划分与预算内使用相同人工标签。", "",
-             "D 只用人工标签训练，W 加入原规则给出的弱标签，R 加入修复规则给出的弱标签。下表以 macro-F1 衡量整体成绩。"
-             "R−W 回答保留规则训练时修复的额外价值，R−D 回答能自由选择时修复方案与直接训练相比怎样。", "",
-             "## 事先指定的两个问题", ""]
+    lines = ["# Sensitivity of repair gains to the grouped train/test split", "",
+             "SMS and binary AG News use two splits grouped by cleaned text. Each split has its own queries, C selection, repairs and classifier fits. "
+             "Methods within each split and budget share the same gold labels. The representations are TF-IDF and frozen MiniLM.", "",
+             "Direct (D) uses gold alone. Original (W) and Repaired (R) add weak labels. The tables report macro-F1. "
+             "R−W isolates the difference associated with editing rules, and R−D compares repaired supervision with direct training.", "",
+             "## Prespecified comparisons", ""]
     for b in (100, 150):
         counts = [strict_order_count(pairs, s, b) for s in (OLD_SEED, NEW_SEED)]
-        lines.append(f"- SMS、MiniLM、{b} 个标签时，直接训练高于修复组且修复组高于原规则组的查询种子数："
-                     f"原划分 {counts[0]}/3，新划分 {counts[1]}/3。")
+        lines.append(f"- SMS, MiniLM and {b} labels: seeds with Direct > Repaired > Original: "
+                     f"first split {counts[0]}/3, second split {counts[1]}/3.")
     for rep_id, title in (("tfidf", "TF-IDF"), ("minilm", "MiniLM")):
         counts = [sum(table[s, "agnews", rep_id, b]["repair_minus_original_mean"] < -rep.TOL
                       for b in rep.BUDGETS) for s in (OLD_SEED, NEW_SEED)]
-        lines.append(f"- AG News、{title} 下，修复增益均值为负的预算数：原划分 {counts[0]}/4，新划分 {counts[1]}/4。")
-    lines.extend(["", "![两个划分下，修复相对原规则的平均 macro-F1 收益](repair_gain_across_splits.png)", "",
-                  "每个点为三个查询种子的配对差均值。高于零线表示修复组优于原规则组。每行的两个面板使用相同纵轴范围，"
-                  "两行按各数据集的收益范围分别缩放。"])
+        lines.append(f"- AG News with {title}: budgets with a negative mean repair gain: first split {counts[0]}/4, second split {counts[1]}/4.")
+    lines.extend(["", "![Mean repair gain in macro-F1 by split](repair_gain_across_splits.png)", "",
+                  "Each point averages paired differences across three query seeds. Positive values favor repair. "
+                  "The panels share a vertical scale within each dataset."])
     for d, title in (("sms", "SMS"), ("agnews", "AG News")):
         ov = info[d]
-        label = "垃圾短信" if d == "sms" else "商业新闻"
-        lines.extend(["", f"## {title}", "", f"原测试集 {ov['old_test']} 条（{label} {ov['old_test_positives']} 条），"
-                      f"新测试集 {ov['new_test']} 条（{label} {ov['new_test_positives']} 条），"
-                      f"有 {ov['shared_test']} 条同时出现在两次测试集中。", "",
-                      "| 表示 | 标签数 | 新 D | 新 W | 新 R | R−W 原 | R−W 新 ± SD | 新 R−W 正/负/平 | R−D 原 | R−D 新 |",
+        label = "spam" if d == "sms" else "Business"
+        lines.extend(["", f"## {title}", "", f"First test split: {ov['old_test']} examples ({ov['old_test_positives']} {label}). "
+                      f"Second test split: {ov['new_test']} examples ({ov['new_test_positives']} {label}). "
+                      f"The test sets share {ov['shared_test']} examples.", "",
+                      "| Representation | Labels | D second | W second | R second | R−W first | R−W second ± SD | Second R−W positive/negative/tied | R−D first | R−D second |",
                       "|---|---:|---:|---:|---:|---:|---:|:---:|---:|---:|"])
         for rep_id, display in (("tfidf", "TF-IDF"), ("minilm", "MiniLM")):
             for b in rep.BUDGETS:
@@ -217,23 +217,23 @@ def report(pairs, summaries, models, info):
                              f"{signs} | {old['repair_minus_direct_mean']:+.4f} | {new['repair_minus_direct_mean']:+.4f} |")
         weak = [r for r in models if r["split_seed"] == NEW_SEED and r["budget"] == 0 and r["dataset"] == d]
         values = {r["representation"]: r["macro_f1"] for r in weak}
-        lines += ["", f"新划分零查询 Weak 参考：TF-IDF {values['tfidf']:.4f}，MiniLM {values['minilm']:.4f}。"
-                  f"新划分 12 次预算修复：{ov['repair_statuses'].get('repaired', 0)} 次完全实现目标，"
-                  f"{ov['repair_statuses'].get('partial_target_realization', 0)} 次部分实现，"
-                  f"{ov['repair_statuses'].get('fallback_original', 0)} 次回退。"]
-    lines += ["", "## 如果连文本表示也允许更换", "",
-              "另看 150 个短信标签时两种完整方案的平均 macro-F1。这是观察结果后的补充比较，同时改变了文本表示和标签用法。", "",
-              "| 划分 | MiniLM 直接训练 | TF-IDF 修复规则后训练 |", "|---|---:|---:|"]
-    for s, label in ((OLD_SEED, "原"), (NEW_SEED, "新")):
+        lines += ["", f"Second split, zero-query Weak: TF-IDF {values['tfidf']:.4f}, MiniLM {values['minilm']:.4f}. "
+                  f"Of 12 repair attempts on the second split, {ov['repair_statuses'].get('repaired', 0)} met all targets, "
+                  f"{ov['repair_statuses'].get('partial_target_realization', 0)} met them partially, "
+                  f"and {ov['repair_statuses'].get('fallback_original', 0)} used the original rules."]
+    lines += ["", "## Comparing complete training configurations", "",
+              "This exploratory comparison at 150 SMS labels varies both the representation and the training labels. Values are mean macro-F1.", "",
+              "| Split | MiniLM Direct | TF-IDF Repaired + gold |", "|---|---:|---:|"]
+    for s, label in ((OLD_SEED, "First"), (NEW_SEED, "Second")):
         direct = table[s, "sms", "minilm", 150]["direct_mean"]
         repaired = table[s, "sms", "tfidf", 150]["repair_mean"]
         lines.append(f"| {label} | {direct:.4f} | {repaired:.4f} |")
-    lines += ["", "要单独衡量修复的额外价值，应在同一种表示下比较 R 和 W。", "",
-              "## 垃圾短信的漏拦和正常短信的误拦", "",
-              "MiniLM 下，150 个标签时每次在相应划分的整个测试集评分，下面列出三个查询种子的平均值。", "",
-              "| 划分 | 方法 | 真实垃圾短信数 | 正常短信数 | 垃圾短信召回率 | 平均漏拦数 | 平均误拦数 |",
+    lines += ["", "To isolate the repair gain, compare R with W using the same representation.", "",
+              "## Missed spam and false alarms", "",
+              "MiniLM at 150 labels on the full test set of each split. Counts and recall are averaged over three query seeds.", "",
+              "| Split | Method | Spam texts | Ordinary texts | Spam recall | Mean false negatives | Mean false positives |",
               "|---|---|---:|---:|---:|---:|---:|"]
-    for s, label in ((OLD_SEED, "原"), (NEW_SEED, "新")):
+    for s, label in ((OLD_SEED, "First"), (NEW_SEED, "Second")):
         for method in rep.METHODS:
             cells = [r for r in models if (r["split_seed"], r["dataset"], r["representation"], r["budget"], r["method"])
                      == (s, "sms", "minilm", 150, method)]
@@ -241,13 +241,13 @@ def report(pairs, summaries, models, info):
                               for k in ("recall_class_1", "false_negatives", "false_positives")]
             lines.append(f"| {label} | {method} | {cells[0]['positive_test']} | {cells[0]['negative_test']} | "
                          f"{recall:.1%} | {fn:.1f} | {fp:.1f} |")
-    lines += ["", "## 证据范围", "",
-              "各差值先按同一划分、同一查询种子与预算配对，再取三次均值与样本标准差。两个划分的训练池和测试集均有重叠；"
-              "相同查询种子跨划分会抽到不同训练样本。预算使用嵌套前缀。两个划分分别报告，SD 描述查询波动，不代表泛化置信区间。"
-              "原留出集已用于项目开发。此次更换划分可检验结论对样本分配的敏感性，训练样本、反馈和测试样本同时变化，无法单独归因。"
-              "初始规则和冻结编码器属于已有资源，历史编写成本和预训练语料重叠未知。", "",
-              "所有方法、零查询参考及误拦、漏拦详见 [方法明细](model_scores.csv)。同一划分内的差值及其分布见 "
-              "[逐种子配对](paired_by_split.csv)、[预算汇总](summary_by_split.csv)。"]
+    lines += ["", "## Scope", "",
+              "Scores are paired within a split, seed and budget, then averaged over three seeds. The two splits overlap. "
+              "The same seed queries different examples on different splits. Budgets use nested prefixes. Sample SD describes query variation. "
+              "The first test set was inspected during development. Changing the split changes training examples, feedback and test examples together. "
+              "Initial rules and the frozen encoder are existing resources. Rule-writing costs and pretraining overlap are unknown.", "",
+              "See [model scores and error counts](model_scores.csv), [paired results by seed](paired_by_split.csv) "
+              "and [budget summaries](summary_by_split.csv)."]
     return "\n".join(lines) + "\n"
 
 

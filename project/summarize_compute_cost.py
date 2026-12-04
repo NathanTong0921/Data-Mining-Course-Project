@@ -260,8 +260,8 @@ def robustness_components(rows, dataset, host, budgets=(50, 150)):
 
 def encoder_costs(fingerprints):
     rows = []
-    for dataset, rel in [('sms', 'representation_vectors_20261104/sms'),
-                         ('agnews', 'representation_vectors_20261104/agnews'), ('imdb', 'imdb_vectors_20261106')]:
+    for dataset, rel in [('sms', 'representation_vectors/sms'),
+                         ('agnews', 'representation_vectors/agnews'), ('imdb', 'imdb_vectors')]:
         folder = ROOT / 'outputs' / rel
         manifest_path = folder / 'manifest.json'
         item = read(manifest_path)

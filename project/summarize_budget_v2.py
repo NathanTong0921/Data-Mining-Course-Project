@@ -315,39 +315,39 @@ def mean_sd(mean, sd, signed=False):
 
 
 def write_summary(output, tables, run):
-    recall = {"sms": "垃圾短信召回率", "agnews": "Business 类召回率", "imdb": "正面影评召回率"}[run["dataset"]]
+    recall = {"sms": "Spam recall", "agnews": "Business recall", "imdb": "Positive review recall"}[run["dataset"]]
     weak = tables["method_summary"][0]
     statuses = Counter(row["repair_status"] for row in run["diagnostics"])
-    lines = [f"# {run['dataset'].upper()} v2 随机查询预算汇总", "",
-             f"预算：{run['budgets']}；查询种子：{run['seeds']}。同一固定训练/测试划分，共 {len(run['diagnostics'])} 个预算×种子组合。",
-             f"预算是每个种子内累计查询的训练样本数：各预算共享嵌套前缀，每个种子最多查询 {max(run['budgets'])} 个标签，不能把各预算相加。",
-             "这是开发评价：此前已查看测试结果，不能作为独立确认，也不是完整论文数值复现。", "",
-             "Gold 是花费查询预算后得到的正确训练标签；同一组合的三种方法共享这些标签。Direct 只用 Gold，"
-             "Weak+Gold 合并原规则弱标签与 Gold，Repair+Gold 合并修复后弱标签与 Gold。",
-             "C 控制分类器的正则化强度（越大惩罚越弱），由当前 Gold 上的 Direct-only 交叉验证选择并共享；不是每种方法分别最优调参。",
-             f"{recall}表示真正属于该类的测试样本中，被正确找回的比例；macro-F1 是两个类别 F1 的平均。", "",
-             f"零查询 Weak 只有一次固定参考：macro-F1={fmt(weak['macro_f1_mean'])}，{recall}={fmt(weak['recall_class_1_mean'])}。"
-             "没有复制成多个种子，也没有给它计算跨种子误差条。", "",
-             "| 预算 | 方法 | macro-F1 均值 ± 样本 SD | 类别1召回率均值 ± 样本 SD |",
+    lines = [f"# {run['dataset'].upper()} random-query budget summary", "",
+             f"Budgets {run['budgets']}, query seeds {run['seeds']}, one fixed split and {len(run['diagnostics'])} budget/seed pairs.",
+             f"Each seed uses nested query prefixes up to {max(run['budgets'])} labels. Budgets count cumulative training queries.",
+             "Test results were inspected during development.", "",
+             "Direct uses the queried gold labels. Weak+Gold adds original weak labels and Repair+Gold adds repaired weak labels. "
+             "All three methods share the gold examples within each seed and budget.",
+             "Larger C gives weaker regularization. Direct-only cross-validation on the queried labels selects one shared C.",
+             f"{recall} is the proportion of test examples in that class recovered. Macro-F1 averages the two class F1 scores.", "",
+             f"The single zero-query Weak reference has macro-F1 {fmt(weak['macro_f1_mean'])} "
+             f"and {recall.lower()} {fmt(weak['recall_class_1_mean'])}.", "",
+             "| Budget | Method | Macro-F1 mean ± sample SD | Class 1 recall mean ± sample SD |",
              "|---:|---|---:|---:|"]
     for row in tables["method_summary"][1:]:
         lines.append(f"| {row['budget']} | {row['method']} | "
                      f"{mean_sd(row['macro_f1_mean'], row['macro_f1_sd'])} | "
                      f"{mean_sd(row['recall_class_1_mean'], row['recall_class_1_sd'])} |")
-    lines += ["", f"SD 使用 ddof=1，仅描述 {len(run['seeds'])} 个查询种子在这个固定划分下的离散程度，"
-              "不是置信区间，也不包含更换数据划分的不确定性。只有一个种子时 SD 显示为 —。", "",
-              "主要比较是 Repair+Gold − Weak+Gold；另列与 Direct 的比较。先在同一预算、同一种子内相减，再汇总；正值表示修复方法该指标更高。", "",
-              "| 预算 | 配对比较 | 指标 | 差值均值 ± 样本 SD | 胜/平/负 |",
+    lines += ["", f"Sample SD uses ddof=1 and describes variation across {len(run['seeds'])} query seeds on this split. "
+              "SD is not a confidence interval. With a single seed, SD is shown as —.", "",
+              "Subtract the baseline score within each budget and seed before averaging. Positive differences favor repair.", "",
+              "| Budget | Paired comparison | Metric | Mean difference ± sample SD | Wins/ties/losses |",
               "|---:|---|---|---:|---:|"]
     for row in tables["paired_deltas"]:
         if row["metric"] in ("macro_f1", "recall_class_1"):
             lines.append(f"| {row['budget']} | {row['comparison']} | {row['metric']} | "
                          f"{mean_sd(row['delta_mean'], row['delta_sd'], signed=True)} | "
                          f"{row['wins']}/{row['ties']}/{row['losses']} |")
-    lines += ["", "胜/平/负按未四舍五入的差值判定，平局容差为 1e-12。不同预算使用嵌套查询前缀，不能当作独立重复。", "",
-              "所有完成分类评估的部分修复与回退均已纳入，未按效果筛选。修复状态计数："
-              + "；".join(f"{key}={count}" for key, count in sorted(statuses.items())) + "。", "",
-              "| seed | 预算 | C | Gold 类别1数 | 覆盖率 前→后 | 冲突率 前→后 | 节点 前→后 | 目标匹配 | 修复状态 | 修复总秒数 |",
+    lines += ["", "Wins and losses use unrounded differences with a tie tolerance of 1e-12. Budgets reuse nested query prefixes.", "",
+              "Status counts include all partial repairs and fallbacks with completed classification evaluations: "
+              + ", ".join(f"{key}={count}" for key, count in sorted(statuses.items())) + ".", "",
+              "| Seed | Budget | C | Gold class 1 | Coverage before→after | Conflict before→after | Nodes before→after | Target match | Repair status | Repair seconds |",
               "|---:|---:|---:|---:|---|---|---|---:|---|---:|"]
     for row in run["diagnostics"]:
         lines.append(f"| {row['seed']} | {row['budget']} | {row['C']:g} | {row['gold_class_1_count']} | "
@@ -355,15 +355,15 @@ def write_summary(output, tables, run):
                      f"{fmt(row['conflict_rate_before'])}→{fmt(row['conflict_rate_after'])} | "
                      f"{row['nodes_before']}→{row['nodes_after']} | {fmt(row['target_match_rate'])} | "
                      f"{row['repair_status']} | {row['repair_total_seconds']:.2f} |")
-    lines += ["", "SMS 的 Gold 类别1数就是已查询垃圾短信数。覆盖率和冲突率以训练集全部样本为分母；"
-              "目标匹配率是已查询样本上实际规则输出与求解目标的匹配比例，不是测试准确率。"
-              "fallback_original 表示退回原规则，原因见诊断表；缺失目标匹配保持为空，不按成功或零值处理。",
-              f"整次运行耗时 {run['status']['elapsed_seconds']:.2f} 秒。表内修复耗时不等于整格端到端耗时；"
-              "CSV/JSON 另保留求解、树处理、标签模型和三种分类器耗时（阶段可能重叠，勿重复相加）。", "",
-              "结果只描述这批查询种子和固定划分。少量种子不能支持稳定优劣或显著性结论；规则覆盖或目标匹配提高，也不自动意味着测试表现提高。", "",
-              "[macro-F1 曲线](budget_macro_f1.png) · [类别1召回率曲线](budget_recall_class_1.png)；各有同名 PDF。",
-              "[完整汇总](summary.json) · [方法统计](method_summary.csv) · [配对差值](paired_deltas.csv) · "
-              "[逐种子差值](paired_deltas_per_seed.csv) · [逐格诊断](cell_diagnostics.csv) · [输入校验清单](manifest.json)", ""]
+    lines += ["", "On SMS, gold class 1 counts queried spam. Coverage and conflict rates use all training examples. "
+              "Target match measures agreement between rule outputs and solver targets on queried examples. "
+              "See diagnostics for fallback reasons. Missing target-match rates remain blank.",
+              f"Total run time: {run['status']['elapsed_seconds']:.2f} seconds. Repair times in the table cover only the repair stage. "
+              "CSV and JSON outputs detail solver, tree, label-model and classifier timings. Some stages overlap.", "",
+              "These results describe the sampled query seeds on the fixed split. Changes in coverage or target match need not improve test scores.", "",
+              "[Macro-F1 curves](budget_macro_f1.png) · [Class 1 recall curves](budget_recall_class_1.png) (also available as PDF).",
+              "[Summary](summary.json) · [Method statistics](method_summary.csv) · [Paired differences](paired_deltas.csv) · "
+              "[Differences per seed](paired_deltas_per_seed.csv) · [Run diagnostics](cell_diagnostics.csv) · [Input manifest](manifest.json)", ""]
     (output / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
 

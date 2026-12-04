@@ -12,6 +12,31 @@ from project import retry_sampling_infrastructure as recovery
 
 
 class SamplingInfrastructureRecoveryTests(unittest.TestCase):
+    def test_historical_source_allowlist_keeps_the_sealed_data_digest_strict(self):
+        from project.portable_paths import PortablePaths
+        with tempfile.TemporaryDirectory(dir=recovery.ROOT / '.test_artifacts') as directory:
+            root = Path(directory)
+            source = root / 'project/example.py'
+            source.parent.mkdir()
+            source.write_text('archived', encoding='utf-8')
+            old = recovery.sha(source)
+            source.write_text('translated display', encoding='utf-8')
+            current = recovery.sha(source)
+            registry = {'version': 1, 'files': {'project/example.py': {
+                'historical_sha256': [old], 'current_sha256': current}}}
+            (source.parent / 'path_source_compatibility.json').write_text(json.dumps(registry))
+            prediction = root / 'outputs/imdb_completion/prediction.csv'
+            prediction.parent.mkdir(parents=True)
+            prediction.write_text('untouched', encoding='utf-8')
+            plan = {'source_identity': {'source_sha256': {'project/example.py': old}},
+                    'input_sha256': {'project/example.py': old,
+                        'outputs/imdb_completion_20261110/prediction.csv': recovery.sha(prediction)}}
+            with patch.object(recovery, 'PATHS', PortablePaths(root)), patch.object(recovery, 'ROOT', root):
+                recovery.verify_frozen(plan)
+                prediction.write_text('changed', encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'Artifact SHA256 mismatch'):
+                    recovery.verify_frozen(plan)
+
     def test_only_handshake_io_is_eligible(self):
         valid = {'status': 'fallback_original', 'fallback_reason': 'tree_worker_error',
                  'error': "PermissionError: [Errno 13] Permission denied: 'x/worker/ready.json'"}

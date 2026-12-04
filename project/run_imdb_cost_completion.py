@@ -100,7 +100,7 @@ def summarize(folder, report):
     common.write_csv(report / 'cost_components.csv', rows)
     common.write_csv(report / 'shared_setup.csv', setup)
     common.write_csv(report / 'repair_outcomes.csv', list(outcomes.values()))
-    prior_receipt = repo_path('outputs/cost_benchmarks_retry1_20261110/active_sms/benchmark_receipt.json')
+    prior_receipt = repo_path('outputs/cost_benchmarks_retry1/active_sms/benchmark_receipt.json')
     prior_host = common.read(prior_receipt)['host'] if prior_receipt.exists() else None
     audit = {'status': 'passed', 'benchmark': repo_relative(folder), 'components': len(rows),
         'shared_setup_components': len(setup), 'conditions': len(outcomes),
@@ -158,8 +158,8 @@ def run(output, report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', default='outputs/imdb_cost_completion_20261110')
-    parser.add_argument('--report', default='reports/imdb_cost_completion_20261110')
+    parser.add_argument('--output', default='outputs/imdb_cost_completion')
+    parser.add_argument('--report', default='reports/imdb_cost_completion')
     parser.add_argument('--verify-only', action='store_true')
     args = parser.parse_args(argv)
     if args.verify_only:

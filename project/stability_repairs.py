@@ -201,13 +201,13 @@ def run_case(root, output, dataset, mode, seed, repair_protocol):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--output", type=Path, default=Path("outputs/stability_20261020/repairs"))
+    parser.add_argument("--output", type=Path, default=Path("outputs/stability/repairs"))
     args = parser.parse_args()
     root = repo_path(args.repo_root)
     output = repo_path(args.output, root=root)
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Refusing to overwrite existing results: {output}")
-    protocol_path = root / "project" / "stability_protocol_20261020.json"
+    protocol_path = root / "project" / "stability_protocol.json"
     protocol = read_json(protocol_path)
     repair_protocol = protocol["repair_diagnostics"]
     cases = [(case["dataset"], case["mode"], case["seed"]) for case in repair_protocol["cases"]]

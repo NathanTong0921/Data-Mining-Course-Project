@@ -29,9 +29,9 @@ WEIGHTS = ('class_balanced', 'uniform_weak')
 REPS = ('tfidf', 'minilm')
 CS = (100, 1000, 10000)
 SPLITS = (20261012, 20261104)
-NAMES = {kind: f'imdb_{kind}_completion_20261110'
+NAMES = {kind: f'imdb_{kind}_completion'
          for kind in ('sampling', 'mechanism', 'parameter', 'full_gold', 'cost')}
-RECOVERY = 'outputs/imdb_completion_20261110/sampling_handshake_recovery'
+RECOVERY = 'outputs/imdb_completion/sampling_handshake_recovery'
 
 
 def require(ok, message):
@@ -184,8 +184,8 @@ def fallback_note(rows):
     for row in rows:
         if row['status']=='fallback_original':
             counts[(row['policy'],row['budget'],row['fallback_reason'] or row['error_type'])] += 1
-    return ('；'.join(f'{p}，预算 {b}，{reason}：{n} 个条件' for (p,b,reason),n in sorted(counts.items()))
-            if counts else '没有回退原规则的条件')
+    return (', '.join(f'{p}, budget {b}, {reason}: {n} conditions' for (p,b,reason),n in sorted(counts.items()))
+            if counts else 'No fallback to original rules')
 
 
 def recovery_sensitivity(rows, original, recovered_cells):
@@ -283,7 +283,7 @@ class Inputs:
         for source in sources:
             path = source.get('path')
             if not path and source['kind'] == 'A2_random_reused':
-                path = 'outputs/robustness_extension_20261110/imdb_20261012'
+                path = 'outputs/robustness_extension/imdb_20261012'
             require(bool(path), 'Missing sampling source path')
             status_path = repo_path(path) / 'status.json'
             require(repo_relative(status_path) in sealed, 'Sampling source status is not sealed')
@@ -326,7 +326,7 @@ def build_readme(sampling, tables, mechanism, parameters, gold, cost, recovery):
               for name in ('sampling_main_five_seed_means.csv', 'sampling_oracle_five_seed_means.csv')
               for r in tables[name]}
     def sampling_table(policies):
-        return table(['选样方式', '修复后 Snorkel', 'Direct', 'Weak+Gold', 'Repair+Gold', 'R−W'],
+        return table(['Query strategy', 'Repaired Snorkel', 'Direct', 'Weak+Gold', 'Repair+Gold', 'R−W'],
             [[p] + [f'{scores[p,150,m]:.4f}' for m in METHODS] +
              [f'{scores[p,150,"Repair+Gold"] - scores[p,150,"Weak+Gold"]:+.4f}'] for p in policies])
     mech = {(r['weighting'],r['budget'],r['arm']):r['macro_f1_mean'] for r in mechanism}
@@ -335,104 +335,104 @@ def build_readme(sampling, tables, mechanism, parameters, gold, cost, recovery):
     counts = {p: sorted({integer(r['truth_inspected_count']) for r in sampling if r['policy']==p}) for p in ORACLE}
     affected = {(r['policy'],r['budget']) for r in recovery['cells']}
     recovery_means = tables['recovery_sensitivity_five_seed_means.csv']
-    recovery_table = table(['策略','预算','路线','原执行五均值','独立恢复五均值'],
+    recovery_table = table(['Strategy','Budget','Method','As executed (five-seed mean)','Recovery (five-seed mean)'],
         [[p,b,m]+[f'{next(r["macro_f1_mean"] for r in recovery_means if r["policy"]==p and r["budget"]==b and r["method"]==m and r["view"]==v):.4f}'
                    for v in ('as_executed','recovery_sensitivity')]
          for p,b in sorted(affected) for m in METHODS])
-    return f'''# IMDb 补齐实验与总索引
+    return f'''# IMDb experiment index
 
-本页由 `project/summarize_imdb_completion.py` 从完整且通过核验的报告生成；只汇总已有成绩，不训练、不查询标签、不修复规则。新增随机比较均保留五个种子的逐项成绩；本页展示五种子均值，标准差保留在 CSV。原划分为 20261012。
+This summary uses the verified experiment records. It reports five-seed means for stochastic comparisons. The CSV files retain per-seed scores and sample standard deviations.
 
-## 完成范围
+## Experiment coverage
 
-| 实验 | 已完成范围 | 说明 |
+| Experiment | Records | Settings |
 |---|---|---|
-| 采样 | 6 策略 × 5 种子 × 4 预算 × 4 路线 = 480 条成绩 | 随机路线复用已核验 A2；两类 Oracle 单独报告 |
-| 监督输入和权重 | 160 个模型，40 个四组块 | 5 种子 × 4 预算 × 4 输入组 × 2 权重 |
-| 固定 C 敏感性 | 360 个预算内模型 + 6 个零查询参考 | TF-IDF/MiniLM，C=100/1000/10000，全四预算、五种子 |
-| 全人工标签参考 | 两划分 × 两表示 × 三个 C = 12 个模型 | 确定性参考，没有查询种子；不能伪造五次重复 |
-| 标签效率 | 四个主采样策略，80 条逐种子/路线曲线 | 仅积分 20—150，不加造零预算点 |
-| 串行成本 | 三策略 × 50/150 两预算，seed 1 | 72 个计时组件；不是五种子性能重复 |
+| Query policies | 6 policies × 5 seeds × 4 budgets × 4 methods = 480 scores | Reuses the verified A2 random run. The two oracles are separate. |
+| Supervision and weights | 160 models in 40 four-arm blocks | 5 seeds, 4 budgets, 4 inputs and 2 weighting schemes |
+| Fixed C | 360 budgeted models and 6 zero-query references | TF-IDF and MiniLM, C=100/1000/10000, four budgets and five seeds |
+| All-gold reference | 12 models | 2 splits, 2 representations and 3 C values, with deterministic fitting |
+| Label efficiency | 80 per-seed, per-method curves | 4 budget-matched query policies, integrated over 20–150 labels |
+| Serial cost | 72 timing components | 3 policies, budgets 50 and 150, seed 1 |
 
-这不是所有历史实验都重跑了一次。既有 SMS/AG News 报告和结果保持不变，其机制实验仍为三个查询种子；既有三数据集双划分核心实验另见[核心表](../MAIN_RESULTS.md)与本目录的 `existing_core_verification.json`。本次采样、机制、参数扩展使用原划分，不能说六策略都有双划分。
+The query, mechanism and fixed-C extensions use the first split. Random comparisons reuse existing results. The earlier SMS and AG News mechanism runs use three query seeds. See [two-split core verification](existing_core_verification.json).
 
-## 主采样比较：150 条真实标签
+## Query strategies at 150 gold labels
 
 {sampling_table(MAIN)}
 
-Direct 只用这批人工标签训练；Weak+Gold 使用原弱标签与人工标签；Repair+Gold 使用修复后弱标签与同一批人工标签。三个下游路线均为 TF-IDF 逻辑回归。修复后 Snorkel 是规则聚合系统的直接分类。四个主采样策略从每个种子相同的 20 条随机标签开始；预算增加后，各策略得到的标签集合可以不同。
+Direct trains on the gold labels alone. Weak+Gold and Repair+Gold use those same labels plus weak labels from the original and repaired rules, respectively. The three downstream methods use TF-IDF logistic regression. Repaired Snorkel classifies directly from repaired rule votes. The four budget-matched policies share their first 20 labels within a seed. They may choose different examples afterwards.
 
-[主策略全预算五均值](sampling_main_five_seed_means.csv)、[完整采样报告](../{NAMES['sampling']}/README.md)、[逐种子成绩](../{NAMES['sampling']}/model_scores.csv)均保留。每种策略内部各路线共用人工标签，不能把不同策略的 Direct F1 当成同一标签集合上的重复结果。
+[Budget-matched means by budget](sampling_main_five_seed_means.csv) and [per-seed scores](../{NAMES['sampling']}/model_scores.csv) report the results. Direct shares labels with the other routes within each policy.
 
-## 修复执行状态：按 120 个条件计数
+## Repair outcomes across 120 conditions
 
-{table(['策略','条件数','repaired','部分实现','回退原规则'],
+{table(['Strategy','Conditions','Repaired','Partial repair','Fallback to original'],
        [[r[k] for k in ('policy','conditions','repaired','partial_target_realization','fallback_original')]
         for r in tables['sampling_repair_status_counts.csv']])}
 
-回退说明：{fallback_note(tables['sampling_repair_outcomes.csv'])}。`partial_target_realization` 表示目标仅部分实现，`fallback_original` 表示使用原规则回退；不能把这些条件称为成功完成规则修复。超时等回退按既定协议保留，不为改善成绩重跑。五种子均值包含这些实际结果。
+Fallback reasons: {fallback_note(tables['sampling_repair_outcomes.csv'])}. `partial_target_realization` indicates that only some solver targets were realized. `fallback_original` uses the original rules. Five-seed means include these outcomes and timeouts as executed.
 
-预测、指标和输入核验通过，与规则修复成功是不同概念。每个条件只计一次修复，不把四条分类路线重复计数。[状态计数](sampling_repair_status_counts.csv)、[逐条件状态和原因](sampling_repair_outcomes.csv)。
+Each condition counts once across the four classification methods. Prediction and input verification covers completed outputs, including fallbacks. [Status counts](sampling_repair_status_counts.csv) and [outcomes by condition](sampling_repair_outcomes.csv).
 
-## Windows 握手故障的独立恢复对照
+## Windows worker-handshake recovery
 
-主采样表和主 AUC 保留原执行结果，其中 {len(recovery['cells'])} 个条件发生明确的 ready/go 文件权限故障。这是基础设施故障，不能当作算法修复失败的证据。固定原查询标签、规则、C 与时间限制后，在独立目录最多尝试两次；取第一个没有再次发生该握手故障的结果，不能按 F1 选择。算法超时和部分修复不因此重跑。恢复状态为 `{recovery['status']}`。
+The main policy and AUC tables retain the as-executed results, including {len(recovery['cells'])} conditions with a Windows ready/go file-permission failure. Recovery uses the original queries, rules, C and timeout and accepts the first of up to two retries without the handshake failure. Algorithmic timeouts and partial repairs are retained. Recovery status: `{recovery['status']}`.
 
 {recovery_table}
 
-此处只在独立敏感性表中替换接受恢复的条件；其余种子、预算与 Direct/Weak+Gold 对照不变，不增加独立种子数。两视图的[逐种子记录](recovery_sensitivity_per_seed.csv)、[五种子均值](recovery_sensitivity_five_seed_means.csv)、[预算面积](recovery_sensitivity_auc_summary.csv)单独保留。原始故障、全部重试、预算和预测一致性核验保留在本地 `{RECOVERY}/`。解释受影响策略时应同时查看两视图，不能把原执行均值直接归为规则修复本身的效果。
+The recovery view changes only affected conditions. Both views share the remaining seeds, budgets and Direct/Weak+Gold controls. See [per-seed scores](recovery_sensitivity_per_seed.csv), [means](recovery_sensitivity_five_seed_means.csv) and [budget AUC](recovery_sensitivity_auc_summary.csv). The local `{RECOVERY}/` folder contains the original errors, retries and verification records.
 
-## Oracle 诊断：150 条反馈
+## Oracle comparisons at 150 feedback examples
 
 {sampling_table(ORACLE)}
 
-两类策略预先查看训练真值后分层。真实类别分层查看 {counts['oracle_true_stratified'][0]} 条训练标签，原预测正误分层查看 {counts['oracle_paper_feedback'][0]} 条已覆盖训练标签；150 只是最后交给修复/训练的反馈数，不是真实信息成本。它们不进入同预算排名或标签效率 AUC，也不是数学性能上界。[Oracle 独立五均值](sampling_oracle_five_seed_means.csv)、[全部 Oracle 预算与波动](../{NAMES['sampling']}/oracle_summary.csv)。
+The true-class oracle inspected {counts['oracle_true_stratified'][0]} training labels. The original-prediction correctness oracle inspected {counts['oracle_paper_feedback'][0]} covered training labels. Both selected 150 labels from those pools. Their unequal inspection costs exclude them from budget-matched rankings and AUC estimates. [Oracle means](sampling_oracle_five_seed_means.csv) and [all budgets and dispersion](../{NAMES['sampling']}/oracle_summary.csv).
 
-## 监督输入/权重：150 条预算
+## Supervision and sample weights at 150 labels
 
-{table(['权重','原弱标签','仅旧范围变化','仅新增监督','完整修复','完整−原弱标签'],
+{table(['Weighting','Original weak labels','Edit existing coverage','Add new supervision','Full repair','Full minus original'],
        [[w]+[f'{mech[w,150,a]:.4f}' for a in ARMS]+[f'{mech[w,150,"full"]-mech[w,150,"original"]:+.4f}'] for w in WEIGHTS])}
 
-`class_balanced` 为主权重，来源内按类别平衡；`uniform_weak` 只取消弱标签内部的类别平衡。新增覆盖仍会改变原样本的权重。两种权重下的修复增量应分别解读，不能把符号变化推广为修复普遍有效/无效，也不能把混合输入组当作新规则算法。这里没有用未查询训练真值判定每条弱标签是否正确。[全部预算与解读](../{NAMES['mechanism']}/README.md)、[逐种子与权重](../{NAMES['mechanism']}/results.csv)。
+`class_balanced` balances classes within each source. `uniform_weak` gives each weak example equal weight. Adding covered examples can also change the weights of previously covered examples. Compare each repair gain with the matching baseline. The comparison uses mixed inputs and does not inspect the true class of unqueried examples. [Per-seed scores and weights](../{NAMES['mechanism']}/results.csv).
 
-## 固定 C 敏感性：150 条预算
+## Fixed-C sensitivity at 150 labels
 
-{table(['表示','C','Direct','Weak+Gold','Repair+Gold','R−W'],
+{table(['Representation','C','Direct','Weak+Gold','Repair+Gold','R−W'],
        [[rep,c]+[f'{params[rep,150,c,m]:.4f}' for m in METHODS[1:]]+
         [f'{params[rep,150,c,"Repair+Gold"]-params[rep,150,c,"Weak+Gold"]:+.4f}'] for rep in REPS for c in CS])}
 
-三个 C 全部报告，不能按测试成绩挑出一个“最优 C”替换主实验。每个固定 C 内三条路线设置一致，MiniLM 使用已有冻结向量，没有新增编码或微调。[全预算与全部 C](../{NAMES['parameter']}/summary_by_C.csv)、[每个种子](../{NAMES['parameter']}/results.csv)。
+All three C values are reported. Methods within a fixed C share settings and use existing frozen MiniLM vectors for that representation. [All budgets and C values](../{NAMES['parameter']}/summary_by_C.csv) and [per-seed results](../{NAMES['parameter']}/results.csv).
 
-## 全人工标签参考
+## All-gold supervised reference
 
-{table(['划分种子','表示','C','训练标签数','macro-F1'],
+{table(['Split seed','Representation','C','Training labels','Macro-F1'],
        [[r['split_seed'],r['representation'],r['C'],r['training_labels_used'],f'{r["macro_f1"]:.4f}']
         for r in sorted(gold,key=lambda r:(r['split_seed'],r['representation'],r['C']))])}
 
-该参考只训练分类器，使用该划分的全部训练标签，与低预算实验不匹配。它不能代替“用全部真值修复规则”的实验，也不是数学上界。确定性参考不计算虚构的五种子平均。[详细参考](../{NAMES['full_gold']}/README.md)。
+This deterministic reference trains the classifier on all gold training labels for its split. It uses a different supervision budget and does not repair the rules or provide a mathematical performance bound. [Model scores](../{NAMES['full_gold']}/model_scores.csv).
 
-## 20—150 预算曲线面积
+## Area under the budget curve, 20–150 labels
 
-{table(['主采样策略','修复后 Snorkel','Direct','Weak+Gold','Repair+Gold'],
+{table(['Query strategy','Repaired Snorkel','Direct','Weak+Gold','Repair+Gold'],
        [[p]+[f'{auc[p,m]:.4f}' for m in METHODS] for p in MAIN])}
 
-表中为五种子的归一化曲线面积：按真实预算间距做梯形积分，再除以 130。数值越高表示已测区间的平均表现越高，不是达到同一分数节省了多少标签。预算前缀嵌套、种子共用测试集，标准差不是独立重复的置信区间。
+For each seed, normalized area uses the trapezoidal rule with actual budget spacings, divided by 130. Higher values indicate higher average performance over the tested interval. The five seeds use the same test set and nested query prefixes.
 
-[逐种子面积](auc_per_seed.csv)、[均值和标准差](auc_summary.csv)、[逐种子路线配对差](paired_auc_per_seed.csv)、[配对差汇总](paired_auc_summary.csv)、[相对随机的策略变化](policy_auc_summary.csv)、[策略对修复增量的影响](policy_interaction_summary.csv)均保留。
+[Per-seed areas](auc_per_seed.csv), [means and SDs](auc_summary.csv), [per-seed paired differences](paired_auc_per_seed.csv), [paired summaries](paired_auc_summary.csv), [effects versus random](policy_auc_summary.csv) and [policy effects on repair gains](policy_interaction_summary.csv).
 
-## 运行成本与适用范围
+## Runtime and evaluation scope
 
-串行成本包含 {len(cost)} 个组件：[各阶段耗时](../{NAMES['cost']}/cost_components.csv)、[共享准备成本](../{NAMES['cost']}/shared_setup.csv)、[修复完成/回退状态](../{NAMES['cost']}/repair_outcomes.csv)。选样时间累计到相应预算；当前检查点的修复、聚合和分类器训练分别报告。不能把含嵌套过程的计时重复相加，也不把此表称作端到端总成本。该测量采用同机单数值线程、seed 1，未宣称操作系统独占。MiniLM 历史编码成本另列于原 A4 报告，不重复计入本次复用向量的训练时间。
+The serial benchmark contains {len(cost)} components. See [stage timings](../{NAMES['cost']}/cost_components.csv), [shared setup](../{NAMES['cost']}/shared_setup.csv) and [repair outcomes](../{NAMES['cost']}/repair_outcomes.csv). Selection time accumulates through the budget. Repair, aggregation and classifier training are reported for that checkpoint. Nested timings overlap. Costs use one machine, one numerical thread and seed 1. Earlier MiniLM encoding is reported separately in A4.
 
-成本运行的 6 个修复条件另外计数：repaired={sum(r['repaired'] for r in tables['cost_repair_status_counts.csv'])}，部分实现={sum(r['partial_target_realization'] for r in tables['cost_repair_status_counts.csv'])}，回退={sum(r['fallback_original'] for r in tables['cost_repair_status_counts.csv'])}。原因：{fallback_note(tables['cost_repair_outcomes.csv'])}。这些状态与采样性能实验分别保留，不把 72 条组件记录当作 72 次修复。[成本修复状态](cost_repair_status_counts.csv)。
+The six cost runs produced {sum(r['repaired'] for r in tables['cost_repair_status_counts.csv'])} repairs, {sum(r['partial_target_realization'] for r in tables['cost_repair_status_counts.csv'])} partial repairs and {sum(r['fallback_original'] for r in tables['cost_repair_status_counts.csv'])} fallbacks. Reasons: {fallback_note(tables['cost_repair_outcomes.csv'])}. The 72 timing components include repeated stages of these six runs. [Cost repair statuses](cost_repair_status_counts.csv).
 
-当前评价使用此前已查看过的留出结果，属于探索性课程研究。完整模型/规则/数据流水线和独立核验的范围，见各实验自己的验证记录。本汇总检查输入完整性、报告哈希、五种子网格和统计量；不会代替原报告的逐预测核验。[本次汇总清单与哈希](completion_verification.json)。
+The test sets were inspected during development. This summary checks input completeness, report hashes, the five-seed grid and summary statistics. Individual experiment verification records cover the underlying predictions. [Summary manifest and hashes](completion_verification.json).
 '''
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', default='reports/imdb_completion_20261110')
+    parser.add_argument('--output', default='reports/imdb_completion')
     args = parser.parse_args(argv)
     inputs = Inputs()
     sampling, sa = inputs.report('sampling', 'model_scores.csv')

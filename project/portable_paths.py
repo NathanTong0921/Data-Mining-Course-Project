@@ -26,6 +26,40 @@ _DEVICE_NAMES = {'CON', 'PRN', 'AUX', 'NUL'} | {
     f'{prefix}{number}' for prefix in ('COM', 'LPT') for number in range(1, 10)
 }
 
+# Only translate the documented experiment directories in archived locators.
+# Nested names such as imdb_20261012 identify the actual split seed.
+_ARCHIVED_EXPERIMENTS = {
+    f'{name}_{date}': name
+    for date, names in {
+        '20261020': 'stability',
+        '20261031': 'author_data_check budget_v2_sms50 sms_budget_v2_b50_s1',
+        '20261102': ('agnews_budget_v2_random_s123 budget_v2_cross_dataset repair_C_sensitivity '
+                     'selection_v3_sms_pilot sms_budget_v2_random_s123 sms_selection_v3_pilot'),
+        '20261103': 'repair_mechanism',
+        '20261104': ('agnews_split representation representation_vectors sms_split snorkel_holdout '
+                     'split_representation split_robustness'),
+        '20261106': 'imdb imdb_budget_v2_random_s123 imdb_representation imdb_snorkel imdb_vectors',
+        '20261110': ('a2 a4_imdb_serial active_extension compute_cost cost_benchmarks '
+                     'cost_benchmarks_retry1 evidence_extension full_gold_reference_revision '
+                     'imdb_completion imdb_cost_completion imdb_full_gold_completion '
+                     'imdb_mechanism_completion imdb_parameter_completion imdb_sampling_completion '
+                     'label_efficiency parameter_extension sampling_revision sampling_revision_parity '
+                     'robustness_extension robustness_retries'),
+        '20261114': 'robustness_extension_a234_repro',
+        '20261116': 'downstream_repair_ablation',
+    }.items()
+    for name in names.split()
+}
+
+
+def current_artifact_parts(parts: tuple[str, ...]) -> tuple[str, ...]:
+    """Translate the exact old names while retaining the rest of the locator."""
+    if len(parts) >= 2 and parts[0] in {'outputs', 'reports'}:
+        return (parts[0], _ARCHIVED_EXPERIMENTS.get(parts[1], parts[1]), *parts[2:])
+    if parts == ('project', 'stability_protocol_20261020.json'):
+        return ('project', 'stability_protocol.json')
+    return parts
+
 
 def _text(value: str | os.PathLike[str]) -> str:
     result = os.fspath(value)
@@ -116,7 +150,7 @@ class PortablePaths:
             if len(suffixes) != 1:
                 raise PortablePathError('Absolute artifact path is not under an explicitly mapped root')
             parts = _parts(suffixes[0].as_posix())
-        candidate = self.root.joinpath(*parts).resolve(strict=False)
+        candidate = self.root.joinpath(*current_artifact_parts(parts)).resolve(strict=False)
         if not candidate.is_relative_to(self.root):
             raise PortablePathError('Artifact path escapes repo_root through a symlink or junction')
         if must_exist and not candidate.exists():

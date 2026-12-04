@@ -65,22 +65,21 @@ def sources():
 
 def historical_source(dataset, split):
     if split == 20261104:
-        return None if dataset == 'imdb' else ROOT / 'outputs' / f'{dataset}_split_20261104'
-    suffix = '20261106' if dataset == 'imdb' else '20261102'
-    return ROOT / 'outputs' / f'{dataset}_budget_v2_random_s123_{suffix}'
+        return None if dataset == 'imdb' else ROOT / 'outputs' / f'{dataset}_split'
+    return ROOT / 'outputs' / f'{dataset}_budget_v2_random_s123'
 
 
 def historical_prediction(dataset, split, seed, budget, rep, method):
     prefix = Path(f'seed_{seed}/budget_{budget}')
     if rep == 'snorkel':
-        base = ROOT / 'outputs' / ('imdb_snorkel_20261106' if dataset == 'imdb' else
-            f'snorkel_holdout_20261104/{"original" if split == 20261012 else "new"}/{dataset}')
+        base = ROOT / 'outputs' / ('imdb_snorkel' if dataset == 'imdb' else
+            f'snorkel_holdout/{"original" if split == 20261012 else "new"}/{dataset}')
         return base / (prefix if seed is not None else Path()) / f'{method}_test_predictions.csv', base
     if split == 20261104 and rep == 'tfidf':
         base = historical_source(dataset, split)
         return base / prefix / f'{method.replace("+", "_")}_test_predictions.csv', None
-    base = ROOT / 'outputs' / ('imdb_representation_20261106' if dataset == 'imdb' else
-        ('representation_20261104' if split == 20261012 else 'split_representation_20261104'))
+    base = ROOT / 'outputs' / ('imdb_representation' if dataset == 'imdb' else
+        ('representation' if split == 20261012 else 'split_representation'))
     return base / dataset / rep / prefix / f'{method.replace("+", "_")}_test_predictions.csv', base
 
 
@@ -139,7 +138,7 @@ def check_legacy(source, dataset, split, data_manifest, train, test, evidence):
 
 
 def vectors(dataset, data_path, train, test, evidence):
-    base = ROOT / 'outputs' / ('imdb_vectors_20261106' if dataset == 'imdb' else f'representation_vectors_20261104/{dataset}')
+    base = ROOT / 'outputs' / ('imdb_vectors' if dataset == 'imdb' else f'representation_vectors/{dataset}')
     manifest = evidence.json(base / 'manifest.json')
     require(manifest['status'] == 'completed' and manifest['model_sha256'] == ASSET_SHA256
         and manifest['revision'] == REVISION and manifest['data_sha256'] == file_hash(data_path)

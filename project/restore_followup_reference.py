@@ -9,7 +9,9 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = Path("reports/downstream_repair_ablation_20261116")
+REPORT = Path("reports/downstream_repair_ablation")
+# The pinned commit and distributed ZIP retain the original member names.
+ARCHIVED_REPORT = Path("reports/downstream_repair_ablation_20261116")
 COMMIT = "8f4aedc11ab7641b6009211ca2ce728de80665fe"
 BRANCH = "refs/heads/codex/a2-downstream-repair-ablation"
 SHA256 = {
@@ -45,7 +47,7 @@ def restore(root):
     with tempfile.TemporaryDirectory(dir=folder) as temp:
         staging = Path(temp)
         for name in missing:
-            blob = f"{COMMIT}:{REPORT.as_posix()}/{name}"
+            blob = f"{COMMIT}:{ARCHIVED_REPORT.as_posix()}/{name}"
             data = subprocess.check_output([*git, "cat-file", "blob", blob])
             if hashlib.sha256(data).hexdigest() != SHA256[name]:
                 raise ValueError(f"Archived reference checksum differs: {blob}")

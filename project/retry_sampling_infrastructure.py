@@ -26,6 +26,7 @@ from threadpoolctl import threadpool_limits
 from project import run_sampling_revision as sampling
 from project.adapter import apply_rules, build_rules
 from project.budget_repair import repair_in_worker
+from project.portable_paths import verify_source_fingerprints
 from project.repair_worker import tree_fingerprint
 from project.run_experiments import classification_metrics, feature_frame, load_data, partition_indices
 
@@ -117,7 +118,7 @@ def build_plan(source):
     require(read(source / 'status.json')['status'] == 'completed', 'Source run must be completed before planning')
     config = read(source / 'config.json')
     require(config['identity']['dataset'] == 'imdb', 'Recovery currently scoped to IMDb sampling')
-    PATHS.verify_fingerprints(config['identity']['source_sha256'])
+    archived_sources = verify_source_fingerprints(config['identity']['source_sha256'], root=ROOT)
     data = PATHS.resolve(config['identity']['data_file'], must_exist=True)
     require(sha(data) == config['identity']['data_sha256'], 'Dataset bytes changed')
     boundary = read(source / 'evaluation_boundary.json')
@@ -134,13 +135,16 @@ def build_plan(source):
         require(key not in index, 'Duplicate original prediction manifest entry')
         index[key] = row
     require(len(index) == len(boundary['policies']) * 5 * 4 * len(METHODS) + 2, 'Original prediction manifest grid incomplete')
-    fingerprints = dict(config['identity']['source_sha256'])
+    # The original identity remains in the plan; freeze the checked current
+    # source versions for this recovery, so further changes still fail closed.
+    fingerprints = {name: sha(PATHS.resolve(name)) for name in archived_sources}
     for path in (data, Path(__file__), ROOT / 'project/infrastructure_retry_protocol.json',
                  ROOT / 'project/retry_robustness_infrastructure.py'):
         fingerprints[PATHS.serialize(path)] = sha(path)
     for name in ('config.json', 'split.json', 'status.json', 'predictions_manifest.json', 'evaluation_boundary.json'):
         fingerprints[PATHS.serialize(source / name)] = sha(source / name)
     baseline = sampling.verify_seal(source / 'baseline')
+    baseline['files'] = PATHS.normalize_fingerprints(baseline['files'])
     fingerprints.update(baseline['files'])
     fingerprints[PATHS.serialize(source / 'baseline/complete.json')] = sha(source / 'baseline/complete.json')
     for row in baseline['rows']:
@@ -153,6 +157,7 @@ def build_plan(source):
             for budget in boundary['budgets']:
                 cell = source / f'policy_{policy}/seed_{seed}/budget_{budget}'
                 sealed = sampling.verify_seal(cell)
+                sealed['files'] = PATHS.normalize_fingerprints(sealed['files'])
                 fingerprints.update(sealed['files'])
                 fingerprints[PATHS.serialize(cell / 'complete.json')] = sha(cell / 'complete.json')
                 rows = prediction_map(sealed['rows'])
@@ -180,7 +185,13 @@ def build_plan(source):
 
 
 def verify_frozen(plan):
-    PATHS.verify_fingerprints(plan['input_sha256'])
+    """Allow audited revisions only for source files identified by the frozen run."""
+    files = PATHS.normalize_fingerprints(plan['input_sha256'])
+    source_names = set(PATHS.normalize_fingerprints(plan.get('source_identity', {}).get('source_sha256', {})))
+    source_names.update({'project/retry_sampling_infrastructure.py', 'project/retry_robustness_infrastructure.py'})
+    source_files = {name: digest for name, digest in files.items() if name in source_names}
+    verify_source_fingerprints(source_files, root=ROOT)
+    PATHS.verify_fingerprints({name: digest for name, digest in files.items() if name not in source_files})
 
 
 def prepare_inputs(source, plan):
@@ -383,8 +394,8 @@ def verify_recovery(source):
     output = recovery_directory(source)
     plan, index = read(output / 'recovery_plan.json'), read(output / 'recovery_index.json')
     verify_frozen(plan)
-    input_hashes = dict(plan['input_sha256'])
-    require(plan['source'] == PATHS.serialize(source), 'Recovery source changed')
+    input_hashes = PATHS.normalize_fingerprints(plan['input_sha256'])
+    require(PATHS.resolve(plan['source']) == source.resolve(), 'Recovery source changed')
     require(index['plan_sha256'] == sha(output / 'recovery_plan.json'), 'Frozen recovery plan changed')
     require(index['status'] in ('completed', 'unresolved_handshake_io'), 'Recovery execution is incomplete')
     require(len(index['cells']) == len(plan['cells']), 'Recovery cell grid incomplete')
@@ -399,7 +410,7 @@ def verify_recovery(source):
             sealed = sampling.verify_seal(folder)
             # Downstream reports must rehash the actual recovered predictions,
             # rules and diagnostics, not only the index containing their hashes.
-            input_hashes.update(sealed['files'])
+            input_hashes.update(PATHS.normalize_fingerprints(sealed['files']))
             input_hashes[PATHS.serialize(folder / 'complete.json')] = attempt['seal_sha256']
             require(all(attempt[key] == value for key, value in sealed.items() if key != 'files'), 'Index differs from attempt seal')
             verify_controls(source, cell, folder, sealed['rows'])
@@ -416,12 +427,13 @@ def verify_recovery(source):
     expected_status = 'completed' if all(c['accepted_attempt'] for c in index['cells']) else 'unresolved_handshake_io'
     require(index['status'] == expected_status, 'Global recovery status inconsistent')
     score_count = verify_report(source, output, plan, index)
-    PATHS.verify_fingerprints(input_hashes)
+    verify_frozen({**plan, 'input_sha256': input_hashes})
     output_hashes = {p.name: sha(p) for p in output.iterdir() if p.is_file() and p.name != 'verification.json'}
     if (output / 'verification.json').exists():
         previous = read(output / 'verification.json')
         require(previous['output_sha256'] == output_hashes, 'Sealed recovery report changed')
-        require(previous['input_sha256'] == input_hashes, 'Sealed recovery artifact bindings changed')
+        require(PATHS.normalize_fingerprints(previous['input_sha256']) == input_hashes,
+                'Sealed recovery artifact bindings changed')
     return {'status': 'passed', 'cells': len(index['cells']), 'original_fingerprints_verified': True,
             'independent_metric_values_checked': score_count, 'input_sha256': input_hashes,
             'input_sha256_path_base': 'repository', 'output_sha256': output_hashes,
@@ -459,6 +471,9 @@ def verify_report(source, output, plan, index):
         # Compare parsed forms to account only for CSV's null/string conversion.
         normalized = pd.read_csv(StringIO(expected.to_csv(index=False)))
         actual = pd.read_csv(output / name)
+        if 'prediction_run' in normalized and 'prediction_run' in actual:
+            for table in (actual, normalized):
+                table['prediction_run'] = table['prediction_run'].map(PATHS.serialize)
         pd.testing.assert_frame_equal(actual, normalized, check_exact=False, rtol=1e-12, atol=1e-12)
     expected = []
     for cell in index['cells']:
@@ -474,6 +489,7 @@ def verify_report(source, output, plan, index):
     require(len(actual) == len(expected), 'Comparison row count changed')
     for before, after in zip(expected, actual):
         require(before.keys() == after.keys(), 'Comparison schema changed')
+        after = {**after, 'prediction_run': PATHS.serialize(after['prediction_run'])}
         for key, value in before.items():
             require(abs(value - after[key]) < 1e-12 if key in ('macro_f1', 'accuracy', 'recall_class_0', 'recall_class_1')
                     else value == after[key], f'Comparison value changed: {key}')

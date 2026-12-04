@@ -34,7 +34,7 @@ def compare(source: Path, reference: Path) -> pd.DataFrame:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("outputs/followup_a2"))
-    parser.add_argument("--reference", type=Path, default=Path("reports/downstream_repair_ablation_20261116"))
+    parser.add_argument("--reference", type=Path, default=Path("reports/downstream_repair_ablation"))
     parser.add_argument("--output", type=Path, default=Path("reports/repair_followup/endpoint_comparison.csv"))
     args = parser.parse_args()
     table = compare(args.source, args.reference)

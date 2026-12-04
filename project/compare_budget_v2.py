@@ -114,54 +114,54 @@ def make_figures(output, tables, runs):
 
 def write_summary(output, tables, runs):
     budgets, seeds = runs["sms"]["budgets"], runs["sms"]["seeds"]
-    lines = ["# SMS 与 AG News：v2 随机查询预算对比", "",
-             f"两组运行均完成预算 {budgets}、查询种子 {seeds} 的完整网格，协议快照、运行设置及实验源码哈希一致。"
-             "每个数据集使用各自的固定训练/测试划分。以下逐数据集报告，没有跨数据集平均 F1 或合并种子。", "",
-             "先看各数据集内部 Repair+Gold 相对 Weak+Gold 的同种子配对差，再比较这种变化是否随数据集而变。"
-             "两个任务的原始 F1 高低不能直接解释为同一种方法在某个任务上更有效。", ""]
+    lines = ["# SMS and AG News random-query comparison", "",
+             f"Both runs cover budgets {budgets} and query seeds {seeds} with matching protocols, settings and source hashes. "
+             "Each dataset has its own fixed split. There is no cross-dataset mean F1 or pooled estimate across seeds.", "",
+             "Compare Repair+Gold with Weak+Gold within each dataset, then compare the paired gains across datasets. "
+             "Absolute F1 scores also reflect differences between the tasks.", ""]
     for dataset in DATASETS:
         primary = [row for row in tables["paired_deltas"] if row["dataset"] == dataset
                    and row["comparison"] == COMPARISONS[0] and row["metric"] == "macro_f1"]
-        signs = Counter("正" if row["delta_mean"] > single.TIE_TOLERANCE else
-                        "负" if row["delta_mean"] < -single.TIE_TOLERANCE else "零" for row in primary)
-        values = "；".join(f"预算 {row['budget']}：{single.fmt(row['delta_mean'], signed=True)}" for row in primary)
-        lines.append(f"- {NAMES[dataset]}：主要比较的平均 macro-F1 配对差为 {values}。"
-                     f"{signs['正']} 个预算为正、{signs['负']} 个为负、{signs['零']} 个为零；这只是当前网格的描述。")
-    lines += ["", f"表中“均值 ± SD”使用 {len(seeds)} 个查询种子的样本标准差（ddof=1），不是置信区间。"
-              "种子只改变训练标签查询顺序，并未生成新的独立测试集；各预算又共享嵌套前缀，不能把不同预算当作独立重复。"
-              f"每个种子累计最多查询 {max(budgets)} 个标签，预算不相加。单种子 SD 显示为 —。", "",
-              "Gold 是花费预算得到的正确训练标签，同一预算和种子的三种有查询方法共用它。"
-              "Direct 只使用 Gold；Weak+Gold 同时使用原规则弱标签；Repair+Gold 使用修复后弱标签。"
-              "C 是分类器的正则化参数，由当前 Gold 的 Direct-only 交叉验证选择并在这三种方法间共享。", "",
-              "类别1召回率是该类真实测试样本中被正确识别的比例：SMS 的类别1是垃圾短信，AG News 的类别1是 Business。"
-              "macro-F1 是各自两个类别 F1 的平均。Weak 是每个数据集各一次的零查询参考，SD 不适用。", "",
-              "| 数据集 | 累计预算 | 方法 | macro-F1 均值 ± SD | 类别1召回率均值 ± SD |",
+        signs = Counter("positive" if row["delta_mean"] > single.TIE_TOLERANCE else
+                        "negative" if row["delta_mean"] < -single.TIE_TOLERANCE else "tied" for row in primary)
+        values = ", ".join(f"budget {row['budget']}: {single.fmt(row['delta_mean'], signed=True)}" for row in primary)
+        lines.append(f"- {NAMES[dataset]} mean paired macro-F1 gains: {values}. "
+                     f"Across budgets, {signs['positive']} were positive, {signs['negative']} negative and {signs['tied']} tied.")
+    lines += ["", f"Tables show mean ± sample SD across {len(seeds)} query seeds (ddof=1). SD is not a confidence interval. "
+              "Seeds change the training query order on a shared test set. Budgets use nested prefixes "
+              f"up to {max(budgets)} labels per seed. A single seed has no sample SD (—).", "",
+              "Gold denotes queried training labels. Direct trains on gold alone. Weak+Gold and Repair+Gold add weak labels "
+              "from the original or repaired rules, respectively. All three share the queried labels and the C selected "
+              "by cross-validation on the Direct training examples.", "",
+              "Class 1 recall is the fraction of actual class 1 test examples recovered (spam for SMS and Business for AG News). "
+              "Macro-F1 averages the two class F1 scores. Each dataset has one zero-query Weak reference.", "",
+              "| Dataset | Cumulative budget | Method | Macro-F1 mean ± SD | Class 1 recall mean ± SD |",
               "|---|---:|---|---:|---:|"]
     for row in tables["method_summary"]:
         lines.append(f"| {NAMES[row['dataset']]} | {row['budget']} | {row['method']} | "
                      f"{single.mean_sd(row['macro_f1_mean'], row['macro_f1_sd'])} | "
                      f"{single.mean_sd(row['recall_class_1_mean'], row['recall_class_1_sd'])} |")
-    lines += ["", "配对差先在同一数据集、预算、种子内计算，再取均值与样本 SD。"
-              "正值表示 Repair+Gold 该指标更高。胜/平/负按未四舍五入的配对差判定，平局容差 1e-12。", "",
-              "| 数据集 | 预算 | 配对比较 | 指标 | 差值均值 ± SD | 胜/平/负 |",
+    lines += ["", "Each difference compares methods within one dataset, budget and seed before averaging. "
+              "Positive values favor Repair+Gold. Win/tie/loss counts use unrounded differences with a tie tolerance of 1e-12.", "",
+              "| Dataset | Budget | Comparison | Metric | Difference, mean ± SD | Wins/ties/losses |",
               "|---|---:|---|---|---:|---:|"]
     for row in tables["paired_deltas"]:
         if row["metric"] in ("macro_f1", "recall_class_1"):
-            metric = "macro-F1" if row["metric"] == "macro_f1" else "类别1召回率"
+            metric = "macro-F1" if row["metric"] == "macro_f1" else "Class 1 recall"
             lines.append(f"| {NAMES[row['dataset']]} | {row['budget']} | {row['comparison']} | {metric} | "
                          f"{single.mean_sd(row['delta_mean'], row['delta_sd'], signed=True)} | "
                          f"{row['wins']}/{row['ties']}/{row['losses']} |")
-    lines += ["", "部分修复和回退全部保留，没有因状态或测试效果而排除组合。"]
+    lines += ["", "All partial repairs and fallbacks are included, regardless of their test scores."]
     for dataset in DATASETS:
         counts = Counter(row["repair_status"] for row in runs[dataset]["diagnostics"])
-        lines.append(f"- {NAMES[dataset]}：" + "；".join(f"{key}={value}" for key, value in sorted(counts.items()))
-                     + f"；整次运行 {runs[dataset]['status']['elapsed_seconds']:.2f} 秒。")
-    lines += ["", "结果依赖数据集、已有规则、所查询样本和固定划分，不能从这些并列观察判定差异的原因。"
-              "此前已查看测试结果，本次属于开发评价，不是未接触测试集的独立确认，也不是完整论文数值复现。"
-              "少量查询种子不能支持稳定优劣或统计显著性结论。", "",
-              "[同尺度 macro-F1 曲线](compare_macro_f1.png) · [同尺度配对差曲线](compare_paired_macro_f1.png)；各有同名 PDF。",
-              "[完整数据](summary.json) · [方法统计](method_summary.csv) · [配对差](paired_deltas.csv) · "
-              "[逐种子配对差](paired_deltas_per_seed.csv) · [逐格诊断](cell_diagnostics.csv) · [来源清单](manifest.json)", ""]
+        lines.append(f"- {NAMES[dataset]}: " + ", ".join(f"{key}={value}" for key, value in sorted(counts.items()))
+                     + f". Total runtime: {runs[dataset]['status']['elapsed_seconds']:.2f} seconds.")
+    lines += ["", "These development results depend on the dataset, rules, queried examples and fixed split. "
+              "Test results were inspected during development. The small number of seeds limits inference about "
+              "statistical significance or the causes of differences between tasks.", "",
+              "[Macro-F1 curves](compare_macro_f1.png) · [Paired gains](compare_paired_macro_f1.png) (also available as PDF).",
+              "[Summary](summary.json) · [Method statistics](method_summary.csv) · [Paired differences](paired_deltas.csv) · "
+              "[Differences per seed](paired_deltas_per_seed.csv) · [Run diagnostics](cell_diagnostics.csv) · [Input manifest](manifest.json)", ""]
     (output / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
 

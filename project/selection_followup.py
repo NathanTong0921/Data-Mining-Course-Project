@@ -74,7 +74,7 @@ def draw(summary, destination):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=Path("reports/active_extension_20261110"))
+    parser.add_argument("--source", type=Path, default=Path("reports/active_extension"))
     parser.add_argument("--report", type=Path, default=Path("reports/repair_followup"))
     args = parser.parse_args()
     cells = trajectories(args.source)

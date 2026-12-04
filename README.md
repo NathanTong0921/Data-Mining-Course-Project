@@ -1,12 +1,6 @@
 # Repair Labeling Rules or Train Classifiers? Text Classification under a Limited Annotation Budget
 
-AIAA 3111 Data Mining · Group 22
-
-GitHub repository: https://github.com/NathanTong0921/Data-Mining-Course-Project
-
-We compare three ways to train a text classifier using the same human labels: train on those labels alone, add weak labels from the original rules, or repair the rules and then add their weak labels. The experiments use SMS spam detection, AG News topic classification and IMDb sentiment classification.
-
-The full datasets can be downloaded as described below.
+This repository trains and compares text classifiers using human labels, original labeling rules and repaired rules on SMS, AG News and IMDb. Start with the SMS example below to check your installation. To reproduce a particular table or figure, use the [experiment commands](docs/REPRODUCE_REPORT.md).
 
 ## 1. Install dependencies
 
@@ -63,13 +57,7 @@ python -m project.prepare_data --dataset imdb --skip-nltk
 | AG News, science and technology / business | `agnews.csv` | `data/agnews.csv` | 60,000 | 60,000 |
 | IMDb, negative / positive review | `imdb.csv` | `data/imdb.csv` | 50,000 | 50,000 |
 
-If the automatic download fails, download `RuleCleanerDatasets.zip` from the same record and extract its `RuleCleanerDatasets/` directory at the project root. Then run the commands below. Preparation preserves the authors’ text and record order. The experiment runner cleans the text and keeps identical cleaned texts together when splitting the data. [Dataset and split details](data/README.md)
-
-```sh
-python -m project.prepare_data --dataset sms --author-file RuleCleanerDatasets/spam.csv
-python -m project.prepare_data --dataset agnews --author-file RuleCleanerDatasets/agnews.csv --skip-nltk
-python -m project.prepare_data --dataset imdb --author-file RuleCleanerDatasets/imdb.csv --skip-nltk
-```
+The [data guide](data/README.md) covers manual download, input verification, labels and grouped train/test splits.
 
 ## 3. Run the code
 
@@ -87,7 +75,7 @@ Open `outputs/sms_50_seed1/SUMMARY.md` for the four test scores and `status.json
 python -m project.summarize_report_main --output outputs/report_main
 ```
 
-The command writes `scores_by_budget.csv` and `repair_direction_counts.csv`. To check the reported scores directly against all held-out labels, run the command below after section 2. The course code package includes `RuleCleaner_test_predictions.zip`. This check scores the saved predictions itself and verifies their identities and checksums.
+The command writes `scores_by_budget.csv` and `repair_direction_counts.csv`. To score the original test predictions again, prepare the three datasets and place `RuleCleaner_test_predictions.zip` from the course code package in the repository root. This optional check uses the full experiment environment.
 
 ```sh
 python -m project.verify_report_predictions --output outputs/review/prediction_check
@@ -111,4 +99,4 @@ This workflow uses all records after cleaning, two splits per task, five query s
 python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-The experiment scripts are in [project/](project/). The upstream implementation is in [rulecleaner_src/](rulecleaner_src/). [Upstream code and data credits](docs/UPSTREAM.md)
+The course experiment code is in [project/](project/). The rule-repair implementation in [rulecleaner_src/](rulecleaner_src/) comes from the [RuleCleaner authors' pinned commit](https://github.com/chenjie-li-cs/RuleCleanerKDD25/tree/6b4defc362bf1f15938bc704a4aaea4ff4068c82). The installation above uses their custom [Snorkel fork](https://github.com/JayLi2018/snorkel/tree/57399e9249ea7a6d621151cc83b06bb1fef6e914).

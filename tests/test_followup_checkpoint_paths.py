@@ -19,7 +19,7 @@ class FollowupCheckpointPathsTests(unittest.TestCase):
             load_a2_audit(report, evidence)
 
     def test_baseline_seals_support_run_and_repository_relative_paths(self):
-        folder = ROOT / "reports" / "robustness_extension_20261110"
+        folder = ROOT / "reports" / "robustness_extension"
         name = "train_baseline_labels.npz"
         expected_file = folder / name
         for path in (name, expected_file.relative_to(ROOT).as_posix()):

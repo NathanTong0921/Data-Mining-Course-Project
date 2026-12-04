@@ -10,7 +10,7 @@ Run these commands from the repository root after following the [installation an
 | Fig. 5, Table III and Fig. S9 | Audit corrected and newly introduced training-label errors by class and trace the two example texts. [Training-label audit](../project/repair_error_followup.py) |
 | Fig. 3, Fig. S8 and poster IMDb panel | Cross the rule votes with original/refitted Snorkel and compare both majority-vote controls. [Six conditions](../project/run_vote_cross.py) · [Independent verifier](../project/verify_vote_cross.py) |
 | Fig. S7 | Change the total weight given to weak labels at a fixed budget. [Weight sweep](../project/repair_weight_followup.py) |
-| Figs. S3, S4, S5 and §6 | [Query composition](../project/selection_followup.py) · [Fixed-C sensitivity](../project/run_parameter_extension.py) · [Area under the budget curve](../project/summarize_label_efficiency.py) · [IMDb input lengths](../project/audit_token_lengths.py) |
+| Figs. S3, S4, S5 and Appendix C records | [Query composition](../project/selection_followup.py) · [Fixed-C sensitivity](../project/run_parameter_extension.py) · [Area under the budget curve](../project/summarize_label_efficiency.py) · [IMDb input lengths](../project/audit_token_lengths.py) |
 
 ## Restore inputs for historical runs
 
@@ -20,7 +20,7 @@ Run these commands from the repository root after following the [installation an
 python -m project.restore_replay_inputs --bundle RuleCleaner_replay_inputs.zip
 ```
 
-**Source-only checkout.** With access to the course repository, the same inputs are available from the [A2/A3 archive](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/a2-a3-replay-inputs-v1) and [follow-up reference commit](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/downstream_repair_ablation_20261116). To prepare the offline archive for another machine, run `python -m project.restore_replay_inputs --build-bundle RuleCleaner_replay_inputs.zip` in an authenticated checkout.
+**Source-only checkout.** The restore commands below fetch the [A2/A3 archive](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/a2-a3-replay-inputs-v1) and the [follow-up reference commit](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/8f4aedc11ab7641b6009211ca2ce728de80665fe). Use an account with read access to the course repository. To prepare a portable archive for another machine, run `python -m project.restore_replay_inputs --build-bundle RuleCleaner_replay_inputs.zip` in that checkout.
 
 If you received source files without either the bundled archive or Git metadata and have repository access, initialize the remote before fetching. A clone already has this remote.
 
@@ -45,14 +45,14 @@ python -m project.summarize_robustness_extension --input outputs/review/a2 --ret
 python -m project.summarize_report_main --input outputs/review/a2_report/paired_changes.csv --output outputs/review/main_tables
 ```
 
-The A2 summary verifies paired predictions before pooling. The retry step follows the recorded policy for worker-start failures. A timed-out rule repair can remain in the results. For one complete SMS condition, run `python -m project.run_robustness_extension --dataset sms --split-seed 20261012 --seeds 1 --budgets 20 --output outputs/review/sms_b20`.
+The A2 summary verifies paired predictions before pooling. The retry step follows the recorded policy for worker-start failures. A timed-out rule repair can remain in the results.
 
 ## SMS diagnostics
 
 The historical mechanism study uses one split, three query seeds and the archived SMS and AG News budget runs. The poster’s SMS panel selects the 100-label TF-IDF conditions. The separate training-label audit excludes all queried messages and reports the two spam cohorts by seed. Test-set spam recall comes from the trained classifiers.
 
 ```sh
-python -m project.run_repair_mechanism --sms-input outputs/sms_budget_v2_random_s123_20261102 --agnews-input outputs/agnews_budget_v2_random_s123_20261102 --sms-data data/sms.csv --agnews-data data/agnews.csv --output outputs/review/mechanism
+python -m project.run_repair_mechanism --sms-input outputs/sms_budget_v2_random_s123 --agnews-input outputs/agnews_budget_v2_random_s123 --sms-data data/sms.csv --agnews-data data/agnews.csv --output outputs/review/mechanism
 python -m project.summarize_repair_mechanism --input outputs/review/mechanism --output outputs/review/mechanism_report
 python -m project.audit_sms_training_labels --output outputs/review/sms_training_audit
 ```
@@ -82,22 +82,32 @@ python -m project.summarize_vote_cross --report outputs/review/vote_tables
 python -m project.verify_vote_cross --source outputs/review/followup_a2 --input outputs/review/votes --report outputs/review/vote_tables
 ```
 
-**Recreate the reported vote-swap means.** The course code package also includes the team's [original 120 per-condition scores](https://github.com/NathanTong0921/Data-Mining-Course-Project/blob/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/vote_cross/scores.csv). To regenerate Fig. 3/S8's arm means and contrasts from these records in a separate directory, run:
+**Recreate the reported vote-swap means.** From a Git checkout, download the [original 120 per-condition scores](https://github.com/NathanTong0921/Data-Mining-Course-Project/blob/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/vote_cross/scores.csv) using GitHub's **Download raw file** option and save the CSV as `reports/vote_cross/scores.csv` (create the directory if needed). The course code package includes this file. To regenerate the arm means and contrasts in Figs. 3 and S8, run:
 
 ```sh
 python -m project.summarize_vote_cross --scores reports/vote_cross/scores.csv --report outputs/review/published_votes
 ```
 
-The team's original per-text predictions for this **separate follow-up** are unavailable in the submission. Fresh rule optimization can produce different scores. For example, for AG News on split 20261012 with seed 1, the recorded and repeated original-rule arm both scored 82.04. The repaired-vote arm with Snorkel held fixed scored 77.40 in the report and 80.03 in the repeat. The independent verifier checks each newly fitted run against its own votes and predictions. The main A2 study has a separate archive of the exact test predictions used for its tables.
+The vote-cross archive contains per-condition scores. Fresh optimization can yield different results. Use the verifier above to check a new run against its own votes and predictions. For the main paired study, the [prediction check](../README.md#3-run-the-code) uses the original test predictions.
 
 ## Acquisition, regularization, label efficiency and text length
 
-**Acquisition and label efficiency.** These two commands recompute the appendix summaries from the A1 and A2 score records already in the repository. Fig. S3 counts the 130 acquisitions after the shared first 20 and evaluates Direct using all 150 labels. Fig. S5 uses the A2 random-query curves. Instructions for generating new acquisition runs are in the [A1 experiment guide](../reports/active_extension_20261110/README.md).
+**Acquisition and label efficiency.** These commands recompute the appendix summaries from the included score records. Fig. S3 counts the 130 acquisitions after the shared first 20 and evaluates Direct using all 150 labels. Fig. S5 uses the A2 random-query curves.
 
 ```sh
-python -m project.selection_followup --source reports/active_extension_20261110 --report outputs/review/selection
-python -m project.summarize_label_efficiency --input A1=reports/active_extension_20261110/model_scores.csv --input A2=reports/robustness_extension_20261110/model_scores.csv --output outputs/review/efficiency
+python -m project.selection_followup --source reports/active_extension --report outputs/review/selection
+python -m project.summarize_label_efficiency --input A1=reports/active_extension/model_scores.csv --input A2=reports/robustness_extension/model_scores.csv --output outputs/review/efficiency
 ```
+
+To generate fresh A1 runs for the two tasks in its summary, run:
+
+```sh
+python -m project.run_active_extension --dataset sms --data data/sms.csv --output outputs/review/active/sms
+python -m project.run_active_extension --dataset agnews --data data/agnews.csv --output outputs/review/active/agnews
+python -m project.summarize_active_extension --sms-input outputs/review/active/sms --agnews-input outputs/review/active/agnews --output outputs/review/active_tables
+```
+
+The defaults above run random, disagreement-plus-diversity and uncertainty sampling at four budgets and five query seeds. Additional stratified and oracle controls have separate entry points. For SMS and AG News see `python -m project.run_sampling_revision --help`. For IMDb see `python -m project.run_imdb_sampling_completion --help` and choose `--stage active` or `--stage sampling`. Oracle controls use privileged labels and are summarized separately from budget-feasible policies.
 
 **Fixed-C study.** Use the restored supervision and frozen vectors to refit the classifiers at three fixed regularization settings. The independent check compares the saved predictions and metrics.
 
@@ -109,5 +119,5 @@ python -m project.verify_parameter_extension --input outputs/review/a3 --report 
 **IMDb length check.** Use the encoder environment and fixed tokenizer snapshot described in [SETUP](SETUP.md). The audit counts tokens before truncation on the cleaned texts and records the share above 256 tokens, separately for each partition and the full corpus. It uses the tokenizer only.
 
 ```sh
-python -m project.audit_token_lengths --data data/imdb.csv --split outputs/imdb_budget_v2_random_s123_20261106/split.json --tokenizer outputs/models/all-MiniLM-L6-v2/tokenizer.json --output outputs/review/imdb_token_lengths.json
+python -m project.audit_token_lengths --data data/imdb.csv --split outputs/imdb_budget_v2_random_s123/split.json --tokenizer outputs/models/all-MiniLM-L6-v2/tokenizer.json --output outputs/review/imdb_token_lengths.json
 ```

@@ -94,7 +94,7 @@ def run(source, data, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=Path("outputs/sms_budget_v2_random_s123_20261102"),
+    parser.add_argument("--source", type=Path, default=Path("outputs/sms_budget_v2_random_s123"),
                         help="Full SMS v2 run or its restored historical inputs")
     parser.add_argument("--data", type=Path, default=Path("data/sms.csv"))
     parser.add_argument("--output", type=Path, default=Path("outputs/sms_training_audit"))

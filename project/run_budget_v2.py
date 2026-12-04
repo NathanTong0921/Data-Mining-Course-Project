@@ -139,53 +139,53 @@ def train_predict_balanced(x_train, x_test, weak, gold, method, c_value):
 
 
 def write_summary(output: Path, rows: list[dict], cases: list[dict], dataset: str) -> None:
-    recall_name = {"sms": "垃圾短信召回率", "agnews": "Business 类召回率",
-                   "imdb": "正面影评召回率"}[dataset]
-    lines = ["# 四方法预算实验结果", "",
-             "这是统一 v2 流程的开发实验。Weak 为零查询参考；其余三种方法在每个种子和预算下共享同一批已查询标签及同一个 C。",
-             "", f"| 方法 | seed | 查询数 | C | macro-F1 | {recall_name} | 准确率 | 修复状态 |",
+    recall_name = {"sms": "Spam recall", "agnews": "Business recall",
+                   "imdb": "Positive review recall"}[dataset]
+    lines = ["# Budget experiment results", "",
+             "Weak is the zero-query reference. For each seed and budget the other three methods share the queried labels and C.",
+             "", f"| Method | Seed | Queries | C | Macro-F1 | {recall_name} | Accuracy | Repair status |",
              "|---|---:|---:|---:|---:|---:|---:|---|"]
     for row in rows:
         repair = row.get("repair") or {}
         lines.append(f"| {row['method']} | {row['seed'] if row['seed'] is not None else '—'} | "
                      f"{row['query_count']} | {row.get('C', '—')} | {row['macro_f1']:.4f} | "
                      f"{row['recall_class_1']:.4f} | {row['accuracy']:.4f} | {repair.get('status', '—')} |")
-    lines += ["", "主要比较：Repair+Gold − Weak+Gold，观察修复规则是否在相同正确标签之外增加价值。"]
+    lines += ["", "Repair+Gold minus Weak+Gold measures the gain from repair under the same annotation budget."]
     for row in rows:
         if row["method"] == "Repair+Gold":
             peer = next(r for r in rows if r["method"] == "Weak+Gold"
                         and r["seed"] == row["seed"] and r["budget"] == row["budget"])
-            lines.append(f"- seed {row['seed']}，预算 {row['budget']}：macro-F1 差值 "
-                         f"{row['macro_f1'] - peer['macro_f1']:+.4f}。")
-    lines += ["", "## 规则修改案例", "",
-              "按运行顺序、原规则序号及已查询样本顺序确定，最多展示两个。案例说明规则输出的变化，不代表测试泛化收益；测试结果不参与案例选择。"]
+            lines.append(f"- Seed {row['seed']}, budget {row['budget']}: macro-F1 difference "
+                         f"{row['macro_f1'] - peer['macro_f1']:+.4f}.")
+    lines += ["", "## Rule edits", "",
+              "Up to two examples are selected by run order, original rule index and training query order. Test scores play no role in selection."]
     for index, case in enumerate(cases[:2], 1):
         example = case.get("queried_example") or {}
-        lines += ["", f"### 案例 {index}：seed {case['seed']}，预算 {case['budget']}，规则 {case.get('rule_index', '—')}", "",
-                  f"样本 ID：`{example.get('id', '未提供')}`；正确标签：`{example.get('gold_label', '未提供')}`；"
-                  f"规则输出：`{example.get('before_rule_output', '未提供')}` → `{example.get('after_rule_output', '未提供')}`。",
-                  "", "标签含义：-1=弃权；SMS 的 0=普通短信、1=垃圾短信；AG News 的 0=Technology、1=Business；IMDb 的 0=负面影评、1=正面影评。",
-                  "", "样本文本（只来自已查询训练集）：", "", "```text",
-                  str(example.get("text", "未提供")).replace("```", "'''"), "```"]
-        for heading, key in (("修复前该样本经过的条件", "before_path"), ("修复后该样本经过的条件", "after_path")):
+        lines += ["", f"### Case {index}: seed {case['seed']}, budget {case['budget']}, rule {case.get('rule_index', '—')}", "",
+                  f"Example ID: `{example.get('id', 'unavailable')}`. Gold: `{example.get('gold_label', 'unavailable')}`. "
+                  f"Rule output: `{example.get('before_rule_output', 'unavailable')}` → `{example.get('after_rule_output', 'unavailable')}`.",
+                  "", "Labels: -1 = abstain. SMS 0/1 = ordinary/spam. AG News 0/1 = Technology/Business. IMDb 0/1 = negative/positive.",
+                  "", "Text of the queried training example:", "", "```text",
+                  str(example.get("text", "unavailable")).replace("```", "'''"), "```"]
+        for heading, key in (("Rule path before repair", "before_path"), ("Rule path after repair", "after_path")):
             path = case.get(key) or {}
             steps = path.get("steps", [])
-            lines += ["", heading + "：", ""]
+            lines += ["", heading + ":", ""]
             for step in steps[:8]:
-                predicate = str(step.get("predicate", "未提供")).replace("`", "'").replace("\n", " ")
-                lines.append(f"- `{predicate}`：{'满足' if step.get('matched') else '不满足'}。")
+                predicate = str(step.get("predicate", "unavailable")).replace("`", "'").replace("\n", " ")
+                lines.append(f"- `{predicate}`: {'matched' if step.get('matched') else 'did not match'}.")
             if len(steps) > 8:
-                lines.append(f"- 其余 {len(steps) - 8} 个条件见完整案例文件。")
+                lines.append(f"- See the case file for the remaining {len(steps) - 8} conditions.")
             if not steps:
-                lines.append("- 没有可展示的条件路径；完整规则见案例文件。")
-            lines.append(f"- 输出：`{path.get('output', '未提供')}`。")
-        lines += ["", "[查看完整规则与案例](rule_cases.json)。"]
+                lines.append("- No conditions recorded. The case file contains the complete rule.")
+            lines.append(f"- Output: `{path.get('output', 'unavailable')}`.")
+        lines += ["", "[Complete rules and examples](rule_cases.json)."]
     if not cases:
-        lines += ["", "本次没有可展示的已改变规则案例；请查看 repair.json 的求解／执行状态。"]
-    lines += ["", "## 如何解释", "",
-              "单个预算和种子只用于接通并理解实验，不支持稳定优劣结论。应保留部分修复与回退运行，再按固定协议扩展预算和种子。",
-              "", "C 由当前已付费标签上的 Direct-only 分组交叉验证选出，并共享给三种有查询方法；不是逐方法最优调参。Weak 使用预先固定 C=1000。",
-              "", "此前 SMS／AG News 测试结果已被查看；本次属于开发评价，不是未接触测试数据的独立确认，也不是完整论文数值复现。", ""]
+        lines += ["", "No changed rule examples available. See the solver and execution status in repair.json."]
+    lines += ["", "## Interpretation", "",
+              "A single budget and seed illustrate the workflow. Compare multiple seeds and budgets and retain partial repairs and fallbacks.",
+              "", "Direct-only grouped cross-validation on the queried labels selects one C for all three paid methods. Weak uses C=1000.",
+              "", "SMS and AG News test scores were inspected during development. These runs evaluate the project workflow rather than reproducing every paper result.", ""]
     (output / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
 

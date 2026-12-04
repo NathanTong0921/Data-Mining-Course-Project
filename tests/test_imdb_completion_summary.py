@@ -135,10 +135,10 @@ class SamplingSourceIntegrityTests(unittest.TestCase):
         self.enterContext(patch.object(summary, 'repo_path', side_effect=paths.resolve))
         self.enterContext(patch.object(summary, 'repo_relative', side_effect=paths.serialize))
         self.sources = [
-            {'kind': 'A2_random_reused', 'path': 'outputs/robustness_extension_20261110/imdb_20261012',
+            {'kind': 'A2_random_reused', 'path': 'outputs/robustness_extension/imdb_20261012',
              'status': 'passed'},
-            {'kind': 'active', 'path': 'outputs/imdb_completion_20261110/active', 'status': 'passed'},
-            {'kind': 'revision', 'path': 'outputs/imdb_completion_20261110/sampling', 'status': 'passed'},
+            {'kind': 'active', 'path': 'outputs/imdb_completion/active', 'status': 'passed'},
+            {'kind': 'revision', 'path': 'outputs/imdb_completion/sampling', 'status': 'passed'},
         ]
         fingerprints = {}
         for source in self.sources:
@@ -189,7 +189,7 @@ class SamplingSourceIntegrityTests(unittest.TestCase):
         inputs = summary.Inputs()
         inputs.sampling_sources(self.audit)
         self.assertEqual(inputs.hashes, self.audit['input_sha256'])
-        del self.audit['input_sha256']['outputs/robustness_extension_20261110/imdb_20261012/status.json']
+        del self.audit['input_sha256']['outputs/robustness_extension/imdb_20261012/status.json']
         with self.assertRaisesRegex(ValueError, 'Sampling source status is not sealed'):
             summary.Inputs().sampling_sources(self.audit)
 

@@ -31,7 +31,7 @@ FALLBACK_C = 1000.0
 SEEDS = (1, 2, 3)
 BUDGETS = (20, 50, 100, 150)
 DATASETS = ("sms", "agnews")
-PROTOCOL_PATH = Path(__file__).with_name("stability_protocol_20261020.json")
+PROTOCOL_PATH = Path(__file__).with_name("stability_protocol.json")
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -328,7 +328,7 @@ def main(argv=None):
     repo_root = repo_path(args.repo_root)
     args.source_root = repo_path(args.source_root, root=repo_root) if args.source_root else repo_root / "outputs"
     args.data_root = repo_path(args.data_root, root=repo_root) if args.data_root else repo_root / "data"
-    output = repo_path(args.output, root=repo_root) if args.output else repo_root / "outputs/stability_20261020/classifier"
+    output = repo_path(args.output, root=repo_root) if args.output else repo_root / "outputs/stability/classifier"
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite diagnostic output: {output}")
     args.protocol = repo_path(args.protocol, root=repo_root)

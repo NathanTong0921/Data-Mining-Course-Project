@@ -220,7 +220,7 @@ class SummaryV2Tests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((self.root / "results.json").read_bytes()).hexdigest(), original_hash)
         self.assertIn("seed_3/budget_4/repair.json", manifest["input_sha256"])
         self.assertEqual(read_json(output / "summary.json")["method_summary"], tables["method_summary"])
-        self.assertIn("不是置信区间", (output / "SUMMARY.md").read_text(encoding="utf-8"))
+        self.assertIn("not a confidence interval", (output / "SUMMARY.md").read_text(encoding="utf-8"))
         for metric in ("macro_f1", "recall_class_1"):
             self.assertTrue((output / f"budget_{metric}.png").read_bytes().startswith(b"\x89PNG"))
             self.assertTrue((output / f"budget_{metric}.pdf").read_bytes().startswith(b"%PDF"))

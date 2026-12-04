@@ -140,8 +140,8 @@ def verify(source, report, paths, *, write=True):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', default='outputs/full_gold_reference_revision_20261110')
-    parser.add_argument('--report', default='reports/full_gold_reference_revision_20261110')
+    parser.add_argument('--source', default='outputs/full_gold_reference_revision')
+    parser.add_argument('--report', default='reports/full_gold_reference_revision')
     parser.add_argument('--read-only', action='store_true')
     args = parser.parse_args(argv)
     paths = project_paths(ROOT)

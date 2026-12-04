@@ -23,11 +23,11 @@ from project.run_robustness_extension import Evidence, load_cache, require
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = {
-    ('agnews', 20261012): 'agnews_budget_v2_random_s123_20261102',
-    ('agnews', 20261104): 'agnews_split_20261104',
-    ('imdb', 20261012): 'imdb_budget_v2_random_s123_20261106',
+    ('agnews', 20261012): 'agnews_budget_v2_random_s123',
+    ('agnews', 20261104): 'agnews_split',
+    ('imdb', 20261012): 'imdb_budget_v2_random_s123',
 }
-REFERENCE = ROOT / 'reports/downstream_repair_ablation_20261116'
+REFERENCE = ROOT / 'reports/downstream_repair_ablation'
 LABEL_NAMES = {'agnews': ['Sci/Tech', 'Business'], 'imdb': ['Negative', 'Positive']}
 
 

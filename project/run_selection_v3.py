@@ -117,15 +117,15 @@ def commit_acquisition(seed_dir, oracle, choice, paid_ids, train_ids, *, policy,
 
 
 def write_summary(output, rows, dataset, policies):
-    recall = "垃圾短信召回率" if dataset == "sms" else "Business 类召回率"
+    recall = "Spam recall" if dataset == "sms" else "Business recall"
     weak = next(row for row in rows if row["method"] == "Weak")
-    lines = ["# 两种选样策略的预算实验", "",
-             "这是开发实验。当前只实现随机和冻结原始规则的分歧＋多样性；尚未实现完整五策略对照。",
-             "所有策略共享相同前 20 个随机 ID；此后每个策略内部三种有查询方法共享查询账本和 C。",
-             "Weak 只拟合一次，下表按策略重复展示同一个零查询参考。", ""]
+    lines = ["# Budget comparison of two query strategies", "",
+             "This pilot compares random sampling and disagreement plus diversity using the original, frozen rules.",
+             "Both policies start with the same 20 random IDs. The three paid methods share the query ledger and C within each policy.",
+             "Weak is fitted once. Its zero-query reference is repeated in each policy table.", ""]
     for policy in policies:
         lines += [f"## {policy}", "",
-                  f"| 方法 | seed | 预算 | 查询数 | C | macro-F1 | {recall} | 修复状态 |",
+                  f"| Method | Seed | Budget | Queries | C | Macro-F1 | {recall} | Repair status |",
                   "|---|---:|---:|---:|---:|---:|---:|---|"]
         for row in [weak] + [r for r in rows if r.get("policy") == policy]:
             repair = row.get("repair") or {}
@@ -134,19 +134,19 @@ def write_summary(output, rows, dataset, policies):
                          f"{row['recall_class_1']:.4f} | {repair.get('status', '—')} |")
         lines.append("")
     if set(POLICIES) <= set(policies):
-        lines += ["## 同一预算、种子的策略比较", "",
-                  "下表为分歧＋多样性减去随机的 macro-F1。预算 20 是相同起点。", "",
-                  "| 方法 | seed | 预算 | macro-F1 差值 |", "|---|---:|---:|---:|"]
+        lines += ["## Matched policy comparison", "",
+                  "Each entry is macro-F1 under disagreement plus diversity minus macro-F1 under random sampling. The runs start from identical labels at budget 20.", "",
+                  "| Method | Seed | Budget | Macro-F1 difference |", "|---|---:|---:|---:|"]
         lookup = {(r.get("policy"), r["seed"], r["budget"], r["method"]): r for r in rows}
         for row in rows:
             if row.get("policy") == "disagreement_diversity":
                 peer = lookup[("random", row["seed"], row["budget"], row["method"])]
                 lines.append(f"| {row['method']} | {row['seed']} | {row['budget']} | {row['macro_f1'] - peer['macro_f1']:+.4f} |")
-    lines += ["", "单种子、小预算试运行只检查流程，不支持稳定优劣结论。此前测试结果已被查看；这不是独立确认或完整论文数值复现。",
-              "所有请求的策略、种子与预算拟合完毕后才计算测试指标；部分修复与回退结果全部保留。",
-              "C 仅由当前已付费标签的 Direct 分组交叉验证选择；三种方法共用 C，不是各自最优调参。",
-              "分歧＋多样性选样不接收 Gold，其顺序依赖文本、原始规则与已选 ID；没有不确定性控制模型。",
-              "", "[查看查询与评价记录](evaluation_boundary.json) · [查看规则案例](rule_cases.json)", ""]
+    lines += ["", "This development pilot uses a previously inspected test set. A small run with one seed checks the workflow.",
+              "Test metrics are computed after fitting all requested policies, seeds and budgets. Partial repairs and fallbacks are retained.",
+              "Grouped cross-validation on the current queried labels selects the Direct C, which all three methods share.",
+              "Disagreement plus diversity selects with text, original rule votes and previously selected IDs. It has no access to gold labels.",
+              "", "[Query and evaluation records](evaluation_boundary.json) · [Rule examples](rule_cases.json)", ""]
     (output / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
 
 

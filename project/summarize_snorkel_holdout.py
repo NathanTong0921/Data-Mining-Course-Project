@@ -233,8 +233,8 @@ def summarize_groups(paired):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, nargs=4, required=True, help="Four completed inference directories")
-    parser.add_argument("--original-lr", type=Path, default=Path("outputs/representation_20261104"))
-    parser.add_argument("--new-lr", type=Path, default=Path("outputs/split_representation_20261104"))
+    parser.add_argument("--original-lr", type=Path, default=Path("outputs/representation"))
+    parser.add_argument("--new-lr", type=Path, default=Path("outputs/split_representation"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     original_lr, new_lr, output = [repo_path(p) for p in (args.original_lr, args.new_lr, args.output)]

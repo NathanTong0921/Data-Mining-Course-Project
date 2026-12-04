@@ -11,7 +11,7 @@ from project.portable_paths import repo_path
 from project.summarize_label_efficiency import read_rows, write_csv
 
 
-DEFAULT_INPUT = "reports/robustness_extension_20261110/paired_changes.csv"
+DEFAULT_INPUT = "reports/robustness_extension/paired_changes.csv"
 TIE_TOLERANCE = 1e-12  # A2 uses this tolerance on the original 0–1 F1 scale.
 
 

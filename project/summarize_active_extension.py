@@ -36,7 +36,7 @@ def summarize(sources, output):
                      'predictions_manifest.json','paired_changes.csv','timings.json','verification.json'):
             fingerprints[repo_relative(root/name)]=active.sha(root/name)
         indexed={(r['policy'],r['seed'],r['budget'],r['method']):r for r in rows if r['budget']}
-        legacy=active.ROOT/'outputs'/f'{dataset}_budget_v2_random_s123_20261102'
+        legacy=active.ROOT/'outputs'/f'{dataset}_budget_v2_random_s123'
         if legacy.exists():
             for seed in (1,2,3):
                 for budget in active.BUDGETS:
@@ -225,7 +225,7 @@ def summarize(sources, output):
         '- These comparisons do not establish optimality of each classifier or universal necessity of repair. Initial rule-writing cost is unmeasured.',
         '- Partial repairs and solver/worker fallbacks are retained. This extension does not perform B-class mechanism experiments.', '']
     lines += ['## Reproduction','',
-        'Use the pinned project environment and author data described in ../../docs/SETUP.md. '
+        'From the repository root, follow the installation and data steps in `README.md`. '
         'On Windows, set TEMP and TMP to a writable project-local directory before launching CBC. '
         'The runner fixes BLAS and PyTorch thread counts to one.','',
         '```powershell',

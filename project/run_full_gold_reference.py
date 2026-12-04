@@ -34,9 +34,9 @@ C_VALUES = (100, 1000, 10000)
 METRICS = ('macro_f1', 'accuracy', 'recall_class_0', 'recall_class_1')
 VERSION = '2026-11-10-full-gold-reference-v2'
 DATASETS = {
-    'sms': ('SMS', '正常短信', '垃圾短信'),
-    'agnews': ('AG News', '科技', '商业'),
-    'imdb': ('IMDb', '负面', '正面'),
+    'sms': ('SMS', 'Ordinary', 'Spam'),
+    'agnews': ('AG News', 'Technology', 'Business'),
+    'imdb': ('IMDb', 'Negative', 'Positive'),
 }
 
 
@@ -329,19 +329,19 @@ def run(args):
     for name in ('model_scores.csv', 'predictions_manifest.json', 'config.json', 'verification.json'):
         shutil.copyfile(output / name, report / name)
     title, class_0, class_1 = DATASETS[dataset]
-    lines = [f'# {title} 全训练标签参考', '',
-        '这是新增的充足监督参考，使用每个划分的全部训练标签，**不属于 20–150 条标注预算主实验，也不是数学上界**。',
-        'TF-IDF 已使用 word unigram + bigram；MiniLM（若启用）为冻结预训练编码器。每个 C 全部报告，不按测试集选最佳值。', '',
-        f'| 划分 | 表示 | C | 训练标签数 | 宏 F1 | Accuracy | {class_0}召回率 | {class_1}召回率 |',
+    lines = [f'# {title} all-gold training reference', '',
+        'This reference uses every training label within each split. The 20–150-label budget study uses a different supervision level.',
+        'TF-IDF uses word unigrams and bigrams. MiniLM, when enabled, uses a frozen pretrained encoder. Results are reported for every C.', '',
+        f'| Split | Representation | C | Training labels | Macro-F1 | Accuracy | {class_0} recall | {class_1} recall |',
         '|---|---|---:|---:|---:|---:|---:|---:|']
     for r in results:
         lines.append(f"| {r['split_seed']} | {r['representation']} | {r['C']} | {r['training_labels_used']} | "
                      + ' | '.join(f"{r[m]:.4f}" for m in METRICS) + ' |')
-    lines += ['', '用途：检查给定表示、分类器与固定 C 在充足训练标签下的表现。不能据此单独判定规则修复下降的原因；与低预算成绩的差距混合了监督数量等因素。',
-        '两个划分共享语料，多个 C 也共享训练/测试样本；这些行不是独立重复，不提供显著性证明。',
-        '训练权重沿用主流程：Direct 全 gold，类别内平衡，总权重为 1。拟合接口仅获得各自训练标签，全部预测保存后才读取对应留出标签统一评分。',
-        '复现入口：`python -m project.run_full_gold_reference --help`。依赖与结果定位路径相对于仓库根目录；MiniLM 必须显式提供 `--vectors`。环境诊断可能包含本机库路径。',
-        '报告数字来自 `model_scores.csv`；`verification.json` 记录输入、源码、输出哈希及逐预测重算检查。完整预测留在其 `prediction_file` 指定的运行目录。', '']
+    lines += ['', 'This reference measures each representation and fixed-C classifier with ample supervision. Differences from the budget study also reflect the number of labels.',
+        'The splits use the same corpus. Settings of C reuse the same training and test examples within a split.',
+        'Direct uses only gold labels, balanced by class with total weight one. Held-out labels are read for scoring after all predictions are saved.',
+        'Run `python -m project.run_full_gold_reference --help`. Paths are relative to the repository root. MiniLM requires `--vectors`. Environment diagnostics may contain local library paths.',
+        'See `model_scores.csv` for scores and `verification.json` for input, source and output hashes and prediction checks. Each prediction file is listed under `prediction_file`.', '']
     (report / 'README.md').write_text('\n'.join(lines), encoding='utf-8')
     print(json.dumps({'status': 'passed', 'models': len(results), 'report': paths.serialize(report)}), flush=True)
 
@@ -353,8 +353,8 @@ def parse_args(argv=None):
     parser.add_argument('--representations', nargs='+', choices=['tfidf', 'minilm'], default=['tfidf', 'minilm'])
     parser.add_argument('--vectors', help='Repository-relative frozen vector directory for this dataset; explicit for MiniLM')
     parser.add_argument('--reference-splits', nargs='*', default=[], help='Optional two existing split.json paths for exact parity')
-    parser.add_argument('--output', default='outputs/full_gold_reference_revision_20261110')
-    parser.add_argument('--report', default='reports/full_gold_reference_revision_20261110')
+    parser.add_argument('--output', default='outputs/full_gold_reference_revision')
+    parser.add_argument('--report', default='reports/full_gold_reference_revision')
     args = parser.parse_args(argv)
     if args.data is None:
         args.data = f'data/{args.dataset}.csv'

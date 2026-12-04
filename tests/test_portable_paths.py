@@ -142,6 +142,15 @@ class PortablePathTests(unittest.TestCase):
         with self.assertRaisesRegex(PortablePathError, 'Invalid SHA256'):
             paths.normalize_fingerprints({'data/sample.csv': 'not-a-hash'})
 
+    def test_archived_experiment_names_preserve_nested_split_ids_and_custom_names(self):
+        paths = PortablePaths(self.root, legacy_roots=(r'Z:\archive',))
+        old = r'Z:\archive\outputs\robustness_extension_20261110\imdb_20261012\scores.csv'
+        current = 'outputs/robustness_extension/imdb_20261012/scores.csv'
+        self.assertEqual(paths.serialize(old), current)
+        self.assertEqual(paths.serialize('outputs/my_study_20261110'), 'outputs/my_study_20261110')
+        with self.assertRaisesRegex(PortablePathError, 'Conflicting'):
+            paths.normalize_fingerprints({old: self.digest, current: '0' * 64})
+
     def test_symlink_escape_is_rejected_for_reads_and_future_writes(self):
         outside = self.work / 'outside'
         outside.mkdir()

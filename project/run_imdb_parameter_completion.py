@@ -233,8 +233,8 @@ def verify(output, item, spec):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', default='outputs/imdb_parameter_completion_20261110')
-    parser.add_argument('--report', default='reports/imdb_parameter_completion_20261110')
+    parser.add_argument('--output', default='outputs/imdb_parameter_completion')
+    parser.add_argument('--report', default='reports/imdb_parameter_completion')
     parser.add_argument('--verify-only', action='store_true')
     args = parser.parse_args(argv)
     spec, output, report = protocol(), repo_path(args.output), repo_path(args.report)

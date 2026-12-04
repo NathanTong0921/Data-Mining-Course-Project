@@ -21,7 +21,7 @@ class RestoreFollowupTests(unittest.TestCase):
     def blob(self, args):
         commit, path = args[-1].split(":", 1)
         self.assertEqual(commit, reference.COMMIT)
-        self.assertEqual(Path(path).parent, reference.REPORT)
+        self.assertEqual(Path(path).parent, reference.ARCHIVED_REPORT)
         return self.payloads[Path(path).name]
 
     def test_fetch_missing_commit_then_offline_reuse(self):
