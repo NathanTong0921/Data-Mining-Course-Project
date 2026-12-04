@@ -99,4 +99,4 @@ This workflow uses all records after cleaning, two splits per task, five query s
 python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-The course experiment code is in [project/](project/). The rule-repair implementation in [rulecleaner_src/](rulecleaner_src/) comes from the [RuleCleaner authors' pinned commit](https://github.com/chenjie-li-cs/RuleCleanerKDD25/tree/6b4defc362bf1f15938bc704a4aaea4ff4068c82). The installation above uses their custom [Snorkel fork](https://github.com/JayLi2018/snorkel/tree/57399e9249ea7a6d621151cc83b06bb1fef6e914).
+The course experiment code is in [project/](project/). The rule-repair implementation in [rulecleaner_src/](rulecleaner_src/) comes from the [RuleCleaner authors' pinned commit](https://github.com/chenjie-li-cs/RuleCleanerKDD25/tree/6b4defc362bf1f15938bc704a4aaea4ff4068c82).
