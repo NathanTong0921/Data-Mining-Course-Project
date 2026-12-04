@@ -90,8 +90,12 @@ def plot(arms, target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, default=Path("reports/vote_cross"))
-    report = parser.parse_args().report
-    arms, paired, contrasts = summarize(pd.read_csv(report / "scores.csv"))
+    parser.add_argument("--scores", type=Path, help="Existing per-condition scores to summarize in --report")
+    args = parser.parse_args()
+    report = args.report
+    scores = args.scores if args.scores is not None else report / "scores.csv"
+    arms, paired, contrasts = summarize(pd.read_csv(scores))
+    report.mkdir(parents=True, exist_ok=True)
     for table, filename in [(arms, "arm_summary.csv"), (paired, "paired_contrasts.csv"),
                             (contrasts, "contrast_summary.csv")]:
         table.to_csv(report / filename, index=False, float_format="%.10g")

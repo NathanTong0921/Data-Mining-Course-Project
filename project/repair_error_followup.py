@@ -16,8 +16,9 @@ from project.budget_repair import decision_path
 from project.encode_minilm import list_hash
 from project.portable_paths import repo_path
 from project.replay_class_balanced import balanced_training_targets
+from project.run_downstream_repair_ablation import sealed_files
 from project.run_experiments import clean_text
-from project.run_robustness_extension import load_cache, require
+from project.run_robustness_extension import Evidence, load_cache, require
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,7 +134,8 @@ def audit(folder, dataset, split, archive, expected, transitions, rows, examples
         require(digest(orig_path) == expected[f'{hist_prefix}/baseline/train_baseline_labels.npz'],
                 'Historical baseline-label bytes differ')
     else:
-        require(digest(orig_path) == read(base / 'complete.json')['files'][orig_path.relative_to(ROOT).as_posix()],
+        evidence = Evidence()
+        require(digest(orig_path) == sealed_files(base, evidence)[orig_path],
                 'A2 baseline-label bytes differ')
     for seed in range(1, 4 if archive else 6):
         cell = folder / f'seed_{seed}/budget_100'
@@ -155,10 +157,10 @@ def audit(folder, dataset, split, archive, expected, transitions, rows, examples
             require(digest(new_path) == expected[f'{hist_prefix}/seed_{seed}/budget_100/train_repaired_labels.npz'],
                     'Historical repaired-label bytes differ')
         else:
-            seal = read(cell / 'complete.json')['files']
+            seal = sealed_files(cell, evidence)
             for item in (new_path, cell / 'paid_prefix.json', cell / 'C_selection.json',
                          cell / 'tfidf_Weak_Gold_training.json', cell / 'tfidf_Repair_Gold_training.json'):
-                require(digest(item) == seal[item.relative_to(ROOT).as_posix()], f'A2 cell changed: {item}')
+                require(digest(item) == seal[item], f'A2 cell changed: {item}')
         votes, new = load_cache(new_path, ids)
         require(original_votes.shape == votes.shape and np.isin(old, [-1, 0, 1]).all()
                 and np.isin(new, [-1, 0, 1]).all(), 'Invalid labels/votes')

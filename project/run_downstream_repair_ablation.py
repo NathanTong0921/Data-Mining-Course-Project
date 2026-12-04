@@ -12,7 +12,7 @@ from threadpoolctl import threadpool_limits
 
 from project.classifier_stability import read_paid_prefix
 from project.encode_minilm import list_hash
-from project.portable_paths import artifact_path, repo_path, repo_relative, verify_source_fingerprints
+from project.portable_paths import artifact_path, project_paths, repo_path, repo_relative, verify_source_fingerprints
 from project.run_experiments import clean_text, environment_record, grouped_split, random_order, save_json
 from project.run_full_gold_reference import fixed_tfidf
 from project.run_repair_mechanism import (
@@ -48,6 +48,13 @@ def weak_cache(path, hashes, ids, evidence):
     with np.load(path, allow_pickle=False) as cache:
         require(cache['ids'].tolist() == ids, f'Weak-cache ID order differs: {path}')
         return cache['weak_labels'].copy()
+
+
+def load_a2_audit(report, evidence):
+    audit = evidence.json(report / 'independent_verification.json')
+    require(audit['status'] == 'passed', 'An independently verified A2 report is required')
+    audit['input_sha256'] = project_paths(ROOT).normalize_fingerprints(audit['input_sha256'])
+    return audit
 
 
 def prepare_partition(folder, dataset, split, audit, evidence):
@@ -248,8 +255,7 @@ def main(argv=None):
     for path in (output, report):
         path.mkdir(parents=True, exist_ok=True)
     evidence = Evidence()
-    audit = evidence.json(a2_report / 'independent_verification.json')
-    require(audit['status'] == 'passed', 'An independently verified A2 report is required')
+    audit = load_a2_audit(a2_report, evidence)
     tables = []
     for filename, columns in (
         ('model_scores.csv', ['dataset', 'split_seed', 'seed', 'budget', 'representation', 'method']),

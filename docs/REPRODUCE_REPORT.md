@@ -14,9 +14,15 @@ Run these commands from the repository root after following the [installation an
 
 ## Restore inputs for historical runs
 
-The original weak labels, query records and MiniLM vectors for the paired study are in the [A2/A3 input archive](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/a2-a3-replay-inputs-v1). Allow about 1 GiB of free disk space for restoration and additional space for new runs. The AG News and IMDb follow-up also compares its inputs against three frozen reference files from the [team's recorded experiment](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/downstream_repair_ablation_20261116). Both restore commands verify file hashes and require course repository read access when fetching from GitHub.
+**Course ZIP.** Leave `RuleCleaner_replay_inputs.zip` next to the README and run the command below. It verifies and restores the 1,111 historical A2/A3 inputs and the three follow-up reference files. Allow about 1 GiB for restoration plus additional disk space for new runs.
 
-For an extracted course ZIP without Git metadata, first run the following two commands in the directory containing the README. A clone of the course repository already has the required remote.
+```sh
+python -m project.restore_replay_inputs --bundle RuleCleaner_replay_inputs.zip
+```
+
+**Source-only checkout.** With access to the course repository, the same inputs are available from the [A2/A3 archive](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/a2-a3-replay-inputs-v1) and [follow-up reference commit](https://github.com/NathanTong0921/Data-Mining-Course-Project/tree/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/downstream_repair_ablation_20261116). To prepare the offline archive for another machine, run `python -m project.restore_replay_inputs --build-bundle RuleCleaner_replay_inputs.zip` in an authenticated checkout.
+
+If you received source files without either the bundled archive or Git metadata and have repository access, initialize the remote before fetching. A clone already has this remote.
 
 ```sh
 git init
@@ -30,21 +36,16 @@ python -m project.restore_followup_reference
 
 ## Main paired study
 
-The commands below use PowerShell for the nested loops. The equivalent six individual Python commands work in other shells. The archived runs use seeds 1–5 and budgets 20, 50, 100 and 150 by default.
+The cross-platform launcher runs the six partitions sequentially with query seeds 1–5 and budgets 20, 50, 100 and 150. It stops at the first failed partition. Add `--resume` to continue a matching interrupted run.
 
-```powershell
-foreach ($dataset in 'sms','agnews','imdb') {
-    foreach ($split in 20261012,20261104) {
-        python -m project.run_robustness_extension --dataset $dataset --split-seed $split --output "outputs/review/a2/${dataset}_${split}"
-        if ($LASTEXITCODE -ne 0) { throw "A2 failed for $dataset / $split" }
-    }
-}
+```sh
+python -m project.run_report_grid main --output outputs/review/a2
 python -m project.retry_robustness_infrastructure --input outputs/review/a2 --output outputs/review/a2_retries
 python -m project.summarize_robustness_extension --input outputs/review/a2 --retry-index outputs/review/a2_retries/retry_index.json --output outputs/review/a2_report
 python -m project.summarize_report_main --input outputs/review/a2_report/paired_changes.csv --output outputs/review/main_tables
 ```
 
-The A2 summary verifies paired predictions before pooling. The retry step follows the recorded policy for worker-start failures. A timed-out rule repair can remain in the results. For a short replay, use `--dataset sms --split-seed 20261012 --seeds 1 --budgets 20` and a separate output folder.
+The A2 summary verifies paired predictions before pooling. The retry step follows the recorded policy for worker-start failures. A timed-out rule repair can remain in the results. For one complete SMS condition, run `python -m project.run_robustness_extension --dataset sms --split-seed 20261012 --seeds 1 --budgets 20 --output outputs/review/sms_b20`.
 
 ## SMS diagnostics
 
@@ -66,13 +67,8 @@ python -m project.run_downstream_repair_ablation --source outputs/review/a2 --a2
 
 **Fresh 100-label follow-up.** The vote, error and source-weight studies used a separate rerun on two tasks, two splits and five seeds. First generate the four fresh input directories.
 
-```powershell
-foreach ($dataset in 'agnews','imdb') {
-    foreach ($split in 20261012,20261104) {
-        python -m project.run_robustness_extension --dataset $dataset --split-seed $split --seeds 1 2 3 4 5 --budgets 100 --force-fresh --output "outputs/review/followup_a2/${dataset}_${split}"
-        if ($LASTEXITCODE -ne 0) { throw "Follow-up failed for $dataset / $split" }
-    }
-}
+```sh
+python -m project.run_report_grid followup --output outputs/review/followup_a2
 ```
 
 Run the analyses on those same four directories. `compare_followup_endpoints` checks the rerun against the archived comparison. The error audit writes the class-level counts and the two examples to `error_cells.csv` and `error_cases.json`. The vote-cross verifier independently reconstructs the six conditions.
@@ -85,6 +81,14 @@ python -m project.run_vote_cross --source outputs/review/followup_a2 --output ou
 python -m project.summarize_vote_cross --report outputs/review/vote_tables
 python -m project.verify_vote_cross --source outputs/review/followup_a2 --input outputs/review/votes --report outputs/review/vote_tables
 ```
+
+**Recreate the reported vote-swap means.** The course code package also includes the team's [original 120 per-condition scores](https://github.com/NathanTong0921/Data-Mining-Course-Project/blob/8f4aedc11ab7641b6009211ca2ce728de80665fe/reports/vote_cross/scores.csv). To regenerate Fig. 3/S8's arm means and contrasts from these records in a separate directory, run:
+
+```sh
+python -m project.summarize_vote_cross --scores reports/vote_cross/scores.csv --report outputs/review/published_votes
+```
+
+The team's original per-text predictions for this **separate follow-up** are unavailable in the submission. Fresh rule optimization can produce different scores. For example, for AG News on split 20261012 with seed 1, the recorded and repeated original-rule arm both scored 82.04. The repaired-vote arm with Snorkel held fixed scored 77.40 in the report and 80.03 in the repeat. The independent verifier checks each newly fitted run against its own votes and predictions. The main A2 study has a separate archive of the exact test predictions used for its tables.
 
 ## Acquisition, regularization, label efficiency and text length
 
