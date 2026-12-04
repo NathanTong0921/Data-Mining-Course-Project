@@ -4,7 +4,7 @@ This repository trains and compares text classifiers using human labels, origina
 
 ## 1. Install dependencies
 
-Run all commands from the directory containing this README. Use Git and Python 3.12. **Apple Silicon users** should follow the [native PyTorch and CBC setup](docs/PLATFORM_SETUP.md) and continue at section 2. For Windows and Linux, create and activate a virtual environment as shown below.
+Run all commands from the directory containing this README and `requirements.txt` (the `code/` directory in the extracted submission, or the root of a Git clone). Use Git and Python 3.12. **Apple Silicon users** should follow the [native PyTorch and CBC setup](docs/PLATFORM_SETUP.md) and continue at section 2. For Windows and Linux, create and activate a virtual environment as shown below.
 
 **Windows PowerShell**
 
@@ -75,16 +75,11 @@ Open `outputs/sms_50_seed1/SUMMARY.md` for the four test scores and `status.json
 python -m project.summarize_report_main --output outputs/report_main
 ```
 
-The command writes `scores_by_budget.csv` and `repair_direction_counts.csv`. To score the original test predictions again, prepare the three datasets and place `RuleCleaner_test_predictions.zip` from the course code package in the repository root. This optional check uses the full experiment environment.
+The command writes `scores_by_budget.csv` and `repair_direction_counts.csv`.
+
+**Run the full main study.** Prepare the three datasets and [restore the historical inputs from the public repository](docs/REPRODUCE_REPORT.md#restore-inputs-for-historical-runs). Then run the six dataset/split combinations from this directory.
 
 ```sh
-python -m project.verify_report_predictions --output outputs/review/prediction_check
-```
-
-**Run the full main study.** After preparing the three datasets, restore the archived inputs and run the six dataset/split combinations. In the course code package, `RuleCleaner_replay_inputs.zip` sits beside this README. The restore command detects it automatically and works without access to the team's GitHub repository. For a Git clone, see the [alternative download instructions and the report-by-report commands](docs/REPRODUCE_REPORT.md).
-
-```sh
-python -m project.restore_replay_inputs
 python -m project.run_report_grid main --output outputs/review/a2
 python -m project.retry_robustness_infrastructure --input outputs/review/a2 --output outputs/review/a2_retries
 python -m project.summarize_robustness_extension --input outputs/review/a2 --retry-index outputs/review/a2_retries/retry_index.json --output outputs/review/a2_report
@@ -92,6 +87,12 @@ python -m project.summarize_report_main --input outputs/review/a2_report/paired_
 ```
 
 This workflow uses all records after cleaning, two splits per task, five query seeds, and four budgets. It reuses verified historical supervision for 60 of the 120 conditions and runs rule repair for the other 60. If training is interrupted, repeat the grid command with `--resume`. The [experiment guide](docs/REPRODUCE_REPORT.md) lists the separate inputs and commands for the poster’s SMS and IMDb panels.
+
+**Optional check of the original test predictions.** If you have a separate copy of `RuleCleaner_test_predictions.zip`, place it in this directory. With the three datasets prepared and the experiment environment active, the following command recomputes the scores from those saved predictions.
+
+```sh
+python -m project.verify_report_predictions --bundle RuleCleaner_test_predictions.zip --output outputs/review/prediction_check
+```
 
 **Run the tests** from the activated project environment.
 
