@@ -1,1 +1,1 @@
-"""Reproduction and budget-controlled experiments around upstream RuleCleaner."""
+"""Text classification under a limited annotation budget."""

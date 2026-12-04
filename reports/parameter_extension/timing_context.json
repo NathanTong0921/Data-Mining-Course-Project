@@ -1,8 +1,0 @@
-{
-  "experiment": "A3",
-  "numeric_threads": 1,
-  "machine_exclusive": false,
-  "observed_context": "A1 and A2 were permitted to start during the later part of this run. Individual model times are wall-clock observations, not isolated benchmark measurements.",
-  "scope": "Cached-label classifier replay only; no rule repair, label-model training or MiniLM encoding occurred.",
-  "use_for_A4_isolated_end_to_end_cost": false
-}

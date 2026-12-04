@@ -1,0 +1,2 @@
+# Also install the Graphviz dot executable and put it on PATH.
+pydot==3.0.4

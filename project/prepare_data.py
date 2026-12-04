@@ -1,34 +1,18 @@
-"""Prepare the pinned datasets released with RuleCleaner (Zenodo 15589178).
-
-Source content, labels and CSV row order are preserved. The experiment runner
-applies the author's cleaner and creates its own held-out budget-experiment split.
-The published CSV order is not asserted to be the historical SQL query order.
-"""
-from __future__ import annotations
-
+"""Download or import one complete RuleCleaner corpus and prepare its binary labels."""
 import argparse
-from collections import Counter
 import csv
-from datetime import datetime, timezone
 import hashlib
 import io
-import json
 import os
 from pathlib import Path
-import shutil
 import struct
 import tempfile
 import urllib.request
-import uuid
 import zlib
-from project.portable_paths import repo_path, repo_relative
-
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD_URL = "https://zenodo.org/records/15589178"
 ARCHIVE_URL = "https://zenodo.org/api/records/15589178/files/RuleCleanerDatasets.zip/content"
 ARCHIVE_SIZE = 206452780
-ARCHIVE_MD5 = "ba1b88ee3f6f3d130f66dd8f5cbee911"
 # Fixed member metadata from the archive's ZIP central directory. SHA256 also
 # validates offline inputs and protects against silent upstream replacement.
 AUTHOR_DATASETS = {
@@ -64,12 +48,6 @@ AUTHOR_DATASETS = {
 
 def sha256(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
-
-
-def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "RuleCleaner-course-project/2.0"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read()
 
 
 def fetch_range(start: int, end: int) -> bytes:
@@ -167,130 +145,31 @@ def atomic_write(path: Path, payload: bytes) -> None:
             temporary.unlink()
 
 
-def install_prepared(data_dir: Path, dataset: str, csv_payload: bytes,
-                     manifest: dict) -> Path | None:
-    """Back up both existing artifacts before installing a changed dataset."""
-    data_dir.mkdir(parents=True, exist_ok=True)
-    destinations = {data_dir / f"{dataset}.csv": csv_payload,
-                    data_dir / f"{dataset}_manifest.json":
-                    (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")}
-    if all(path.exists() and path.read_bytes() == payload for path, payload in destinations.items()):
-        return None
-    existing = [path for path in destinations if path.exists()]
-    backup = None
-    if existing:
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-        backup = data_dir / "backups" / f"{stamp}_{dataset}_{uuid.uuid4().hex[:8]}"
-        backup.mkdir(parents=True, exist_ok=False)
-        for path in existing:
-            shutil.copy2(path, backup / path.name)
-        record = {"reason": "Replaced by pinned RuleCleaner author release",
-                  "files": {path.name: sha256(path.read_bytes()) for path in existing}}
-        atomic_write(backup / "backup.json", json.dumps(record, indent=2).encode("utf-8"))
-    try:
-        for path, payload in destinations.items():
-            atomic_write(path, payload)
-    except Exception:
-        for path in destinations:
-            if path in existing:
-                atomic_write(path, (backup / path.name).read_bytes())
-            elif path.exists():
-                path.unlink()
-        raise
-    return backup
 
-
-def prepare_author(dataset: str, author_file: Path | None = None) -> dict:
-    spec = AUTHOR_DATASETS[dataset]
-    data_dir = ROOT / "data"
-    cached = data_dir / "raw" / "rulecleaner_zenodo_15589178" / Path(spec["member"]).name
-    source = repo_path(author_file, root=ROOT) if author_file is not None else cached
-    payload = source.read_bytes() if source.exists() else None
-    if payload is None:
-        if author_file is not None:
-            raise FileNotFoundError(author_file)
-        payload = download_author_csv(spec)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", choices=AUTHOR_DATASETS, required=True)
+    parser.add_argument("--author-file", type=Path, help="CSV extracted from the authors' Zenodo ZIP")
+    parser.add_argument("--skip-nltk", action="store_true", help="Skip the shared rule-repair word lists")
+    args = parser.parse_args()
+    spec = AUTHOR_DATASETS[args.dataset]
+    payload = args.author_file.read_bytes() if args.author_file else download_author_csv(spec)
     validate_source(payload, spec)
-    rows = parse_author_rows(payload, dataset)
-    counts = Counter(row["label"] for row in rows)
-    if len(rows) != spec["rows"] or dict(counts) != spec["class_counts"]:
-        raise ValueError("Author row count or class counts differ from the pinned release")
-    text_buffer = io.StringIO(newline="")
-    fieldnames = ["id", "text", "label", "author_cid"]
-    if dataset == "imdb":
-        fieldnames.append("author_fold")
-    writer = csv.DictWriter(text_buffer, fieldnames=fieldnames,
-                            lineterminator="\n")
+    rows = parse_author_rows(payload, args.dataset)
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=rows[0].keys(), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
-    prepared = text_buffer.getvalue().encode("utf-8")
-    manifest = {
-        "preparation_version": "rulecleaner-author-data-v1",
-        "dataset": spec["name"], "source": "RuleCleaner paper dataset release",
-        "source_url": RECORD_URL, "archive_url": ARCHIVE_URL,
-        "archive_expected_md5": ARCHIVE_MD5, "archive_full_md5_verified": False,
-        "member": spec["member"], "source_csv_sha256": spec["sha256"],
-        "source_size_bytes": spec["size"], "source_crc32": spec["crc32"],
-        "source_integrity": "Uncompressed CSV size, CRC32 and SHA256 verified; full ZIP not downloaded",
-        "raw_rows": len(rows), "class_counts": dict(sorted(counts.items())),
-        "labels": spec["labels"], "csv_sha256": sha256(prepared),
-        "text_policy": "Author content field preserved verbatim; no cleaning during preparation",
-        "row_order": "Original author CSV file order; no sort or deduplication",
-        "id_policy": f"author_{dataset}_<original cid>; original cid also stored as author_cid",
-        "target_policy": "Author binary class column; no inferred category remapping",
-        "split_policy": "No source split provided. Budget runner uses its fixed 80/20 split grouped by cleaned text. Paper mode uses the full cleaned corpus.",
-        "historical_sql_order_verified": False,
-        "note": "Author release data aligned; historical feedback selections and full-paper numerical reproduction are not established. Old public-source results must not be pooled with this version.",
-    }
-    if dataset == "imdb":
-        manifest["source_fold_counts"] = dict(Counter(row["author_fold"] for row in rows))
-        manifest["split_policy"] = (
-            "Author fold values preserved as author_fold. Budget runner uses the same "
-            "grouped 80/20 holdout protocol as SMS and AG News, rather than source folds. "
-            "Paper mode uses the full cleaned corpus."
-        )
-    if not cached.exists() or cached.read_bytes() != payload:
-        atomic_write(cached, payload)
-    backup = install_prepared(data_dir, dataset, prepared, manifest)
-    return {**manifest, "backup_created": repo_relative(backup, root=ROOT) if backup else None}
-
-
-def prepare_sms(author_file: Path | None = None) -> dict:
-    return prepare_author("sms", author_file)
-
-
-def prepare_agnews(author_file: Path | None = None) -> dict:
-    return prepare_author("agnews", author_file)
-
-
-def prepare_nltk() -> None:
-    import nltk
-    target = ROOT / "data" / "nltk_data"
-    target.mkdir(parents=True, exist_ok=True)
-    for name in ("words", "stopwords"):
-        if not nltk.download(name, download_dir=str(target), quiet=True, raise_on_error=True):
-            raise RuntimeError(f"Failed to download NLTK {name}")
-
-
-def inspect_zenodo() -> dict:
-    url = "https://zenodo.org/api/records/15589178"
-    record = json.loads(fetch(url))
-    brief = {"url": url, "title": record.get("metadata", {}).get("title"), "files": record.get("files", [])}
-    atomic_write(ROOT / "data" / "zenodo_manifest.json", json.dumps(brief, indent=2).encode("utf-8"))
-    return brief
+    out = ROOT / "data" / (args.dataset + ".csv")
+    atomic_write(out, buffer.getvalue().encode("utf-8"))
+    print(f"Wrote {len(rows):,} source rows to {out}")
+    if not args.skip_nltk:
+        import nltk
+        resources = ROOT / "data" / "nltk_data"
+        resources.mkdir(parents=True, exist_ok=True)
+        for name in ("words","stopwords"):
+            nltk.download(name, download_dir=str(resources), quiet=True, raise_on_error=True)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--zenodo-only", action="store_true")
-    parser.add_argument("--skip-nltk", action="store_true")
-    parser.add_argument("--dataset", choices=list(AUTHOR_DATASETS), default="sms")
-    parser.add_argument("--author-file", type=Path,
-                        help="Offline author CSV; must match the pinned release checksum")
-    args = parser.parse_args()
-    if args.zenodo_only:
-        print(json.dumps(inspect_zenodo(), indent=2))
-    else:
-        print(json.dumps(prepare_author(args.dataset, args.author_file), indent=2))
-        if not args.skip_nltk:
-            prepare_nltk()
+    main()

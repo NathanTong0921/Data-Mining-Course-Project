@@ -1,103 +1,79 @@
-# Repair Labeling Rules or Train Classifiers? Text Classification under a Limited Annotation Budget
+# Repair Labeling Rules or Train Classifiers?
 
-This repository trains and compares text classifiers using human labels, original labeling rules and repaired rules on SMS, AG News and IMDb. Start with the SMS example below to check your installation. To reproduce a particular table or figure, use the [experiment commands](docs/REPRODUCE_REPORT.md).
+**Text Classification under a Limited Annotation Budget · AIAA 3111 · Group 22**
 
-## 1. Install dependencies
+Train logistic regression on the same queried labels in three ways. **Direct** uses gold labels alone. **Weak+Gold** adds weak labels generated from the original rules by Snorkel. **Repair+Gold** uses the gold labels to edit the rules with RuleCleaner, fits Snorkel to the new votes, and trains on the resulting weak labels and the same gold labels. A separate pair of scores measures Snorkel’s own predictions on the test set.
 
-Run all commands from the directory containing this README and `requirements.txt` (the `code/` directory in the extracted submission, or the root of a Git clone). Use Git and Python 3.12. **Apple Silicon users** should follow the [native PyTorch and CBC setup](docs/PLATFORM_SETUP.md) and continue at section 2. For Windows and Linux, create and activate a virtual environment as shown below.
+## Install
 
-**Windows PowerShell**
+Run the commands from the repository root. Install Git and Python 3.12. On macOS or Linux, create the project environment with
 
-```powershell
+~~~sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+~~~
+
+On **Apple Silicon**, use a native arm64 Python and install the native solver with Homebrew. The experiment automatically picks up this CBC from your PATH.
+
+~~~sh
+brew install cbc
+cbc -stop
+~~~
+
+On **Windows PowerShell**, create and activate the environment with
+
+~~~powershell
 $env:PYTHONUTF8 = '1'
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-New-Item -ItemType Directory -Force .test_artifacts | Out-Null
-$env:TEMP = (Resolve-Path .test_artifacts).Path
-$env:TMP = $env:TEMP
-```
+~~~
 
-**Linux (Bash)**
+Then install the experiment dependencies, including the authors’ Snorkel fork.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-```
-
-Install the authors' Snorkel fork before installing the [pinned requirements](project/requirements.txt). These commands install the CPU environment for rule repair, label aggregation and logistic regression.
-
-```sh
-git clone https://github.com/JayLi2018/snorkel.git vendor/snorkel
-git -C vendor/snorkel checkout 57399e9249ea7a6d621151cc83b06bb1fef6e914
-python -m pip install --upgrade pip setuptools wheel
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+~~~sh
 python -m pip install -r requirements.txt
-python -m pip check
-```
+~~~
 
-Rule repair uses PuLP and a working CBC executable for the host architecture. This solver check should print `Optimal`. For experiments that encode text with frozen MiniLM, use the separate [encoder environment and pinned model](docs/SETUP.md).
+Windows and Linux use the CBC supplied with PuLP by default. Set the environment variable `RULECLEANER_CBC` to the executable path to use another compatible CBC binary.
 
-```sh
-python -c "import pulp as p; s=p.PULP_CBC_CMD(msg=False); s.tmpDir='.'; m=p.LpProblem('check', p.LpMinimize); x=p.LpVariable('x',lowBound=1,cat='Integer'); m += x; print(p.LpStatus[m.solve(s)])"
-```
+## Prepare the full data
 
-## 2. Download and prepare the full datasets
+The commands download the authors’ CSVs from [Zenodo](https://zenodo.org/records/15589178). Run the SMS command first to install the NLTK word lists shared by all three tasks. To run just the SMS example, only the first command is needed.
 
-The following commands retrieve the complete inputs from the [RuleCleaner authors’ Zenodo release](https://zenodo.org/records/15589178), check the source files and write the prepared CSVs and their manifests under `data/`. The SMS command also installs the NLTK `words` and `stopwords` resources used by all three tasks.
-
-```sh
+~~~sh
 python -m project.prepare_data --dataset sms
 python -m project.prepare_data --dataset agnews --skip-nltk
 python -m project.prepare_data --dataset imdb --skip-nltk
-```
+~~~
 
-| Task | Source CSV | Prepared file | Source rows | After cleaning |
-|---|---|---|---:|---:|
-| SMS, ordinary message / spam | `spam.csv` | `data/sms.csv` | 5,572 | 5,499 |
-| AG News, science and technology / business | `agnews.csv` | `data/agnews.csv` | 60,000 | 60,000 |
-| IMDb, negative / positive review | `imdb.csv` | `data/imdb.csv` | 50,000 | 50,000 |
+For a manual download, extract `RuleCleanerDatasets.zip` from Zenodo, then supply the matching CSV with `--author-file`, for example `python -m project.prepare_data --dataset sms --author-file RuleCleanerDatasets/spam.csv`.
 
-The [data guide](data/README.md) covers manual download, input verification, labels and grouped train/test splits.
+| Task | Author CSV | Source texts | Texts after cleaning |
+| --- | --- | ---: | ---: |
+| SMS spam detection | `spam.csv` | 5,572 | 5,499 |
+| AG News, business vs. science and technology | `agnews.csv` | 60,000 | 60,000 |
+| IMDb sentiment | `imdb.csv` | 50,000 | 50,000 |
 
-## 3. Run the code
+## First experiment
 
-**Train from the public data.** This example uses the complete cleaned SMS corpus, one split, one query seed and 50 human labels. Use a new output directory for each run.
+This command runs two successive annotation budgets on the complete SMS corpus with TF-IDF. It trains and evaluates each method, then draws the budget curves. Choose a new output directory for each study.
 
-```sh
-python -X utf8 -m project.run_budget_v2 --dataset sms --data data/sms.csv --budgets 50 --seeds 1 --output outputs/sms_50_seed1
-```
+~~~sh
+python -m project.study --datasets sms --splits 20261012 --seeds 1 --budgets 20 50 --output outputs/sms_example
+~~~
 
-Open `outputs/sms_50_seed1/SUMMARY.md` for the four test scores and `status.json` for the repair outcome. To run another task, change the dataset, CSV and output directory together.
+Open `outputs/sms_example/summary/scores_by_budget.csv` for the mean scores and `summary/repair_gain_random.png` for the incremental gain from repair. The `runs/sms/20261012/random/` subdirectory contains `scores.csv` by seed and budget, paired predictions, rule-repair status, query IDs and timings. Scores in the CSVs are on a 0–1 scale. The plots express macro-F1 differences in percentage points.
 
-**Regenerate the report’s main table and the poster’s direction counts** from the paired records included in `reports/`. This step needs only Python and takes no new labels.
+## Main study and follow-up experiments
 
-```sh
-python -m project.summarize_report_main --output outputs/report_main
-```
+The default study uses three tasks, two grouped 80/20 splits, five query seeds and four nested budgets (20, 50, 100, 150). Duplicate cleaned texts stay together. The classifier shares the same queries, regularization setting and test texts across training routes. A repair timeout or an infeasible optimization records a fallback to the original rules for that condition.
 
-The command writes `scores_by_budget.csv` and `repair_direction_counts.csv`.
+~~~sh
+python -m project.study --output outputs/main_tfidf
+~~~
 
-**Run the full main study.** Prepare the three datasets and [restore the historical inputs from the public repository](docs/REPRODUCE_REPORT.md#restore-inputs-for-historical-runs). Then run the six dataset/split combinations from this directory.
+For both representations, install the separate encoder environment and use the full two-representation command in the [experiment guide](docs/EXPERIMENTS.md). The guide also covers acquisition policies, label changes, Snorkel vote swaps, source weighting, fixed-C sensitivity, label efficiency and runtime. Each analysis takes an explicitly named experiment directory as its input.
 
-```sh
-python -m project.run_report_grid main --output outputs/review/a2
-python -m project.retry_robustness_infrastructure --input outputs/review/a2 --output outputs/review/a2_retries
-python -m project.summarize_robustness_extension --input outputs/review/a2 --retry-index outputs/review/a2_retries/retry_index.json --output outputs/review/a2_report
-python -m project.summarize_report_main --input outputs/review/a2_report/paired_changes.csv --output outputs/review/main_tables
-```
+The [project result plots and summary tables](reports/) retain their original filenames. Each new study writes its own scores and figures under the output directory you specify.
 
-This workflow uses all records after cleaning, two splits per task, five query seeds, and four budgets. It reuses verified historical supervision for 60 of the 120 conditions and runs rule repair for the other 60. If training is interrupted, repeat the grid command with `--resume`. The [experiment guide](docs/REPRODUCE_REPORT.md) lists the separate inputs and commands for the poster’s SMS and IMDb panels.
-
-**Optional check of the original test predictions.** If you have a separate copy of `RuleCleaner_test_predictions.zip`, place it in this directory. With the three datasets prepared and the experiment environment active, the following command recomputes the scores from those saved predictions.
-
-```sh
-python -m project.verify_report_predictions --bundle RuleCleaner_test_predictions.zip --output outputs/review/prediction_check
-```
-
-**Run the tests** from the activated project environment.
-
-```sh
-python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
-```
-
-The course experiment code is in [project/](project/). The rule-repair implementation in [rulecleaner_src/](rulecleaner_src/) comes from the [RuleCleaner authors' pinned commit](https://github.com/chenjie-li-cs/RuleCleanerKDD25/tree/6b4defc362bf1f15938bc704a4aaea4ff4068c82).
+The initial rules and the binary MILP and tree-repair methods are adapted from [Li et al., RuleCleaner (KDD 2025)](https://github.com/chenjie-li-cs/RuleCleanerKDD25/tree/6b4defc362bf1f15938bc704a4aaea4ff4068c82).

@@ -1,31 +1,5 @@
 * text=auto
-.gitattributes text eol=lf
 *.py text eol=lf
-*.sh text eol=lf
 *.md text eol=lf
-*.json text eol=lf
-# This frozen protocol is fingerprinted byte-for-byte in the A3 evidence.
-project/parameter_extension_protocol.json -text
-# Preserve frozen legacy source bytes used by experiment fingerprints.
-project/run_selection_v3.py -text
-rulecleaner_src/*.py -text
-# Preserve reviewed source/protocol bytes used by the portability and IMDb runs.
-project/classifier_stability.py -text
-project/replay_class_balanced.py -text
-project/run_imdb_mechanism.py -text
-project/run_parameter_extension.py -text
-project/run_repair_mechanism.py -text
-project/run_repair_sensitivity.py -text
-project/stability_repairs.py -text
-project/summarize_repair_mechanism.py -text
-project/summarize_repair_sensitivity.py -text
-project/verify_parameter_extension.py -text
-project/imdb_active_completion_protocol.json -text
-project/imdb_mechanism_protocol.json -text
-project/imdb_parameter_completion_protocol.json -text
-project/imdb_sampling_completion_protocol.json -text
-project/path_source_compatibility.json -text
-# Preserve exact bytes of evidence covered by reports/manifest.json.
-reports/** -text
-data/*_manifest.json -text
 *.png binary
+*.pdf binary

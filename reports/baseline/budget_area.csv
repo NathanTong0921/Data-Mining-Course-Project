@@ -1,9 +1,0 @@
-dataset,method,lower_budget,upper_budget,n_query_seeds,normalized_macro_f1_area_mean,normalized_macro_f1_area_std,note
-sms,Weak,20,150,0,0.4634382566585956,,Weak is a constant zero-query reference
-sms,Direct,20,150,3,0.4639583020886034,0.0009007451070173765,paired query-seed curves; fixed split
-sms,Weak+Gold,20,150,3,0.46343825665859567,0.0,paired query-seed curves; fixed split
-sms,Repair+Gold,20,150,3,0.4639583020886034,0.0009007451070173765,paired query-seed curves; fixed split
-agnews,Weak,20,150,0,0.8109688504600376,,Weak is a constant zero-query reference
-agnews,Direct,20,150,3,0.5906497235007026,0.15141195867548762,paired query-seed curves; fixed split
-agnews,Weak+Gold,20,150,3,0.732451662178749,0.06515664984412274,paired query-seed curves; fixed split
-agnews,Repair+Gold,20,150,3,0.6518061692206821,0.08568716128091945,paired query-seed curves; fixed split

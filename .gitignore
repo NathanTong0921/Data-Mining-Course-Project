@@ -1,52 +1,10 @@
-# Local Python environments and caches
-.venv*/
-venv/
-env/
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.test_artifacts/
-.mypy_cache/
-.ruff_cache/
-.uv-cache/
-*.egg-info/
-build/
-dist/
-.coverage
-htmlcov/
-
-# Downloaded dependencies; install the pinned Snorkel fork from docs/SETUP.md
-/vendor/
-
-# Public datasets are regenerated; keep provenance, not downloaded copies
-/data/*
-!/data/README.md
-!/data/sms_manifest.json
-!/data/agnews_manifest.json
-!/data/imdb_manifest.json
-
-# Raw experiment products stay local; curated reports/ is intentionally tracked
-/outputs/
-/deliverables/
-/audits/
-*.log
-!reports/**/*.log
-
-# Local credentials and machine/editor state
-.env
-.env.*
-!.env.example
-*.pem
-*.key
+.venv*/
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Personal explanations and delivery files stay local.
-/PROJECT_SUMMARY.md
-/output/
-/tmp/pdfs/
+__MACOSX/
+data/
+outputs/
 .ipynb_checkpoints/
-
-# Do not add a global *.csv rule: the small reports/**/*.csv files are evidence.
+*.tmp
+*-pulp.*

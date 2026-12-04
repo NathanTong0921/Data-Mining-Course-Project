@@ -1,5 +1,0 @@
-dataset,representation,stage,seconds
-sms,minilm,cached_minilm_load_and_verify,0.03718789992853999
-agnews,minilm,cached_minilm_load_and_verify,0.45006889989599586
-imdb,minilm,cached_minilm_load_and_verify,0.6263580000959337
-imdb,tfidf,tfidf_fit_train_and_transform_test,26.345928599941544

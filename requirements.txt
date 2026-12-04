@@ -1,3 +1,11 @@
-# Python 3.12. First obtain the pinned authors' Snorkel fork; see docs/SETUP.md.
--r project/requirements.txt
--e ./vendor/snorkel
+# Python 3.12. See README for native CBC on Apple Silicon.
+numpy==2.2.2
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+threadpoolctl>=3.1,<4
+nltk==3.9.1
+pulp==2.9.0
+torch==2.5.1
+matplotlib==3.10.1
+snorkel @ git+https://github.com/JayLi2018/snorkel.git@57399e9249ea7a6d621151cc83b06bb1fef6e914
