@@ -111,4 +111,4 @@ This workflow uses all records after cleaning, two splits per task, five query s
 python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-The course experiment scripts are in [project/](project/). The upstream implementation is in [rulecleaner_src/](rulecleaner_src/). [Upstream code and data credits](docs/UPSTREAM.md)
+The experiment scripts are in [project/](project/). The upstream implementation is in [rulecleaner_src/](rulecleaner_src/). [Upstream code and data credits](docs/UPSTREAM.md)
